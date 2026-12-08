@@ -476,14 +476,14 @@ export const BlogsView: React.FC<BlogsViewProps> = ({ authorName }) => {
         rowKey="id"
         size="middle"
         pagination={{ pageSize: 8, hideOnSinglePage: true }}
-        scroll={{ x: 860 }}
+        scroll={{ x: 'max-content' }}
         columns={[
           {
             title: 'Title',
             dataIndex: 'title',
             ellipsis: true,
             render: (title, rec) => (
-              <div style={{ maxWidth: 320 }}>
+              <div style={{ maxWidth: 280 }}>
                 <div
                   style={{
                     fontWeight: 600,
@@ -523,11 +523,11 @@ export const BlogsView: React.FC<BlogsViewProps> = ({ authorName }) => {
               </div>
             ),
           },
-          { title: 'Category', dataIndex: 'category', width: 145 },
+          { title: 'Category', dataIndex: 'category', width: 138 },
           {
             title: 'Status',
             dataIndex: 'status',
-            width: 108,
+            width: 105,
             render: (st: BlogStatus) => (
               <Tag color={STATUS_TAG_COLOR[st]} style={{ margin: 0 }}>
                 {st}
@@ -538,13 +538,13 @@ export const BlogsView: React.FC<BlogsViewProps> = ({ authorName }) => {
             title: 'Views',
             dataIndex: 'views',
             align: 'right',
-            width: 72,
+            width: 68,
             render: (v: number) => v.toLocaleString('en-IN'),
           },
           {
             title: 'Updated',
             dataIndex: 'updatedAt',
-            width: 112,
+            width: 108,
             render: (iso: string) =>
               new Date(iso).toLocaleDateString('en-US', {
                 month: 'short',
@@ -556,9 +556,9 @@ export const BlogsView: React.FC<BlogsViewProps> = ({ authorName }) => {
             title: 'Actions',
             key: 'actions',
             align: 'right',
-            width: 230,
+            width: 268,
             render: (_, rec) => (
-              <Space size={2}>
+              <Space size={4} style={{ whiteSpace: 'nowrap' }}>
                 <Tooltip title="Edit Blocks">
                   <Button
                     size="small"

@@ -26,7 +26,9 @@ interface JwtPayload {
 }
 
 export function getJwtSecret(): string {
-  return process.env.JWT_SECRET || 'local-dev-secret-change-in-prod';
+  const key=process.env.JWT_SECRET;
+  if(!key || key.length<32) throw new Error('Set JWT_SECRET to a private value at least 32 characters long.');
+  return key;
 }
 
 function extractToken(req: Request): string | null {
@@ -94,4 +96,11 @@ export async function requireAuth(
   } catch {
     res.status(401).json({ error: 'Invalid or expired token.' });
   }
+}
+
+export function allowRoles(...roles:string[]){
+  return (req:Request,res:Response,next:NextFunction)=>{
+    if(req.adminUser?.role==='Super Admin'||roles.includes(req.adminUser?.role??'')){next();return;}
+    res.status(403).json({error:'This area requires a different team role.'});
+  };
 }

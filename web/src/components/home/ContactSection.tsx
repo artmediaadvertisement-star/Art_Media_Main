@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useRef, type FormEvent } from "react";
 import { Building2, CheckCircle2, Loader2, MapPin, Send } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { submitCampaignInquiry } from "@/services/inquiryService";
@@ -34,6 +34,7 @@ export function ContactSection({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [result, setResult] = useState<ContactInquiryResponse | null>(null);
 
+  const previous = useRef({fingerprint:"",id:""});
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setErrorMsg(null);
@@ -45,7 +46,7 @@ export function ContactSection({
 
     setSubmitting(true);
     try {
-      const response = await submitCampaignInquiry({
+      const payload = {
         fullName: fullName.trim(),
         companyName: companyName.trim(),
         email: email.trim(),
@@ -54,7 +55,10 @@ export function ContactSection({
         dealPreference,
         cityOrMarket: cityOrMarket.trim(),
         message: message.trim(),
-      });
+      };
+      const fingerprint=JSON.stringify(payload);
+      if(previous.current.fingerprint!==fingerprint)previous.current={fingerprint,id:crypto.randomUUID()};
+      const response=await submitCampaignInquiry(payload,previous.current.id);
       setResult(response);
     } catch (err) {
       setErrorMsg(
@@ -68,6 +72,7 @@ export function ContactSection({
   };
 
   const handleReset = () => {
+    previous.current={fingerprint:"",id:""};
     setFullName("");
     setCompanyName("");
     setEmail("");
@@ -342,8 +347,7 @@ export function ContactSection({
 
                   <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                     <p className="text-xs text-[#4B5563]">
-                      API-ready service layer · Preview mode active until backend
-                      endpoint is connected.
+                      Your details are used to respond to this inquiry. <a href="/privacy-policy" className="underline">Privacy policy</a>
                     </p>
                     <button
                       type="submit"

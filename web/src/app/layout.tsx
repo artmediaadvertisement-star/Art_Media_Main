@@ -1,33 +1,15 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Manrope, Syne } from "next/font/google";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
-
-const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
+import "./editorial.css";
+import {VisitCounter} from "@/components/layout/VisitCounter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { FloatingActions } from "@/components/layout/FloatingActions";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+    process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.websiteUrl
   ),
   title: {
     default: `${siteConfig.companyName} | Elevate Your Brand's Visibility`,
@@ -76,9 +58,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${instrumentSerif.variable} ${manrope.variable}`}
+      
     >
-      <body className="min-h-screen antialiased">{children}</body>
+      <body className="min-h-screen antialiased"><VisitCounter/><SiteHeader />{children}<SiteFooter /><FloatingActions /></body>
     </html>
   );
 }

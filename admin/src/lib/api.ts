@@ -36,7 +36,7 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(
+export async function request<T>(
   path: string,
   options: RequestInit = {}
 ): Promise<T> {
@@ -53,6 +53,7 @@ async function request<T>(
     ...options,
     headers,
     credentials: 'include',
+    cache: 'no-store',
   });
 
   const data = (await res.json().catch(() => ({}))) as {

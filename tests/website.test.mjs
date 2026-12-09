@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+const api=process.env.API_BASE_URL;
+if(!api || !['localhost','127.0.0.1'].includes(new URL(api).hostname))throw new Error('Use the isolated local test API.');
+const web='http://127.0.0.1:3000';
+function call(path,method='GET',body,token){
+ return fetch(api+'/api'+path,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});
+}
+test('proposal pages, detail URLs, redirects and missing pages',async()=>{
+ for(const path of ['/','/about','/services','/portfolio','/awards-recognition','/sponsored-events','/contact','/csr','/careers','/blog','/privacy-policy','/cookies-policy','/services/airport-advertising','/portfolio/gantries','/sponsored-events/iifa','/sitemap.xml','/robots.txt']){
+   const response=await fetch(web+path);assert.equal(response.status,200,path);if(!path.includes('.'))assert.match(await response.text(),/<h1[\s>]/,path);
+ }
+ assert.equal((await fetch(web+'/services/absent')).status,404);
+ assert.equal((await fetch(web+'/about-us',{redirect:'manual'})).status,308);
+});
+test('campaign and meeting requests persist once, and hiring uses the published opening',async()=>{
+ const auth=await call('/auth/login','POST',{email:process.env.BOOTSTRAP_ADMIN_EMAIL,password:process.env.BOOTSTRAP_ADMIN_PASSWORD});
+ assert.equal(auth.status,200);const {token}=await auth.json();assert.ok(token);
+ assert.equal((await call('/admin/website/leads')).status,401);
+ const body={requestId:crypto.randomUUID(),fullName:'QA Example',email:'qa@example.invalid',message:'Isolated test brief'};
+ assert.equal((await call('/contact','POST',{...body,email:'invalid'})).status,400);
+ const sent=await call('/contact','POST',body);assert.equal(sent.status,201);assert.equal((await sent.json()).referenceId,body.requestId);
+ assert.equal((await call('/contact','POST',body)).status,200);
+ assert.equal((await call('/contact','POST',{...body,message:'Changed'})).status,409);
+ assert.equal((await call('/contact','POST',{...body,requestId:crypto.randomUUID(),kind:'meeting',preferredTime:'2030-03-04T11:00'})).status,201);
+ const {records}=await (await call('/admin/website/leads','GET',undefined,token)).json();
+ assert.equal(records.filter(r=>r.id===body.requestId).length,1);
+ assert.equal((await call('/admin/website/leads/'+body.requestId,'PATCH',{status:'Contacted'},token)).status,204);
+ const id=crypto.randomUUID();const job={title:'Test planner',department:'Media',location:'Mumbai',type:'Full-time',description:'Test opening',status:'Open'};
+ assert.equal((await call('/admin/website/jobs/'+id,'PUT',job,token)).status,204);
+ assert.equal((await fetch(web+'/careers/'+id)).status,200);
+ const application={...body,requestId:crypto.randomUUID(),jobId:id,profile:job.title,qualification:'Graduate',phone:'0000000000',resumeUrl:'https://example.invalid/test-cv'};
+ assert.equal((await call('/careers/applications','POST',application)).status,201);
+ assert.equal((await call('/admin/website/jobs/'+id,'PUT',{...job,status:'Closed'},token)).status,204);
+ assert.equal((await call('/careers/'+id)).status,404);
+ assert.equal((await call('/careers/applications','POST',{...application,requestId:crypto.randomUUID()})).status,409);
+ const applications=await (await call('/admin/website/applications','GET',undefined,token)).json();
+ assert.ok(applications.records.some(r=>r.id===application.requestId));
+});

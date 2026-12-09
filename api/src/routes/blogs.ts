@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { pool } from '../db.js';
-import { requireAuth } from '../middleware/auth.js';
+import { requireAuth, allowRoles } from '../middleware/auth.js';
 
 interface BlogRow {
   id: number;
@@ -66,7 +66,7 @@ publicBlogRouter.get('/', async (_req, res) => {
   try {
     const { rows } = await pool.query<BlogRow>(
       `SELECT * FROM blogs
-       WHERE status = 'PUBLISHED'
+       WHERE status = 'PUBLISHED' AND (published_at IS NULL OR published_at<=now())
        ORDER BY COALESCE(published_at, created_at) DESC`
     );
     res.json({ blogs: rows.map(mapBlogRow) });
@@ -82,7 +82,7 @@ publicBlogRouter.get('/:slug', async (req, res) => {
     const { rows } = await pool.query<BlogRow>(
       `UPDATE blogs
        SET views = views + 1
-       WHERE slug = $1 AND status = 'PUBLISHED'
+       WHERE slug = $1 AND status = 'PUBLISHED' AND (published_at IS NULL OR published_at<=now())
        RETURNING *`,
       [slug]
     );
@@ -98,7 +98,7 @@ publicBlogRouter.get('/:slug', async (req, res) => {
 });
 
 // Admin routes
-adminBlogRouter.use(requireAuth);
+adminBlogRouter.use(requireAuth, allowRoles('Content Editor'));
 
 adminBlogRouter.get('/', async (req, res) => {
   try {

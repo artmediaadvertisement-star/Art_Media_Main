@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   ArrowRight,
   BookOpen,
@@ -33,7 +34,7 @@ interface SiteHeaderProps {
  * - Change `backdrop-blur-[2px]` / `backdrop-blur-sm` below (`backdrop-blur-none`,
  *   `backdrop-blur-[2px]`, `backdrop-blur-sm`, `backdrop-blur-md`) to adjust glass blur.
  */
-const HEADER_TOP_OPACITY = 0.09;
+const HEADER_TOP_OPACITY = 0.93;
 const HEADER_SCROLLED_OPACITY = 0.72;
 
 const verticalIcons: Record<SolutionVerticalId, typeof Megaphone> = {
@@ -51,7 +52,8 @@ const moreItemIcons: Record<string, typeof Layers> = {
 };
 
 export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
-  const [activeSection, setActiveSection] = useState<string>("top");
+  const pathname = usePathname();
+  const [, setActiveSection] = useState<string>("top");
   const [scrolled, setScrolled] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -180,7 +182,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:h-[84px] lg:px-8">
         <Link
-          href="#top"
+          href="/"
           onClick={() => setActiveSection("top")}
           className="flex shrink-0 items-center py-1 focus-visible:rounded-md"
           aria-label="Art Media Ads (P) Limited — Home"
@@ -202,7 +204,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
         >
           {siteConfig.navItems.map((item) => {
             const hasChildren = Boolean(item.children && item.children.length > 0);
-            const isActive = item.sectionId === activeSection;
+            const isActive = (item.href === "/" ? pathname === "/" : pathname.startsWith(item.href));
             const isOpen = openDropdown === item.label;
 
             if (!hasChildren) {
@@ -236,7 +238,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
                 <button
                   type="button"
                   aria-expanded={isOpen}
-                  aria-haspopup="menu"
+                  aria-haspopup="true"
                   onClick={() => setOpenDropdown(isOpen ? null : item.label)}
                   className={`relative inline-flex items-center gap-1 whitespace-nowrap px-2 py-2 text-[13.5px] font-semibold tracking-[-0.01em] transition-colors xl:px-2.5 xl:text-[15.5px] ${isActive || isOpen
                     ? "text-[#1668B2]"
@@ -276,8 +278,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
                                 <a
                                   href={child.href}
                                   role="menuitem"
-                                  onMouseEnter={() => setHoveredSolutionIdx(idx)}
-                                  onFocus={() => setHoveredSolutionIdx(idx)}
+                                  onMouseEnter={() => setHoveredSolutionIdx(idx)} onFocus={() => setHoveredSolutionIdx(idx)}
                                   onClick={() => {
                                     if (child.verticalId && onSelectVertical) {
                                       onSelectVertical(child.verticalId);
@@ -420,7 +421,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
         {/* Mobile menu trigger */}
         <div className="flex items-center gap-2 lg:hidden">
           <a
-            href="#contact"
+            href="/contact"
             className="rounded-full bg-[#1668B2] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#10518C]"
           >
             Inquire
@@ -451,7 +452,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
                     key={item.label}
                     href={item.href}
                     onClick={() => handleNavClick(item)}
-                    className={`block rounded-lg px-3 py-2.5 text-sm font-semibold ${item.sectionId === activeSection
+                    className={`block rounded-lg px-3 py-2.5 text-sm font-semibold ${(item.href === '/' ? pathname === '/' : pathname.startsWith(item.href))
                       ? "bg-[#EEF5FC] text-[#1668B2]"
                       : "text-[#0A0A0A] hover:bg-[#F6F8FB]"
                       }`}

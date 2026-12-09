@@ -1,3 +1,4 @@
+import { services } from "./catalogue";
 import type { SiteConfig } from "@/types/site";
 
 export const siteConfig: SiteConfig = {
@@ -13,7 +14,7 @@ export const siteConfig: SiteConfig = {
   logoColorSrc: "/brand/logo-color.png",
   logoWhiteSrc: "/brand/logo-white.png",
   footerBgSrc: "/brand/footer-bg.webp",
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? null,
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "919833391905",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "info@artmediaadvt.com",
   contactPhone: process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "+91 22 2806 5555",
   websiteUrl: "https://artmediaadvt.com",
@@ -24,115 +25,18 @@ export const siteConfig: SiteConfig = {
   officeAddress:
     "D-102, Krishna Nagari, S.V. Road, Borivali West, Mumbai – 400092, Maharashtra, India",
   socialLinks: {
-    linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? null,
-    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? null,
-    facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL ?? null,
+    linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://www.linkedin.com/company/art-media-advertising",
+    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/artmediaadvertising",
+    facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/artmediaadvertisement",
     youtube: process.env.NEXT_PUBLIC_YOUTUBE_URL ?? null,
   },
   navItems: [
-    {
-      label: "Home",
-      href: "#top",
-      sectionId: "top",
-    },
-    {
-      label: "About Us",
-      href: "#about",
-      sectionId: "about",
-    },
-    {
-      label: "Our Solutions",
-      href: "#solutions",
-      sectionId: "solutions",
-      children: [
-        {
-          label: "Outdoor Advertising (OOH)",
-          description:
-            "Hoardings, gantries, bus shelters, pole kiosks, train media & transit formats across India.",
-          href: "#solutions",
-          verticalId: "outdoor-advertising",
-          badge: "Core Ownership",
-          previewSrc: "/media/ooh-hoardings.jpg",
-          previewAlt: "Art Media large-format highway hoarding over dense urban traffic",
-          previewCaption: "Commanding expressways, gantries & commuter corridors across India.",
-        },
-        {
-          label: "Indoor Advertising",
-          description:
-            "High-dwell interior media across transit concourses, commercial hubs & ambient touchpoints.",
-          href: "#solutions",
-          verticalId: "indoor-advertising",
-          previewSrc: "/media/ooh-train-media.jpg",
-          previewAlt: "Illuminated Art Media commuter rail platform display",
-          previewCaption: "Targeted visibility across high-footfall indoor concourses & transit hubs.",
-        },
-        {
-          label: "Digital Marketing",
-          description:
-            "Search, social, performance & omnichannel amplification aligned with physical reach.",
-          href: "#solutions",
-          verticalId: "digital-marketing",
-          previewSrc: "/media/hero-poster.jpg",
-          previewAlt: "Dual illuminated Art Media screens overlooking the evening city skyline",
-          previewCaption: "Omnichannel brand amplification linking physical presence to digital action.",
-        },
-        {
-          label: "Events & Entertainment",
-          description:
-            "Brand activations, sponsored events & live experiential productions.",
-          href: "#solutions",
-          verticalId: "events-entertainment",
-          previewSrc: "/media/ooh-pole-kiosks.jpg",
-          previewAlt: "Art Media sequential kiosks along a bustling Mumbai heritage avenue",
-          previewCaption: "Live activations, sponsored gatherings & experiential brand storytelling.",
-        },
-      ],
-    },
-    {
-      label: "Projects",
-      href: "#media-formats",
-      sectionId: "media-formats",
-    },
-    {
-      label: "Awards & Recognition",
-      href: "#corporate-pillars",
-      sectionId: "corporate-pillars",
-    },
-    {
-      label: "Sponsored Events",
-      href: "#corporate-pillars",
-      sectionId: "corporate-pillars",
-    },
-    {
-      label: "More",
-      href: "#corporate-pillars",
-      children: [
-        {
-          label: "CSR Initiatives",
-          description: "Community responsibility and civic commitments.",
-          href: "#corporate-pillars",
-        },
-        {
-          label: "Careers",
-          description: "Join our Mumbai media and campaign execution teams.",
-          href: "#corporate-pillars",
-        },
-        {
-          label: "Blogs & Insights",
-          description: "Perspectives on OOH, urban media & 360° campaigns.",
-          href: "#faq",
-        },
-        {
-          label: "Privacy & Cookie Policies",
-          description: "Data governance and cookie preferences.",
-          href: "#footer",
-        },
-      ],
-    },
-    {
-      label: "Contact Us",
-      href: "#contact",
-      sectionId: "contact",
-    },
-  ],
+    {label:"Home",href:"/"},{label:"About Us",href:"/about"},
+    {label:"Our Solutions",href:"/services",children:[
+      {label:"All services",description:"Browse the complete service directory.",href:"/services",previewSrc:"/media/hero-poster.jpg",previewAlt:"Mumbai media network"},
+      ...services.slice(0,6).map(service=>({label:service.title,description:service.intro,href:"/services/"+service.slug,previewSrc:"/media/"+service.image+".jpg",previewAlt:service.title,previewCaption:service.planning}))
+    ]},
+    {label:"Portfolio",href:"/portfolio"},{label:"Awards",href:"/awards-recognition"},
+    {label:"Careers",href:"/careers"},{label:"Contact",href:"/contact"}
+  ]
 };

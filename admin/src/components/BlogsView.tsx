@@ -43,119 +43,11 @@ import BlogPreviewModal from './BlogPreviewModal';
 
 const { Title, Text } = Typography;
 
-const FALLBACK_STORAGE_KEY = 'artmedia_blogs_fallback_v1';
-
-const FALLBACK_POSTS: BlogPost[] = [
-  {
-    id: 'local-1',
-    title: 'Mumbai Metro Line 3: High-Impact Transit Branding Guide 2026',
-    slug: 'mumbai-metro-line-3-transit-branding-2026',
-    excerpt:
-      'How brands can capture high-dwell commuter attention across BKC, Worli, and Airport Metro stations.',
-    coverImageUrl: '',
-    coverCaption: '',
-    category: 'Outdoor (OOH)',
-    tags: ['Mumbai OOH', 'Metro Transit', 'DOOH'],
-    authorName: 'Art Media Editorial',
-    readingTimeMin: 3,
-    status: 'PUBLISHED',
-    isFeatured: true,
-    seoTitle: 'Mumbai Metro Line 3 Transit Branding Guide | Art Media',
-    seoDescription:
-      'Discover high-ROI transit advertising formats along Mumbai Metro Line 3 with Art Media Ads.',
-    publishedAt: '2026-12-06T10:00:00.000Z',
-    views: 4820,
-    blocks: [
-      {
-        id: 'blk-s1',
-        type: 'heading',
-        level: 2,
-        text: 'Why Mumbai Metro Line 3 Changes Transit Reach',
-      },
-      {
-        id: 'blk-s2',
-        type: 'paragraph',
-        html: '<p>With daily ridership scaling across Cuffe Parade, BKC, and Andheri SEEPZ, <strong>underground concourse branding</strong> delivers uninterrupted dwell time of 6–9 minutes per commuter.</p>',
-      },
-      {
-        id: 'blk-s3',
-        type: 'callout',
-        metric: '3.2x Brand Recall',
-        title: 'Measured across BKC & Western Express Corridors',
-        description:
-          'Campaigns pairing backlit station panels with highway gantries achieved 3.2x higher unaided brand recall in 2026.',
-      },
-      {
-        id: 'blk-s4',
-        type: 'quote',
-        text: 'Transit media in Mumbai is no longer passive background — it is the fastest way to own daily commuter attention at scale.',
-        attribution: 'Art Media OOH Strategy Desk',
-        theme: 'blue',
-      },
-    ],
-    createdAt: '2026-12-04T09:00:00.000Z',
-    updatedAt: '2026-12-08T09:00:00.000Z',
-  },
-  {
-    id: 'local-2',
-    title: 'Integrating DOOH Hoardings with Hyperlocal Search Ads',
-    slug: 'integrating-dooh-with-hyperlocal-search',
-    excerpt:
-      'A practical playbook for pairing Western Express Highway digital boards with Google Search.',
-    coverImageUrl: '',
-    coverCaption: '',
-    category: '360° Campaigns',
-    tags: ['DOOH', 'Search Ads'],
-    authorName: 'Art Media Strategy',
-    readingTimeMin: 2,
-    status: 'DRAFT',
-    isFeatured: false,
-    seoTitle: 'DOOH + Hyperlocal Search Strategy | Art Media Ads',
-    seoDescription:
-      'Learn how 360-degree campaigns pair Mumbai digital hoardings with hyperlocal search ads.',
-    publishedAt: null,
-    views: 0,
-    blocks: [
-      {
-        id: 'blk-s5',
-        type: 'heading',
-        level: 2,
-        text: 'Synchronizing DOOH Dayparting with Local Search',
-      },
-      {
-        id: 'blk-s6',
-        type: 'paragraph',
-        html: '<p>Combining peak-hour digital billboard bursts along the Western Express Highway with geo-fenced search ads drives measurable store footfall.</p>',
-      },
-    ],
-    createdAt: '2026-12-02T09:00:00.000Z',
-    updatedAt: '2026-12-02T09:00:00.000Z',
-  },
-];
-
 const STATUS_TAG_COLOR: Record<BlogStatus, string> = {
   PUBLISHED: 'green',
   SCHEDULED: 'blue',
   DRAFT: 'default',
 };
-
-function loadFallbackPosts(): BlogPost[] {
-  try {
-    const raw = localStorage.getItem(FALLBACK_STORAGE_KEY);
-    if (raw) return JSON.parse(raw) as BlogPost[];
-  } catch {
-    // Ignore storage errors
-  }
-  return FALLBACK_POSTS;
-}
-
-function saveFallbackPosts(posts: BlogPost[]): void {
-  try {
-    localStorage.setItem(FALLBACK_STORAGE_KEY, JSON.stringify(posts));
-  } catch {
-    // Ignore storage errors
-  }
-}
 
 interface BlogsViewProps {
   authorName: string;
@@ -183,7 +75,7 @@ export const BlogsView: React.FC<BlogsViewProps> = ({ authorName }) => {
       setPosts(data);
       setOfflineMode(false);
     } catch {
-      setPosts(loadFallbackPosts());
+      setPosts([]);
       setOfflineMode(true);
     } finally {
       setLoading(false);
@@ -239,38 +131,7 @@ export const BlogsView: React.FC<BlogsViewProps> = ({ authorName }) => {
   const handleSaveFromEditor = async (
     payload: UpsertBlogPayload
   ): Promise<BlogPost> => {
-    if (offlineMode) {
-      const nowIso = new Date().toISOString();
-      if (isNewEditor && !posts.some((p) => p.id === editingPost?.id)) {
-        const created: BlogPost = {
-          ...payload,
-          id: `local-${Date.now()}`,
-          views: 0,
-          createdAt: nowIso,
-          updatedAt: nowIso,
-        };
-        const next = [created, ...posts];
-        setPosts(next);
-        saveFallbackPosts(next);
-        setIsNewEditor(false);
-        setEditingPost(created);
-        return created;
-      }
-      const targetId = editingPost?.id ?? `local-${Date.now()}`;
-      const existing = posts.find((p) => p.id === targetId);
-      const updated: BlogPost = {
-        ...payload,
-        id: targetId,
-        views: existing?.views ?? 0,
-        createdAt: existing?.createdAt ?? nowIso,
-        updatedAt: nowIso,
-      };
-      const next = posts.map((p) => (p.id === targetId ? updated : p));
-      setPosts(next);
-      saveFallbackPosts(next);
-      setEditingPost(updated);
-      return updated;
-    }
+    if (offlineMode) throw new Error('Connect to the API before editing articles.');
 
     if (isNewEditor && editingPost?.id.startsWith('local-')) {
       const created = await createAdminBlog(payload);
@@ -305,21 +166,7 @@ export const BlogsView: React.FC<BlogsViewProps> = ({ authorName }) => {
       blocks: post.blocks,
     };
 
-    if (offlineMode) {
-      const nowIso = new Date().toISOString();
-      const created: BlogPost = {
-        ...payload,
-        id: `local-${Date.now()}`,
-        views: 0,
-        createdAt: nowIso,
-        updatedAt: nowIso,
-      };
-      const next = [created, ...posts];
-      setPosts(next);
-      saveFallbackPosts(next);
-      messageApi.success('Duplicated article as Draft');
-      return;
-    }
+    if (offlineMode) throw new Error('Connect to the API before editing articles.');
 
     const created = await createAdminBlog(payload);
     setPosts((prev) => [created, ...prev]);
@@ -330,27 +177,7 @@ export const BlogsView: React.FC<BlogsViewProps> = ({ authorName }) => {
     const nextStatus: BlogStatus =
       post.status === 'PUBLISHED' ? 'DRAFT' : 'PUBLISHED';
 
-    if (offlineMode) {
-      const next = posts.map((p) =>
-        p.id === post.id
-          ? {
-              ...p,
-              status: nextStatus,
-              publishedAt:
-                nextStatus === 'PUBLISHED' && !p.publishedAt
-                  ? new Date().toISOString()
-                  : p.publishedAt,
-              updatedAt: new Date().toISOString(),
-            }
-          : p
-      );
-      setPosts(next);
-      saveFallbackPosts(next);
-      messageApi.success(
-        nextStatus === 'PUBLISHED' ? 'Article published!' : 'Moved to Draft'
-      );
-      return;
-    }
+    if (offlineMode) throw new Error('Connect to the API before editing articles.');
 
     const updated = await updateAdminBlogStatus(post.id, nextStatus);
     setPosts((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
@@ -360,13 +187,7 @@ export const BlogsView: React.FC<BlogsViewProps> = ({ authorName }) => {
   };
 
   const handleDelete = async (post: BlogPost) => {
-    if (offlineMode) {
-      const next = posts.filter((p) => p.id !== post.id);
-      setPosts(next);
-      saveFallbackPosts(next);
-      messageApi.success(`Deleted "${post.title}"`);
-      return;
-    }
+    if (offlineMode) throw new Error('Connect to the API before editing articles.');
 
     await deleteAdminBlog(post.id);
     setPosts((prev) => prev.filter((p) => p.id !== post.id));
@@ -417,7 +238,7 @@ export const BlogsView: React.FC<BlogsViewProps> = ({ authorName }) => {
         <Alert
           type="info"
           showIcon
-          message="Local Draft Mode — API server offline. Changes are saved in browser storage and will sync to PostgreSQL once api/ is running."
+          message="The article service is unavailable. Reconnect and refresh to edit articles."
           style={{ marginBottom: 16 }}
         />
       )}

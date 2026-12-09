@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
 import "./editorial.css";
+import "@fontsource-variable/strichpunkt-sans";
+import "./public-ui.css";
 import {VisitCounter} from "@/components/layout/VisitCounter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -38,7 +40,7 @@ export const metadata: Metadata = {
         url: "/media/hero-poster.jpg",
         width: 1920,
         height: 823,
-        alt: "Art Media Ads (P) Limited — Elevate Your Brand's Visibility",
+        alt: "Art Media Ads (P) Limited - Elevate Your Brand's Visibility",
       },
     ],
   },
@@ -56,10 +58,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      
-    >
+    <html lang="en">
       <body className="min-h-screen antialiased"><VisitCounter/><SiteHeader />{children}<SiteFooter /><FloatingActions /></body>
     </html>
   );

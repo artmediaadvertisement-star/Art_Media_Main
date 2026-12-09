@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Pause, Play } from "lucide-react";
 import { heroContent } from "@/data/home";
-import { ArrowFillButton } from "@/components/ui/ArrowFillButton";
 
 export function HeroSection() {
   const video = useRef<HTMLVideoElement>(null);
@@ -67,7 +66,7 @@ export function HeroSection() {
           <button type="button" aria-label={playing ? "Pause background video" : "Play background video"}
             className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-white/40 bg-black/45 px-3 text-xs font-semibold text-white backdrop-blur-sm hover:bg-black/70"
             onClick={() => void togglePlayback()}>
-            {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+            <span className="icon-swap" data-alternate={playing}><Play size={16} aria-hidden="true" /><Pause size={16} aria-hidden="true" /></span>
             <span className="hidden sm:inline">{playing ? "Pause video" : "Play video"}</span>
           </button>
         </div>
@@ -81,35 +80,18 @@ export function HeroSection() {
 
       {/* Foreground content lockup (bottom-left matching reference layout) */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col justify-end px-5 pb-36 pt-40 sm:px-6 sm:pb-16 sm:pt-28 lg:px-8 lg:pb-20">
-        <div className="max-w-2xl animate-fade-up">
-          <h1 className="font-sans text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[4rem]">
-            {heroContent.headlinePrimary}
-            <span className="mt-1 block">
-              <span className="font-serif-accent font-normal italic text-[#69b4f7] sm:text-[#1668B2] drop-shadow-[0_2px_14px_rgba(238,245,252,0.18)]">
-                {heroContent.headlineAccent}
-              </span>
-            </span>
+        <div className="hero-lockup">
+          <h1>
+            Outdoor advertising in Mumbai
           </h1>
 
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[#EEF5FC]/90 sm:text-lg">
-            {heroContent.subheadline}
+            Hoardings, transit media, digital campaigns and live events across India.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <ArrowFillButton
-              btnText="Plan a campaign"
-              href="/contact"
-              bgColor="rgba(9, 13, 22, 0.55)"
-              borderColor="rgba(255, 255, 255, 0.8)"
-              textColor="#FFFFFF"
-              fillBgColor="#1668B2"
-              fillTextColor="#FFFFFF"
-              hoverFillBgColor="#1668B2"
-              hoverFillTextColor="#FFFFFF"
-              arrowColor="#FFFFFF"
-              hoverArrowColor="#FFFFFF"
-            />
-            <Link href="/portfolio" className="rounded-full border border-white/80 px-4 py-2 text-sm font-bold text-white">View portfolio</Link>
+            <Link href="/contact" className="action-link">Plan a campaign</Link>
+            <Link href="/portfolio" className="hero-secondary">View portfolio</Link>
           </div>
         </div>
       </div>

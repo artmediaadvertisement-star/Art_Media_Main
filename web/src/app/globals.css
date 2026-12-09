@@ -1,13 +1,11 @@
 @import "tailwindcss";
 
-@font-face{font-family:Syne;src:url('/fonts/syne.ttf') format('truetype');font-weight:400 800;font-display:swap}
-@font-face{font-family:Manrope;src:url('/fonts/manrope.ttf') format('truetype');font-weight:200 800;font-display:swap}
-@font-face{font-family:'Instrument Serif';src:url('/fonts/instrumentserif.ttf') format('truetype');font-style:italic;font-display:swap}
 :root {
-  --font-syne: 'Syne';
-  --font-manrope: 'Manrope';
-  --font-instrument-serif: 'Instrument Serif';
-  --brand-primary: #1469b3;
+  --font-public: "Strichpunkt Sans Variable", Arial, sans-serif;
+  --font-syne: var(--font-public);
+  --font-manrope: var(--font-public);
+  --font-instrument-serif: var(--font-public);
+  --brand-primary: #1668B2;
   --brand-deep: #10518C;
   --brand-soft: #EEF5FC;
   --surface-white: #FFFFFF;

@@ -9,5 +9,5 @@ export function PageFrame({ title, intro, children, parent }: { title: string; i
 }
 
 export function CampaignLink({ service }: { service?: string }) {
-  return <Link className="action-link" href={service ? "/contact?service=" + encodeURIComponent(service) : "/contact"}>Plan a campaign <span aria-hidden="true">↗</span></Link>;
+  return <Link className="action-link" href={service ? "/contact?service=" + encodeURIComponent(service) : "/contact"}>Plan a campaign</Link>;
 }

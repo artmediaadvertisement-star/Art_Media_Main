@@ -1,65 +1,67 @@
-"use client";
-
-import { useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
-import { portfolio } from "@/data/portfolio";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { HeroSection } from "@/components/home/HeroSection";
-import { HeritageStatsSection } from "@/components/home/HeritageStatsSection";
-import { AboutPreviewSection } from "@/components/home/AboutPreviewSection";
-import { SolutionsSection } from "@/components/home/SolutionsSection";
-import { MediaFormatsSection } from "@/components/home/MediaFormatsSection";
 import { FaqSection } from "@/components/home/FaqSection";
-import { ContactSection } from "@/components/home/ContactSection";
-import type { SolutionVerticalId } from "@/types/site";
+import { portfolio } from "@/data/portfolio";
+
+const solutions = [
+  ["Outdoor media", "Hoardings, gantries, street furniture and digital screens.", "outdoor-media"],
+  ["Indoor media", "Advertising in malls, workplaces and hospitality venues.", "indoor-media"],
+  ["Digital marketing", "Search, social media and performance campaigns.", "digital-marketing"],
+  ["Events & entertainment", "Brand activations, launches and sponsorships.", "events-entertainment"],
+];
 
 export function HomePageClient() {
-  const [activeVertical, setActiveVertical] = useState<SolutionVerticalId>(
-    "outdoor-advertising"
-  );
-  const [inquiryVertical, setInquiryVertical] = useState<
-    SolutionVerticalId | "integrated-360"
-  >("outdoor-advertising");
-
-  const handleSelectVertical = (id: SolutionVerticalId) => {
-    setActiveVertical(id);
-    setInquiryVertical(id);
-  };
-
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#0A0A0A]">
+    <main className="home-editorial">
+      <HeroSection />
+      <section className="page-width home-block" aria-labelledby="featured-campaigns">
+        <div className="home-section-head">
+          <h2 id="featured-campaigns">Media in the field</h2>
+          <Link className="editorial-link" href="/portfolio">View portfolio <ArrowUpRight size={17} aria-hidden="true" /></Link>
+        </div>
+        <div className="home-work">
+          {portfolio.slice(0, 3).map((photo) => (
+            <Link key={photo.id} href={`/portfolio/${photo.id}`} className="work-placement">
+              <div className="work-image">
+                <Image src={photo.imageSrc} alt={photo.imageAlt} fill sizes="(max-width: 700px) 100vw, (max-width: 1200px) 55vw, 640px" />
+              </div>
+              <h3>{photo.title}</h3>
+              <p>{photo.categoryLabel}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
 
-      <main className="flex-1">
-        <HeroSection />
-        <HeritageStatsSection />
-        <AboutPreviewSection />
-        <SolutionsSection
-          activeVertical={activeVertical}
-          onSelectVertical={handleSelectVertical}
-          onInquireVertical={handleSelectVertical}
-        />
-        <div className="page-width py-10"><Link className="action-link" href="/services">Explore all advertising services ↗</Link></div>
-        <section className="page-width py-10" aria-labelledby="featured-campaigns">
-          <h2 id="featured-campaigns" className="mb-5 text-3xl font-bold">Media in the field</h2>
-          <div className="content-grid">
-            {portfolio.slice(0, 3).map(photo => (
-              <Link className="content-card" key={photo.id} href={"/portfolio/" + photo.id}>
-                <Image src={photo.imageSrc} alt={photo.imageAlt} width={624} height={420}/>
-                <small>{photo.categoryLabel}</small>
-                <h3>{photo.title}</h3>
-              </Link>
-            ))}
+      <section className="home-services" aria-labelledby="home-solutions">
+        <div className="page-width home-block home-split">
+          <div>
+            <h2 id="home-solutions">Advertising services</h2>
+            <Link className="editorial-link" href="/services">All services <ArrowUpRight size={17} aria-hidden="true" /></Link>
           </div>
-          <Link className="action-link mt-5" href="/portfolio">Explore the full portfolio ↗</Link>
-        </section>
-        <MediaFormatsSection />
-        <section className="page-width py-14"><h2 className="mb-7 text-3xl font-bold">Explore Art Media</h2><div className="content-grid">{[["/portfolio","Portfolio","See placements across city streets and commuter routes."],["/sponsored-events","Event partnerships","Explore IIFA, FICCI and campus collaborations."],["/awards-recognition","Awards & recognition","Read the agency’s recognition archive."]].map(([url,title,copy])=><a key={url} href={url} className="content-card"><h3>{title}</h3><p>{copy}</p></a>)}</div></section>
-        <FaqSection />
-        <ContactSection
-          selectedVertical={inquiryVertical}
-          onVerticalChange={setInquiryVertical}
-        />
-      </main>
-    </div>
+          <ul className="editorial-rows">
+            {solutions.map(([title, formats, slug]) => (
+              <li key={slug}><Link href={`/services/${slug}`}><span><strong>{title}</strong><span>{formats}</span></span></Link></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="page-width home-block home-split" aria-labelledby="home-about">
+        <h2 id="home-about">Mumbai media owners since 1997</h2>
+        <div>
+          <p className="home-intro">Art Media Ads owns outdoor media in Mumbai and plans and runs campaigns across India. Our team handles media selection, production and installation.</p>
+          <Link className="editorial-link" href="/about">About Art Media <ArrowUpRight size={17} aria-hidden="true" /></Link>
+        </div>
+      </section>
+      <FaqSection />
+      <section className="home-contact">
+        <div className="page-width home-section-head">
+          <h2>Planning your next campaign?</h2>
+          <Link className="action-link" href="/contact">Send a campaign brief</Link>
+        </div>
+      </section>
+    </main>
   );
 }

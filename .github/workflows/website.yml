@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     services:
       postgres:
@@ -55,4 +55,10 @@ jobs:
           "$RUNNER_TEMP/artmedia-browser/node_modules/.bin/playwright" install --with-deps chromium
           (cd web && npm run start -- --port 3001) > "$RUNNER_TEMP/artmedia-browser-web.log" 2>&1 &
           curl -fsS --retry 12 --retry-all-errors --retry-delay 1 http://127.0.0.1:3001/ >/dev/null
-          PLAYWRIGHT_MODULE="$RUNNER_TEMP/artmedia-browser/node_modules/playwright/index.mjs" node --test tests/browser.test.mjs
+          mkdir -p "$RUNNER_TEMP/artmedia-screenshots"
+          REVIEW_SCREENSHOTS="$RUNNER_TEMP/artmedia-screenshots" PLAYWRIGHT_MODULE="$RUNNER_TEMP/artmedia-browser/node_modules/playwright/index.mjs" node --test tests/browser.test.mjs
+      - name: Save preview screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: art-media-preview
+          path: ${{ runner.temp }}/artmedia-screenshots

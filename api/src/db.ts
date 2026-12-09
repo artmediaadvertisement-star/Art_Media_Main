@@ -1,3 +1,4 @@
+import { intakeSchema } from './intakeSchema.js';
 import bcrypt from 'bcryptjs';
 import { Pool } from 'pg';
 
@@ -26,18 +27,19 @@ export async function initDatabase(): Promise<void> {
     );
   `);
 
+  await pool.query(intakeSchema);
   const { rows } = await pool.query<{ count: string }>(
     'SELECT COUNT(*)::text AS count FROM admin_users'
   );
-  if (Number(rows[0]?.count ?? '0') === 0) {
-    const defaultHash = await bcrypt.hash('Admin@123', 10);
+  if (process.env.BOOTSTRAP_ADMIN_EMAIL && (process.env.BOOTSTRAP_ADMIN_PASSWORD?.length ?? 0) >= 16 && Number(rows[0]?.count ?? '0') === 0) {
+    const defaultHash = await bcrypt.hash(process.env.BOOTSTRAP_ADMIN_PASSWORD!, 12);
 
     await pool.query(
       `
       INSERT INTO admin_users (name, email, password_hash, role, status, last_active_at)
       VALUES ($1, $2, $3, 'Super Admin', 'Active', NOW())
       `,
-      ['Art Media Admin', 'admin@artmediaadvt.com', defaultHash]
+      ['Art Media Admin', process.env.BOOTSTRAP_ADMIN_EMAIL.trim().toLowerCase(), defaultHash]
     );
   }
 
@@ -68,7 +70,7 @@ export async function initDatabase(): Promise<void> {
   const { rows: blogCountRows } = await pool.query<{ count: string }>(
     'SELECT COUNT(*)::text AS count FROM blogs'
   );
-  if (Number(blogCountRows[0]?.count ?? '0') === 0) {
+  if (process.env.SEED_DEMO_BLOGS === 'true' && Number(blogCountRows[0]?.count ?? '0') === 0) {
     const sampleBlocks1 = [
       {
         id: 'blk-1',

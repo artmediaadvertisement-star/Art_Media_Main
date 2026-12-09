@@ -1,0 +1,66 @@
+name: Website verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: artmedia_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 127.0.0.1:5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 3s --health-timeout 3s --health-retries 15
+    env:
+      DATABASE_URL: postgresql://postgres@127.0.0.1:5432/artmedia_test
+      API_BASE_URL: http://127.0.0.1:4000
+      NEXT_PUBLIC_API_BASE_URL: http://127.0.0.1:4000
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Create temporary test credentials
+        run: |
+          echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          echo "BOOTSTRAP_ADMIN_EMAIL=qa@example.invalid" >> "$GITHUB_ENV"
+          echo "BOOTSTRAP_ADMIN_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+      - name: Build API
+        working-directory: api
+        run: npm ci && npm run build
+      - name: Build admin
+        working-directory: admin
+        run: npm ci && npm run build
+      - name: Start isolated API
+        run: |
+          node api/dist/index.js > "$RUNNER_TEMP/artmedia-api.log" 2>&1 &
+          curl -fsS --retry 15 --retry-all-errors --retry-delay 1 http://127.0.0.1:4000/api/health
+      - name: Build public website
+        working-directory: web
+        run: npm ci && npm run typecheck && npm run build
+      - name: Verify website and submission flows
+        env:
+          CAL_BOOKING_OPTIONS: |-
+            Campaign consultation|https://cal.com/artmedia-ci/consultation
+            Partnership meeting|https://cal.com/team/artmedia-ci/partnerships
+        run: |
+          (cd web && npm run start) > "$RUNNER_TEMP/artmedia-web.log" 2>&1 &
+          curl -fsS --retry 15 --retry-all-errors --retry-delay 1 http://127.0.0.1:3000/ >/dev/null
+          node --test tests/website.test.mjs
+      - name: Check desktop and mobile navigation
+        run: |
+          npm install --prefix "$RUNNER_TEMP/artmedia-browser" playwright@1.57.0
+          "$RUNNER_TEMP/artmedia-browser/node_modules/.bin/playwright" install --with-deps chromium
+          mkdir -p "$RUNNER_TEMP/artmedia-screenshots"
+          REVIEW_SCREENSHOTS="$RUNNER_TEMP/artmedia-screenshots" PLAYWRIGHT_MODULE="$RUNNER_TEMP/artmedia-browser/node_modules/playwright/index.mjs" node --test tests/browser.test.mjs
+      - name: Save preview screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: art-media-preview
+          path: ${{ runner.temp }}/artmedia-screenshots

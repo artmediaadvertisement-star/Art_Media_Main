@@ -99,3 +99,18 @@ export interface UpsertBlogPayload {
   publishedAt: string | null;
   blocks: BlogBlock[];
 }
+
+export interface WebsiteOverviewMetrics {
+  activeInquiries: number | null;
+  meetingRequests: number | null;
+  pageViews: number | null;
+  openJobs: number | null;
+  newApplications: number | null;
+  publishedArticles: number | null;
+}
+
+export interface WebsiteNotification {
+  audience: 'staff' | 'customer' | 'meeting-confirmation';
+  status: 'setup_required' | 'queued' | 'retrying' | 'accepted' | 'failed';
+  sentAt: string | null;
+}

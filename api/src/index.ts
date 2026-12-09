@@ -7,6 +7,10 @@ import { adminBlogRouter, publicBlogRouter } from './routes/blogs.js';
 import teamRoutes from './routes/team.js';
 import uploadRoutes from './routes/uploads.js';
 
+import { website } from './routes/website.js';
+import { startEmailWorker } from './mail.js';
+import { getJwtSecret } from './middleware/auth.js';
+getJwtSecret();
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
 
@@ -35,14 +39,21 @@ app.get('/api/health', async (_req, res) => {
   }
 });
 
+app.use('/api', (_req,res,next)=>{res.setHeader('Cache-Control','no-store');next();}, website);
 app.use('/api/auth', authRoutes);
 app.use('/api/blogs', publicBlogRouter);
 app.use('/api/admin/team', teamRoutes);
 app.use('/api/admin/blogs', adminBlogRouter);
 app.use('/api/admin/uploads', uploadRoutes);
 
+app.use((err:unknown,_req:express.Request,res:express.Response,_next:express.NextFunction)=>{
+  const status=(err as {status?:number})?.status;
+  res.status(status && status>=400 && status<=599 ? status : 500).json({message:'The request could not be completed.'});
+});
+
 initDatabase()
   .then(() => {
+    startEmailWorker();
     app.listen(PORT, () => {
       console.log(`Art Media API listening on http://localhost:${PORT}`);
     });

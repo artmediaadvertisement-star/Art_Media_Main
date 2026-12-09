@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import {siteConfig} from "@/data/site";
+import { usePathname } from "next/navigation";
 import { ArrowUp, Cookie } from "lucide-react";
 
 const COOKIE_STORAGE_KEY = "artmedia_cookie_consent_v1";
@@ -16,7 +18,7 @@ function subscribeCookieChoice(callback: () => void) {
 }
 
 function getClientCookieChoice(): string {
-  return window.localStorage.getItem(COOKIE_STORAGE_KEY) ?? "unknown";
+  try{return window.localStorage.getItem(COOKIE_STORAGE_KEY) ?? "unknown";}catch{return "essential";}
 }
 
 function getServerCookieChoice(): string {
@@ -24,6 +26,8 @@ function getServerCookieChoice(): string {
 }
 
 export function FloatingActions() {
+  const pathname = usePathname();
+  const showWhatsApp = pathname !== "/contact" && !pathname.startsWith("/careers");
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   const cookieStatus = useSyncExternalStore(
@@ -69,8 +73,7 @@ export function FloatingActions() {
                   Cookie Preferences
                 </h2>
                 <p className="mt-1 text-xs leading-relaxed text-[#4B5563]">
-                  We use essential storage to keep navigation smooth and remember your
-                  preferences.
+                  We remember your choice in this browser. Allow optional analytics to help us understand which pages visitors use.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -94,7 +97,7 @@ export function FloatingActions() {
         </aside>
       ) : null}
 
-      {/* Back-to-Top Floating Button */}
+      {showWhatsApp && siteConfig.whatsappNumber && <a className="fixed bottom-20 right-5 z-40 rounded-full bg-green-800 px-4 py-3 text-sm font-bold text-white" href={"https://wa.me/"+siteConfig.whatsappNumber.replace(/\D/g,"")}>WhatsApp</a>}
       {showBackToTop ? (
         <div className="fixed bottom-5 right-5 z-40 sm:bottom-6 sm:right-6">
           <button

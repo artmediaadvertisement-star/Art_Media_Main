@@ -5,7 +5,7 @@ export interface ApiClientConfig {
 export function getApiConfig(): ApiClientConfig {
   const raw = process.env.NEXT_PUBLIC_API_BASE_URL?.trim() ?? "";
   return {
-    baseUrl: raw.length > 0 ? raw.replace(/\/+$/, "") : null,
+    baseUrl: raw.length > 0 ? raw.replace(/\/+$/, "") : process.env.NODE_ENV === "development" ? "http://localhost:4000" : null,
   };
 }
 
@@ -16,11 +16,12 @@ export async function postJson<TRequest, TResponse>(
 ): Promise<TResponse> {
   const { baseUrl } = getApiConfig();
   if (!baseUrl) {
-    throw new Error("API_BASE_URL_NOT_CONFIGURED");
+    throw new Error("Online submissions are unavailable. Please email info@artmediaadvt.com.");
   }
 
   const response = await fetch(`${baseUrl}${path}`, {
     method: "POST",
+    cache: "no-store",
     headers: {
       "Content-Type": "application/json",
     },

@@ -1,7 +1,26 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { heroContent } from "@/data/home";
 import { ArrowFillButton } from "@/components/ui/ArrowFillButton";
 
 export function HeroSection() {
+  const video = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const player = video.current;
+    const sync = () => {
+      if (motion.matches) player?.pause();
+      else if (!connection?.saveData) void player?.play().catch(() => {});
+    };
+    sync();
+    motion.addEventListener("change", sync);
+    return () => motion.removeEventListener("change", sync);
+  }, []);
+
   return (
     <section
       id="top"
@@ -10,11 +29,13 @@ export function HeroSection() {
     >
       {/* Looping pure-media AV background (4K-sourced avartmedia.mp4, cropped H.264) */}
       <video
-        autoPlay
+        ref={video}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
         muted
         loop
         playsInline
-        preload="auto"
+        preload="none"
         poster={heroContent.posterSrc}
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover object-center"
@@ -46,8 +67,8 @@ export function HeroSection() {
 
           <div className="mt-7 flex flex-wrap items-center">
             <ArrowFillButton
-              btnText={heroContent.ctaLabel}
-              href={heroContent.ctaHref}
+              btnText="Plan a campaign"
+              href="/contact"
               bgColor="rgba(9, 13, 22, 0.55)"
               borderColor="rgba(255, 255, 255, 0.8)"
               textColor="#FFFFFF"
@@ -58,9 +79,14 @@ export function HeroSection() {
               arrowColor="#FFFFFF"
               hoverArrowColor="#FFFFFF"
             />
+            <Link href="/portfolio" className="ml-4 rounded-full border border-white/80 px-4 py-2 text-sm font-bold text-white">View portfolio</Link>
           </div>
         </div>
       </div>
+      <button type="button" className="absolute bottom-5 right-4 z-20 rounded-full bg-black/80 px-4 py-2 text-xs font-semibold text-white sm:bottom-8 sm:right-8"
+        onClick={() => playing ? video.current?.pause() : void video.current?.play().catch(() => {})}>
+        {playing ? "Pause background video" : "Play background video"}
+      </button>
     </section>
   );
 }

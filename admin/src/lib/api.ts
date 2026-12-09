@@ -36,7 +36,7 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(
+export async function request<T>(
   path: string,
   options: RequestInit = {}
 ): Promise<T> {
@@ -53,6 +53,7 @@ async function request<T>(
     ...options,
     headers,
     credentials: 'include',
+    cache: 'no-store',
   });
 
   const data = (await res.json().catch(() => ({}))) as {
@@ -280,4 +281,19 @@ export async function uploadAdminMedia(
     // Fallback to instant local preview Data URL if API/R2 is offline
     return { url: dataUrl, fileName: file.name };
   }
+}
+
+export async function downloadApplicationCv(id: string): Promise<void> {
+  const token = getAuthToken();
+  const response = await fetch(API_BASE_URL + '/api/admin/website/applications/' + encodeURIComponent(id) + '/cv', {
+    headers: token ? { Authorization: 'Bearer ' + token } : {},
+    credentials: 'include', cache: 'no-store',
+  });
+  if (!response.ok) throw new ApiError('The CV could not be downloaded.', response.status);
+  const url = URL.createObjectURL(await response.blob());
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'art-media-application.pdf';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

@@ -1,0 +1,9 @@
+import Link from "next/link";
+import {PageFrame} from "@/components/layout/PageFrame";
+import {portfolio} from "@/data/portfolio";
+import {Gallery} from "@/components/home/Gallery";
+export const metadata={title:"Portfolio",alternates:{canonical:"/portfolio"}};
+export default async function Portfolio({searchParams}:{searchParams:Promise<{format?:string;industry?:string}>}){
+const {format="",industry=""}=await searchParams;
+const photos=portfolio.filter(p=>(!format||p.category===format)&&(!industry||p.industry===industry));
+return <PageFrame title="Portfolio" intro="Explore placements from the Art Media network, from station platforms to arterial roads."><form className="filter-row"><label>Format<select name="format" defaultValue={format}><option value="">All formats</option>{[["roadside","Roadside"],["transit","Transit"],["street","Street furniture"],["indoor","Indoor"],["digital","Digital outdoor"],["events","Events & exhibitions"],["podcasts","Podcasts"]].map(([v,l])=><option value={v} key={v}>{l}</option>)}</select></label><label>Industry<select name="industry" defaultValue={industry}><option value="">All industries</option>{["Education","Healthcare","Finance","FMCG","Entertainment","Jewellery & fashion","Real estate"].map(i=><option key={i}>{i}</option>)}</select></label><button className="primary">Apply filters</button><Link href="/portfolio">Clear</Link></form>{photos.length?<><div className="content-grid">{photos.map(p=><Link href={"/portfolio/"+p.id} className="content-card" key={p.id}><img loading="lazy" width="640" height="400" src={p.imageSrc} alt={p.imageAlt}/><small>{p.categoryLabel}</small><h3>{p.title}</h3></Link>)}</div><div className="link-row"><Gallery photos={photos}/></div></>:<p>No published case studies match these filters. <Link href="/sponsored-events">Explore event partnerships</Link> or <Link href="/contact">request relevant work</Link>.</p>}</PageFrame>;}

@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { pool } from '../db.js';
-import { requireAuth } from '../middleware/auth.js';
+import { requireAuth, allowRoles } from '../middleware/auth.js';
 
 const router = Router();
 
@@ -11,7 +11,7 @@ const ALLOWED_ROLES = [
   'Sales Lead',
 ] as const;
 
-router.use(requireAuth);
+router.use(requireAuth, allowRoles());
 
 router.get('/', async (_req, res) => {
   try {

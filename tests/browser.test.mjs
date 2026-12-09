@@ -35,10 +35,10 @@ test('desktop services, mobile navigation and gallery controls', async () => {
     const title = await hero.getByRole('heading', {level: 1}).boundingBox();
     const navbar = await mobile.getByRole('banner').boundingBox();
     assert.ok(heroVideo && title && navbar);
-    assert.ok(heroVideo.y >= navbar.y + navbar.height - 1, 'mobile header must not cover the video');
-    assert.ok(heroVideo.y + heroVideo.height <= title.y, 'headline must sit below the mobile video');
-    assert.ok(Math.abs(heroVideo.width / heroVideo.height - 1920 / 820) < 0.05, 'show the video at its original aspect ratio');
-    assert.equal(await video.evaluate(element => getComputedStyle(element).objectFit), 'contain');
+    assert.ok(heroVideo.y <= navbar.y + 1, 'the video starts behind the header');
+    assert.ok(title.y > navbar.y + navbar.height && title.y < heroVideo.y + heroVideo.height, 'the headline overlays the hero below the header');
+    assert.ok(heroVideo.height >= 840, 'the video fills the mobile viewport');
+    assert.equal(await video.evaluate(element => getComputedStyle(element).objectFit), 'cover');
     assert.equal(await video.getAttribute('poster'), '/media/hero-poster.jpg');
     await hero.getByRole('button', { name: /background video/ }).waitFor();
     if (process.env.REVIEW_SCREENSHOTS) await mobile.screenshot({path: join(process.env.REVIEW_SCREENSHOTS, 'homepage-mobile.png')});

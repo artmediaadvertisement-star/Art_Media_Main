@@ -8,9 +8,9 @@ The `web`, `api` and `admin` applications run independently. Use Node.js 24 and 
 
 ## Integrations
 
-- Set `CAL_BOOKING_OPTIONS` with one `Label|https://cal.com/team/event` pair per line. With no listed event options, /contact offers a meeting request with a preferred time in IST.
+- Set `CAL_BOOKING_OPTIONS` with one label and Cal.com booking URL separated by `|` on each line. The site accepts personal event links such as `https://cal.com/handle/event` and team event links such as `https://cal.com/team/handle/event`. The native form records a preferred time in IST. Sales can confirm it from the inquiries desk after checking availability. This queues an email and staff can coordinate joining details by reply.
 - Set `CAREERS_FORM_URL` to open an approved Google Form. The built-in application uses CV links by default and also accepts PDF files when a private R2 bucket is configured. External Google Form submissions stay in Google Forms.
-- Configure `RESEND_API_KEY`, a verified `MAIL_FROM`, `LEADS_EMAIL` and `CAREERS_EMAIL` in the API. The database retains the request and email delivery queue during provider outages.
+- Configure `RESEND_API_KEY`, a verified `MAIL_FROM`, `LEADS_EMAIL` and `CAREERS_EMAIL` in the API. The database retains requests and the email queue during provider outages. The admin shows queued, retrying, provider-accepted, failed and sender-setup states.
 - Set the R2 account credentials and public blog image bucket and URL in the API. Use a separate private R2 bucket for applications and grant the API access to both. Only authorised hiring staff can download PDF files via the admin.
 - The optional local review gallery uses `NEXT_PUBLIC_INCLUDE_CAMPAIGN_PHOTOS=true` and the designated WebP files under `public/media/portfolio`. The repository build includes the existing media files.
 

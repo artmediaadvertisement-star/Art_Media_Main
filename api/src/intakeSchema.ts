@@ -16,6 +16,11 @@ CREATE TABLE IF NOT EXISTS website_mail (
   audience text NOT NULL, attempts int NOT NULL DEFAULT 0, available_at timestamptz DEFAULT now(),
   sent_at timestamptz, UNIQUE(request_id,audience)
 );
+ALTER TABLE website_requests ADD COLUMN IF NOT EXISTS meeting_confirmed_at timestamptz;
+ALTER TABLE website_requests ADD COLUMN IF NOT EXISTS meeting_confirmed_by integer;
+ALTER TABLE website_mail ADD COLUMN IF NOT EXISTS failed_at timestamptz;
+CREATE INDEX IF NOT EXISTS website_mail_next_attempt ON website_mail(available_at, id)
+  WHERE sent_at IS NULL AND failed_at IS NULL;
 CREATE TABLE IF NOT EXISTS website_views (
   day date NOT NULL DEFAULT current_date, path text NOT NULL, views bigint NOT NULL DEFAULT 1,
   PRIMARY KEY(day,path)

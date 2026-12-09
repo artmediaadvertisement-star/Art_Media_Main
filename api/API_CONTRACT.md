@@ -53,3 +53,21 @@ Full CRUD and status transitions (`DRAFT | SCHEDULED | PUBLISHED`) for structure
 
 ## Media Uploads (`/api/admin/uploads`) *(Requires Auth)*
 Validates image upload payloads and returns `{ url, fileName, storage }`.
+
+## Website and operations
+
+| Method and path | Access and behavior |
+| --- | --- |
+| `POST /api/contact` | Public. Accepts an inquiry or manual meeting request. Requires a UUID `requestId`, `fullName`, `email` and `message`. A meeting also requires a future `preferredTime` as `YYYY-MM-DDTHH:mm` in IST. Accepts optional company, service, deal preference, city and phone details. Returns `{ referenceId }` with 201 on creation and 200 on an identical retry. Returns 409 if the request ID is reused with different data. |
+| `GET /api/careers`, `GET /api/careers/:id` | Public. Returns open jobs only. Closed or missing jobs return 404 on the detail endpoint. |
+| `GET /api/careers/settings` | Public. Returns `{ pdfUpload: boolean }` for private CV storage availability. |
+| `POST /api/careers/applications` | Public. Accepts a request ID, contact and qualification details, profile, optional open job ID and an HTTPS CV link or supported base64 PDF. Returns the same receipt shape as contact. |
+| `POST /api/views` | Public. Counts a validated pathname from a consented browser. Returns 204. |
+| `GET /api/admin/website/overview` | Authenticated. Returns `{ metrics: WebsiteOverviewMetrics }`. Inaccessible counts are null. Page views are consented activity for the last 30 days. Other counts reflect current records. |
+| `GET /api/admin/website/leads`, `GET /api/admin/website/applications` | Sales Lead or HR Manager respectively, with Super Admin access to both. Returns `{ records }` with `meetingConfirmedAt` and `notifications: WebsiteNotification[]`. An accepted email was accepted by Resend. Inbox delivery is separate. |
+| `PATCH /api/admin/website/leads/:id`, `PATCH /api/admin/website/applications/:id` | Access matches the list endpoint. Updates workflow status via `{ status }` and returns 204. |
+| `POST /api/admin/website/meetings/:id/confirm` | Sales Lead or Super Admin. Confirms the stored requested time and queues one email atomically. Returns 204 for first or repeated confirmation, 404 for a missing meeting and 409 for an unconfirmed past or closed request. Staff coordinates calendar availability and joining details. Cal.com manages its own bookings. |
+| `GET /api/admin/website/jobs`, `PUT /api/admin/website/jobs/:id` | HR Manager or Super Admin. Lists or upserts job openings, including their publication status. |
+| `GET /api/admin/website/applications/:id/cv` | HR Manager or Super Admin. Streams the stored private PDF as an attachment. |
+
+The email worker queues customer receipts, staff notifications and sales-confirmed meeting emails. Retries are bounded and reuse the same provider idempotency key. The email queue remains visible if sender credentials are unavailable.

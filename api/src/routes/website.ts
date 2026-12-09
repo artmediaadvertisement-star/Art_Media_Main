@@ -3,6 +3,7 @@ import { Router, type RequestHandler } from 'express';
 import rateLimit from 'express-rate-limit';
 import { pool } from '../db.js';
 import { requireAuth, allowRoles } from '../middleware/auth.js';
+import { mailConfigured } from '../mail.js';
 import { bucketConfigured, r2Request } from '../r2.js';
 
 export const website = Router();
@@ -93,6 +94,67 @@ website.post('/views',rateLimit({windowMs:60000,limit:90}),wrap(async(req,res)=>
   await pool.query('INSERT INTO website_views(path) VALUES($1) ON CONFLICT(day,path) DO UPDATE SET views=website_views.views+1',[path]);res.sendStatus(204);
 }));
 website.use('/admin/website',requireAuth);
+website.get('/admin/website/overview', wrap(async (req, res) => {
+  const role = req.adminUser?.role;
+  const can = (name: string) => role === 'Super Admin' || role === name;
+  const { rows: [metrics] } = await pool.query(`
+    SELECT
+      CASE WHEN $1 THEN (SELECT count(*)::int FROM website_requests WHERE kind = 'inquiry' AND status != 'Closed') END AS "activeInquiries",
+      CASE WHEN $1 THEN (SELECT count(*)::int FROM website_requests WHERE kind = 'meeting' AND status != 'Closed'
+         AND meeting_confirmed_at IS NULL) END AS "meetingRequests",
+      CASE WHEN $1 THEN (SELECT COALESCE(sum(views), 0)::int FROM website_views WHERE day >= current_date - 29) END AS "pageViews",
+      CASE WHEN $2 THEN (SELECT count(*)::int FROM website_jobs WHERE status = 'Open') END AS "openJobs",
+      CASE WHEN $2 THEN (SELECT count(*)::int FROM website_requests WHERE kind = 'application' AND status = 'New') END AS "newApplications",
+      CASE WHEN $3 THEN (SELECT count(*)::int FROM blogs WHERE status = 'PUBLISHED'
+         AND (published_at IS NULL OR published_at <= now())) END AS "publishedArticles"
+  `, [can('Sales Lead'), can('HR Manager'), can('Content Editor')]);
+  res.json({ metrics });
+}));
+
+website.post('/admin/website/meetings/:id/confirm', allowRoles('Sales Lead'), wrap(async (req, res) => {
+  const id = String(req.params.id);
+  if (!uuid.test(id)) { res.sendStatus(400); return; }
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const { rows: [meeting] } = await client.query<{
+      status: string;
+      preferred_time: string | null;
+      meeting_confirmed_at: Date | null;
+    }>(`SELECT status, details->>'preferredTime' AS preferred_time, meeting_confirmed_at
+        FROM website_requests WHERE id=$1 AND kind='meeting' FOR UPDATE`, [id]);
+    if (!meeting) {
+      await client.query('ROLLBACK');
+      res.status(404).json({ message: 'Meeting request not found.' });
+      return;
+    }
+    if (meeting.meeting_confirmed_at) {
+      await client.query('COMMIT');
+      res.sendStatus(204);
+      return;
+    }
+    const time = Date.parse((meeting.preferred_time || '') + '+05:30');
+    if (meeting.status === 'Closed' || !Number.isFinite(time) || time <= Date.now()) {
+      await client.query('ROLLBACK');
+      res.status(409).json({ message: 'This meeting is closed or the requested time has passed.' });
+      return;
+    }
+    await client.query(`UPDATE website_requests
+      SET meeting_confirmed_at=now(), meeting_confirmed_by=$2,
+          status=CASE WHEN status='New' THEN 'Contacted' ELSE status END
+      WHERE id=$1`, [id, req.adminUser?.id]);
+    await client.query(`INSERT INTO website_mail(request_id, audience) VALUES ($1, 'meeting-confirmation')
+      ON CONFLICT (request_id, audience) DO NOTHING`, [id]);
+    await client.query('COMMIT');
+    res.sendStatus(204);
+  } catch (err) {
+    await client.query('ROLLBACK');
+    throw err;
+  } finally {
+    client.release();
+  }
+}));
+
 website.get('/admin/website/analytics',allowRoles('Sales Lead'),wrap(async(_req,res)=>{
   const {rows}=await pool.query("SELECT path,sum(views)::int AS views FROM website_views WHERE day>=current_date-29 GROUP BY path ORDER BY views DESC");res.json({pages:rows});
 }));
@@ -102,7 +164,24 @@ for(const [section,role,kinds,statuses] of [
 ] as const){
   const path='/admin/website/'+section;
   website.get(path,allowRoles(role),wrap(async(_req,res)=>{
-    const {rows}=await pool.query('SELECT id,kind,name,email,details,status,created_at AS "receivedAt" FROM website_requests WHERE kind=ANY($1::text[]) ORDER BY created_at DESC',[kinds]);res.json({records:rows});
+    
+    const { rows } = await pool.query(`
+      SELECT r.id, r.kind, r.name, r.email, r.details, r.status, r.created_at AS "receivedAt",
+        r.meeting_confirmed_at AS "meetingConfirmedAt",
+        COALESCE((
+          SELECT jsonb_agg(jsonb_build_object('audience', m.audience, 'status',
+            CASE
+              WHEN m.sent_at IS NOT NULL THEN 'accepted'
+              WHEN m.failed_at IS NOT NULL OR (m.attempts >= 8 AND m.available_at <= now()) THEN 'failed'
+              WHEN NOT $2::boolean THEN 'setup_required'
+              WHEN m.attempts > 0 THEN 'retrying'
+              ELSE 'queued'
+            END, 'sentAt', m.sent_at) ORDER BY m.id)
+          FROM website_mail m WHERE m.request_id = r.id
+        ), '[]'::jsonb) AS notifications
+      FROM website_requests r WHERE r.kind=ANY($1::text[]) ORDER BY r.created_at DESC
+    `, [kinds, mailConfigured()]);
+    res.json({ records: rows });
   }));
   website.patch(path+'/:id',allowRoles(role),wrap(async(req,res)=>{
     if(!uuid.test(String(req.params.id))||!(statuses as readonly string[]).includes(req.body?.status)){res.sendStatus(400);return;}

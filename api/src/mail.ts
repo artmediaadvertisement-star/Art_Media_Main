@@ -1,39 +1,128 @@
 import { pool } from './db.js';
 
-// Claim one item at a time. An expired lease can be retried by another worker.
-// A stable provider idempotency key covers a crash after delivery and before acknowledgement.
-async function deliverOne() {
-  const { RESEND_API_KEY, MAIL_FROM, LEADS_EMAIL, CAREERS_EMAIL } = process.env;
-  if (!RESEND_API_KEY || !MAIL_FROM) return false;
-  const { rows } = await pool.query(`
-    UPDATE website_mail SET attempts=attempts+1,available_at=now()+interval '2 minutes'
-    WHERE id=(SELECT id FROM website_mail WHERE sent_at IS NULL AND attempts<8 AND available_at<=now()
-      ORDER BY available_at,id LIMIT 1 FOR UPDATE SKIP LOCKED) RETURNING *
-  `);
-  const mail = rows[0];
-  if (!mail) return false;
-  const { rows: requests } = await pool.query('SELECT * FROM website_requests WHERE id=$1',[mail.request_id]);
-  const entry = requests[0];
-  const staff = mail.audience === 'staff';
+interface MailJob {
+  id: string;
+  request_id: string;
+  audience: 'staff' | 'customer' | 'meeting-confirmation';
+  attempts: number;
+}
+
+interface WebsiteRequest {
+  id: string;
+  kind: 'inquiry' | 'meeting' | 'application';
+  name: string;
+  email: string;
+  details: Record<string, string>;
+}
+
+const maxAttempts = 8;
+
+function mailSettings() {
+  const { RESEND_API_KEY, MAIL_FROM } = process.env;
+  return RESEND_API_KEY && MAIL_FROM ? { apiKey: RESEND_API_KEY, from: MAIL_FROM } : null;
+}
+
+export function mailConfigured() {
+  return mailSettings() !== null;
+}
+
+function buildMessage(entry: WebsiteRequest, audience: MailJob['audience']) {
+  const { LEADS_EMAIL, CAREERS_EMAIL } = process.env;
   const inbox = (entry.kind === 'application' ? CAREERS_EMAIL : LEADS_EMAIL) || 'info@artmediaadvt.com';
-  const reference = entry.id;
-  const subject = staff ? 'New Art Media ' + entry.kind : 'Art Media received your ' + entry.kind;
-  const text = staff ? ['Reference: '+reference,'Name: '+entry.name,'Email: '+entry.email,
-    ...Object.entries(entry.details).filter(([k])=>k!=='cvKey').map(([key,value])=>key+': '+String(value))].join('\n')
-    : 'Thank you for contacting Art Media. Your reference is '+reference+'. Our team will review your '+entry.kind+'.'+(entry.kind==='meeting'?' Your meeting time is pending confirmation.':'');
-  const response = await fetch('https://api.resend.com/emails',{method:'POST',signal:AbortSignal.timeout(12000),
-    headers:{Authorization:'Bearer '+RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'artmedia-'+reference+'-'+mail.audience},
-    body:JSON.stringify({from:MAIL_FROM,to:[staff?inbox:entry.email],reply_to:staff?entry.email:inbox,subject,text})});
-  if (response.ok) await pool.query('UPDATE website_mail SET sent_at=now() WHERE id=$1',[mail.id]);
+  const reference = 'Reference: ' + entry.id;
+
+  if (audience === 'meeting-confirmation') {
+    const time = new Intl.DateTimeFormat('en-IN', {
+      dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Kolkata',
+    }).format(new Date(entry.details.preferredTime + '+05:30'));
+    return {
+      to: [entry.email], reply_to: inbox, subject: 'Your Art Media meeting is confirmed',
+      text: ['Your meeting is confirmed for ' + time + ' IST.', reference, 'Reply to this email to coordinate joining details or request a change.'].join('\n\n'),
+    };
+  }
+
+  if (audience === 'staff') {
+    return {
+      to: [inbox], reply_to: entry.email, subject: 'New Art Media ' + entry.kind,
+      text: ['A new ' + entry.kind + ' is ready in the Art Media admin.', reference, 'Name: ' + entry.name].join('\n'),
+    };
+  }
+
+  return {
+    to: [entry.email], reply_to: inbox, subject: 'Art Media received your ' + entry.kind,
+    text: [
+      'Thank you for contacting Art Media. Our team will review your ' + entry.kind + '.',
+      reference,
+      entry.kind === 'meeting' ? 'A meeting request is pending until confirmed by our team.' : '',
+    ].filter(Boolean).join('\n\n'),
+  };
+}
+
+// Claim one job atomically across workers. A stable provider key covers retry
+// after an ambiguous response or a worker crash following provider acceptance.
+export async function deliverNextWebsiteEmail(send: typeof fetch = fetch): Promise<boolean> {
+  const config = mailSettings();
+  if (!config) return false;
+
+  const { rows: [job] } = await pool.query<MailJob>(`
+    UPDATE website_mail SET attempts=attempts+1, available_at=now()+interval '2 minutes'
+    WHERE id=(
+      SELECT id FROM website_mail
+      WHERE sent_at IS NULL AND failed_at IS NULL AND attempts < $1 AND available_at <= now()
+      ORDER BY available_at, id LIMIT 1 FOR UPDATE SKIP LOCKED
+    ) RETURNING id, request_id, audience, attempts
+  `, [maxAttempts]);
+  if (!job) return false;
+
+  const { rows: [entry] } = await pool.query<WebsiteRequest>(
+    'SELECT id, kind, name, email, details FROM website_requests WHERE id=$1', [job.request_id],
+  );
+  const message = buildMessage(entry, job.audience);
+  let response: Response | undefined;
+  try {
+    response = await send('https://api.resend.com/emails', {
+      method: 'POST',
+      signal: AbortSignal.timeout(12000),
+      headers: {
+        Authorization: 'Bearer ' + config.apiKey,
+        'Content-Type': 'application/json',
+        'Idempotency-Key': 'artmedia-' + entry.id + '-' + job.audience,
+      },
+      body: JSON.stringify({ from: config.from, ...message }),
+    });
+  } catch {
+    // An ambiguous transport failure can be retried with the same provider key.
+  }
+
+  if (response?.ok) {
+    await pool.query('UPDATE website_mail SET sent_at=now() WHERE id=$1', [job.id]);
+  } else if (
+    job.attempts >= maxAttempts ||
+    (response && response.status < 500 && response.status !== 429 && response.status !== 409)
+  ) {
+    await pool.query('UPDATE website_mail SET failed_at=now() WHERE id=$1', [job.id]);
+  } else {
+    const seconds = Math.min(3600, 120 * 2 ** (job.attempts - 1));
+    await pool.query("UPDATE website_mail SET available_at=now()+$2*interval '1 second' WHERE id=$1", [job.id, seconds]);
+  }
   return true;
 }
 
 export function startEmailWorker() {
-  let running=false;
-  const tick=async()=>{if(running)return;running=true;
-    try { for(let n=0;n<10;n++){if(!await deliverOne())break;} }
-    catch { console.error('Website notification delivery will retry.'); }
-    finally {running=false;}
+  let running = false;
+  const tick = async () => {
+    if (running) return;
+    running = true;
+    try {
+      for (let count = 0; count < 10; count++) {
+        if (!await deliverNextWebsiteEmail()) break;
+      }
+    } catch {
+      console.error('Website notification processing will retry.');
+    } finally {
+      running = false;
+    }
   };
-  void tick();setInterval(tick,15000).unref();
+  void tick();
+  setInterval(tick, 15000).unref();
 }

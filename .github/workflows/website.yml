@@ -45,6 +45,10 @@ jobs:
         working-directory: web
         run: npm ci && npm run typecheck && npm run build
       - name: Verify website and submission flows
+        env:
+          CAL_BOOKING_OPTIONS: |-
+            Campaign consultation|https://cal.com/artmedia-ci/consultation
+            Partnership meeting|https://cal.com/team/artmedia-ci/partnerships
         run: |
           (cd web && npm run start) > "$RUNNER_TEMP/artmedia-web.log" 2>&1 &
           curl -fsS --retry 15 --retry-all-errors --retry-delay 1 http://127.0.0.1:3000/ >/dev/null
@@ -53,8 +57,6 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/artmedia-browser" playwright@1.57.0
           "$RUNNER_TEMP/artmedia-browser/node_modules/.bin/playwright" install --with-deps chromium
-          (cd web && npm run start -- --port 3001) > "$RUNNER_TEMP/artmedia-browser-web.log" 2>&1 &
-          curl -fsS --retry 12 --retry-all-errors --retry-delay 1 http://127.0.0.1:3001/ >/dev/null
           mkdir -p "$RUNNER_TEMP/artmedia-screenshots"
           REVIEW_SCREENSHOTS="$RUNNER_TEMP/artmedia-screenshots" PLAYWRIGHT_MODULE="$RUNNER_TEMP/artmedia-browser/node_modules/playwright/index.mjs" node --test tests/browser.test.mjs
       - name: Save preview screenshots

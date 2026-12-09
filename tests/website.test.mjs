@@ -57,3 +57,74 @@ test('public blog reflects publishing and admin sees consented page counts', asy
  const { pages } = await analytics.json();
  assert.ok(pages.some(page => page.path === '/portfolio' && page.views >= 1));
 });
+
+test('staff confirmation queues exactly one email and gives it a stable retry key', async () => {
+  const auth = await call('/auth/login', 'POST', {
+    email: process.env.BOOTSTRAP_ADMIN_EMAIL, password: process.env.BOOTSTRAP_ADMIN_PASSWORD,
+  });
+  assert.equal(auth.status, 200);
+  const { token } = await auth.json();
+  const requestId = crypto.randomUUID();
+  const futureIst = new Date(Date.now() + 7 * 86400000 + 19800000).toISOString().slice(0, 16);
+  const requestBody = {
+    requestId, fullName: 'Meeting verification', email: 'meeting-qa@example.invalid',
+    message: 'Campaign meeting test', kind: 'meeting', preferredTime: futureIst,
+  };
+  assert.equal((await call('/contact', 'POST', requestBody)).status, 201);
+  const path = '/admin/website/meetings/' + requestId + '/confirm';
+  assert.equal((await call(path, 'POST')).status, 401);
+  const confirmation = await Promise.all([call(path, 'POST', undefined, token), call(path, 'POST', undefined, token)]);
+  assert.deepEqual(confirmation.map(result => result.status), [204, 204]);
+  const getLead = async () => {
+    const response = await call('/admin/website/leads', 'GET', undefined, token);
+    return (await response.json()).records.find(record => record.id === requestId);
+  };
+  const lead = await getLead();
+  assert.ok(lead.meetingConfirmedAt);
+  assert.equal(lead.status, 'Contacted');
+  assert.equal(lead.notifications.filter(item => item.audience === 'meeting-confirmation').length, 1);
+  assert.ok(lead.notifications.every(item => item.status === 'setup_required'));
+
+  const overview = await call('/admin/website/overview', 'GET', undefined, token);
+  assert.equal(overview.status, 200);
+  const { metrics } = await overview.json();
+  assert.ok(metrics.activeInquiries > 0 && metrics.meetingRequests > 0 && metrics.publishedArticles > 0);
+  assert.equal((await call('/admin/website/overview')).status, 401);
+
+  const database = new URL(process.env.DATABASE_URL);
+  assert.equal(database.pathname, '/artmedia_test');
+  assert.ok(['127.0.0.1','localhost'].includes(database.hostname));
+  const { pool } = await import('../api/dist/db.js');
+  const { deliverNextWebsiteEmail } = await import('../api/dist/mail.js');
+  const key = 'artmedia-' + requestId + '-meeting-confirmation';
+  const attempts = [];
+  process.env.RESEND_API_KEY = 'test-transport-only';
+  process.env.MAIL_FROM = 'qa@example.invalid';
+  const transport = async (_url, options) => {
+    const headers = new Headers(options.headers);
+    if (headers.get('Idempotency-Key') === key) {
+      attempts.push({ key: headers.get('Idempotency-Key'), message: JSON.parse(options.body) });
+      if (attempts.length === 1) return new Response('', { status: 503 });
+    }
+    return new Response(null, { status: 202 });
+  };
+  try {
+    while (await deliverNextWebsiteEmail(transport)) { /* drain test fixture only */ }
+    assert.equal(attempts.length, 1);
+    const delayed = await pool.query("SELECT available_at > now() AS delayed, sent_at FROM website_mail WHERE request_id=$1 AND audience='meeting-confirmation'", [requestId]);
+    assert.equal(delayed.rows[0].delayed, true);
+    assert.equal(delayed.rows[0].sent_at, null);
+    await pool.query("UPDATE website_mail SET available_at=now() WHERE request_id=$1 AND audience='meeting-confirmation'", [requestId]);
+    assert.equal(await deliverNextWebsiteEmail(transport), true);
+    assert.equal(attempts.length, 2);
+    assert.deepEqual(attempts[0], attempts[1]);
+    assert.match(attempts[1].message.text, /IST/);
+    assert.deepEqual(attempts[1].message.to, [requestBody.email]);
+    const notified = await getLead();
+    assert.equal(notified.notifications.find(item => item.audience === 'meeting-confirmation').status, 'accepted');
+  } finally {
+    delete process.env.RESEND_API_KEY;
+    delete process.env.MAIL_FROM;
+    await pool.end();
+  }
+});

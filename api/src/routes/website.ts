@@ -3,6 +3,7 @@ import { Router, type RequestHandler } from 'express';
 import rateLimit from 'express-rate-limit';
 import { pool } from '../db.js';
 import { requireAuth, allowRoles } from '../middleware/auth.js';
+import { bucketConfigured, r2Request } from '../r2.js';
 
 export const website = Router();
 const intakeLimit=rateLimit({windowMs:15*60*1000,limit:20,standardHeaders:true,legacyHeaders:false,message:{message:'Too many submissions. Please try again later.'}});
@@ -15,6 +16,9 @@ website.get('/careers',wrap(async (_req,res)=>{
   const {rows}=await pool.query("SELECT "+publicJobFields+" FROM website_jobs WHERE status='Open' ORDER BY posted_at DESC");
   res.json({jobs:rows});
 }));
+website.get('/careers/settings', (_req, res) => {
+  res.json({ pdfUpload: bucketConfigured(process.env.R2_PRIVATE_CV_BUCKET) });
+});
 website.get('/careers/:id',wrap(async(req,res)=>{
   if(!uuid.test(String(req.params.id))){res.sendStatus(404);return;}
   const {rows}=await pool.query("SELECT "+publicJobFields+" FROM website_jobs WHERE id=$1 AND status='Open'",[req.params.id]);
@@ -28,9 +32,41 @@ website.post(['/contact','/careers/applications'],intakeLimit,wrap(async(req,res
   const keys=kind==='application'?['jobId','profile','qualification','phone','resumeUrl','message']:['companyName','phone','vertical','dealPreference','cityOrMarket','message','preferredTime'];
   const details:Record<string,string>={};
   for(const key of keys){const val=clean(body[key]);if(val.length>(key==='message'?5000:key==='resumeUrl'?2000:250)){res.status(400).json({message:'One of the fields is too long.'});return;}details[key]=val;}
-  if(kind==='application'){
-    if(!details.profile||!details.qualification||!details.phone||!/^https:\/\/[^\s/]+\//i.test(details.resumeUrl)){res.status(400).json({message:'Provide a profile, qualification, phone number and HTTPS CV link.'});return;}
-  } else if(!details.message || (kind==='meeting'&&!details.preferredTime)){res.status(400).json({message:'Add your campaign brief and, for a meeting, a preferred time.'});return;}
+  let cv: Buffer | undefined;
+  const cvBucket = process.env.R2_PRIVATE_CV_BUCKET;
+  if (kind === 'application') {
+    if (typeof body.cvBase64 === 'string' && body.cvBase64) {
+      if (!cvBucket || !bucketConfigured(cvBucket)) {
+        res.status(503).json({ message: 'PDF upload is unavailable. Please use a read-only CV link.' });
+        return;
+      }
+      cv = Buffer.from(body.cvBase64, 'base64');
+      if (cv.length > 3 * 1024 * 1024 || cv.subarray(0, 5).toString('ascii') !== '%PDF-') {
+        res.status(400).json({ message: 'Choose a valid PDF of 3 MB or less.' });
+        return;
+      }
+      const digest = createHash('sha256').update(cv).digest('hex');
+      details.cvKey = 'applications/' + id + '-' + digest + '.pdf';
+      details.resumeUrl = '';
+    }
+    const validLink = /^https:\/\/[^\s/]+\//i.test(details.resumeUrl);
+    if (!details.profile || !details.qualification || !details.phone || (!cv && !validLink)) {
+      res.status(400).json({ message: 'Provide a profile, qualification, phone number and CV.' });
+      return;
+    }
+  } else if (!details.message) {
+    res.status(400).json({message:'Add your campaign brief.'});
+    return;
+  }
+  if (kind === 'meeting') {
+    const preferredTime = /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(details.preferredTime)
+      ? Date.parse(details.preferredTime + '+05:30')
+      : NaN;
+    if (!Number.isFinite(preferredTime) || preferredTime <= Date.now()) {
+      res.status(400).json({message:'Choose a future date and time in India Standard Time.'});
+      return;
+    }
+  }
   const hash=createHash('sha256').update(JSON.stringify([kind,name,email,details])).digest('hex');
   const client=await pool.connect();
   try{
@@ -41,7 +77,12 @@ website.post(['/contact','/careers/applications'],intakeLimit,wrap(async(req,res
       if(!role){await client.query('ROLLBACK');res.status(409).json({message:'This position is closed. You may submit a general application.'});return;}
     }
     const inserted=await client.query('INSERT INTO website_requests(id,kind,request_hash,name,email,details) VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT DO NOTHING RETURNING id',[id,kind,hash,name,email,details]);
-    if(inserted.rowCount){await client.query("INSERT INTO website_mail(request_id,audience) VALUES($1,'staff'),($1,'customer')",[id]);}
+    if (inserted.rowCount) {
+      if (cv && cvBucket) {
+        await r2Request(cvBucket, details.cvKey, { bytes: cv, mime: 'application/pdf' });
+      }
+      await client.query("INSERT INTO website_mail(request_id,audience) VALUES($1,'staff'),($1,'customer')",[id]);
+    }
     else {const duplicate=await client.query('SELECT request_hash FROM website_requests WHERE id=$1',[id]);if(duplicate.rows[0]?.request_hash!==hash){await client.query('ROLLBACK');res.status(409).json({message:'Please start a new submission.'});return;}}
     await client.query('COMMIT');res.status(inserted.rowCount?201:200).json({referenceId:id});
   }catch(err){await client.query('ROLLBACK');throw err;}finally{client.release();}
@@ -68,6 +109,17 @@ for(const [section,role,kinds,statuses] of [
     const result=await pool.query('UPDATE website_requests SET status=$1 WHERE id=$2 AND kind=ANY($3::text[])',[req.body.status,req.params.id,kinds]);res.sendStatus(result.rowCount?204:404);
   }));
 }
+website.get('/admin/website/applications/:id/cv', allowRoles('HR Manager'), wrap(async (req, res) => {
+  const id = String(req.params.id);
+  const bucket = process.env.R2_PRIVATE_CV_BUCKET;
+  if (!uuid.test(id) || !bucket || !bucketConfigured(bucket)) { res.sendStatus(404); return; }
+  const { rows } = await pool.query("SELECT details->>'cvKey' AS key FROM website_requests WHERE id=$1 AND kind='application'", [id]);
+  if (!rows[0]?.key) { res.sendStatus(404); return; }
+  const response = await r2Request(bucket, rows[0].key);
+  res.attachment('art-media-application.pdf');
+  res.type('application/pdf').setHeader('X-Content-Type-Options', 'nosniff');
+  res.send(Buffer.from(await response.arrayBuffer()));
+}));
 website.get('/admin/website/jobs',allowRoles('HR Manager'),wrap(async(_req,res)=>{
   res.json({jobs:(await pool.query('SELECT '+publicJobFields+' FROM website_jobs ORDER BY posted_at DESC')).rows});
 }));

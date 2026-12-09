@@ -37,3 +37,23 @@ test('campaign and meeting requests persist once, and hiring uses the published 
  const applications=await (await call('/admin/website/applications','GET',undefined,token)).json();
  assert.ok(applications.records.some(r=>r.id===application.requestId));
 });
+
+test('public blog reflects publishing and admin sees consented page counts', async () => {
+ const auth = await call('/auth/login', 'POST', { email: process.env.BOOTSTRAP_ADMIN_EMAIL, password: process.env.BOOTSTRAP_ADMIN_PASSWORD });
+ const { token } = await auth.json();
+ const title = 'Art Media workflow test';
+ const response = await call('/admin/blogs', 'POST', { title, status: 'DRAFT' }, token);
+ assert.equal(response.status, 201);
+ const { blog } = await response.json();
+ assert.equal((await call('/blogs/' + blog.slug)).status, 404);
+ const next = await call('/admin/blogs/' + blog.id, 'PUT', { ...blog, status: 'PUBLISHED', publishedAt: new Date().toISOString() }, token);
+ assert.equal(next.status, 200);
+ const page = await fetch(web + '/blog/' + blog.slug);
+ assert.equal(page.status, 200);
+ assert.match(await page.text(), /Art Media workflow test/);
+ assert.equal((await call('/views', 'POST', { path: '/portfolio' })).status, 204);
+ const analytics = await call('/admin/website/analytics', 'GET', undefined, token);
+ assert.equal(analytics.status, 200);
+ const { pages } = await analytics.json();
+ assert.ok(pages.some(page => page.path === '/portfolio' && page.views >= 1));
+});

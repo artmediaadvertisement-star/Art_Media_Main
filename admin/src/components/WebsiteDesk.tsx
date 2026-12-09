@@ -1,6 +1,6 @@
 import {useCallback,useEffect,useState,type FormEvent} from 'react';
 import {Alert,Button,Card,Empty,Select,Space,Table,Tabs,Typography} from 'antd';
-import {request} from '../lib/api';
+import {request, downloadApplicationCv} from '../lib/api';
 type Entry={id:string;kind:string;name:string;email:string;status:string;receivedAt:string;details:Record<string,string>};
 type Job={id:string;title:string;department:string;location:string;type:string;description:string;status:string};
 const root='/api/admin/website/';
@@ -15,7 +15,7 @@ function useRecords<T>(path:string,key:string){
 function exportEntries(rows:Entry[]){
  const fields=['receivedAt','kind','name','email','status','details'] as const;
  const quote=(s:string)=>'"'+(/^[=+@\-\t\r]/.test(s)?"'":"")+s.replace(/"/g,'""')+'"';
- const data=[fields.join(','),...rows.map(r=>fields.map(k=>quote(k==='details'?JSON.stringify(r.details):r[k])).join(','))].join('\r\n');
+ const data=[fields.join(','),...rows.map(r=>fields.map(k=>quote(k==='details'?JSON.stringify(Object.fromEntries(Object.entries(r.details).filter(([key]) => key !== 'cvKey'))):r[k])).join(','))].join('\r\n');
  const url=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='art-media-requests.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 export function RequestInbox({section}:{section:'leads'|'applications'}){
@@ -25,7 +25,7 @@ export function RequestInbox({section}:{section:'leads'|'applications'}){
  const shown=rows.filter(r=>(filter==='All'||r.status===filter)&&[r.name,r.email,r.kind,...Object.values(r.details)].join(' ').toLowerCase().includes(term.toLowerCase()));
  const change=async(id:string,status:string)=>{try{await request(root+section+'/'+id,{method:'PATCH',body:JSON.stringify({status})});reload();}catch(e){setError(msg(e));}};
  return <Card title={section==='leads'?'Campaign inquiries and meetings':'Applications'}><Space wrap><input aria-label="Search submissions" placeholder="Search submissions" value={term} onChange={e=>setTerm(e.target.value)}/><Select aria-label="Filter status" value={filter} onChange={setFilter} options={['All',...states].map(value=>({value}))}/><Button onClick={reload}>Refresh</Button><Button disabled={!shown.length} onClick={()=>exportEntries(shown)}>Export CSV</Button></Space>{error&&<Alert type="error" message={error}/>}
- <Table<Entry> rowKey="id" dataSource={shown} loading={loading} scroll={{x:720}} expandable={{expandedRowRender:r=><dl>{Object.entries(r.details).filter(([,v])=>v).map(([k,v])=><div key={k}><dt><b>{k}</b></dt><dd>{k==='resumeUrl'&&v.startsWith('https://')?<a href={v} target="_blank" rel="noreferrer">Open CV</a>:v}</dd></div>)}</dl>}} columns={[
+ <Table<Entry> rowKey="id" dataSource={shown} loading={loading} scroll={{x:720}} expandable={{expandedRowRender:r=><dl>{Object.entries(r.details).filter(([,v])=>v).map(([k,v])=>k==='cvKey'?<div key={k}><Button onClick={()=>void downloadApplicationCv(r.id).catch(err=>setError(msg(err)))}>Download CV</Button></div>:<div key={k}><dt><b>{k}</b></dt><dd>{k==='resumeUrl'&&v.startsWith('https://')?<a href={v} target="_blank" rel="noreferrer">Open CV</a>:v}</dd></div>)}</dl>}} columns={[
  {title:'Name',dataIndex:'name'},{title:'Email',dataIndex:'email'},{title:'Type',dataIndex:'kind'},
  {title:'Received',render:(_,r)=>new Date(r.receivedAt).toLocaleDateString()},
  {title:'Status',render:(_,r)=><Select aria-label={'Status for '+r.name} value={r.status} onChange={v=>void change(r.id,v)} options={states.map(value=>({value}))}/>}]} /></Card>;

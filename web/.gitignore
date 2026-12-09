@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Owner-supplied campaign photographs used in the local review build
+/public/media/portfolio/

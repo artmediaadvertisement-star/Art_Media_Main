@@ -282,3 +282,18 @@ export async function uploadAdminMedia(
     return { url: dataUrl, fileName: file.name };
   }
 }
+
+export async function downloadApplicationCv(id: string): Promise<void> {
+  const token = getAuthToken();
+  const response = await fetch(API_BASE_URL + '/api/admin/website/applications/' + encodeURIComponent(id) + '/cv', {
+    headers: token ? { Authorization: 'Bearer ' + token } : {},
+    credentials: 'include', cache: 'no-store',
+  });
+  if (!response.ok) throw new ApiError('The CV could not be downloaded.', response.status);
+  const url = URL.createObjectURL(await response.blob());
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'art-media-application.pdf';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

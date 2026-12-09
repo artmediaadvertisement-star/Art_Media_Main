@@ -20,7 +20,7 @@ import {
   X,
 } from "lucide-react";
 import { siteConfig } from "@/data/site";
-import type { NavItem, SolutionVerticalId } from "@/types/site";
+import type { SolutionVerticalId } from "@/types/site";
 
 interface SiteHeaderProps {
   onSelectVertical?: (verticalId: SolutionVerticalId) => void;
@@ -53,7 +53,6 @@ const moreItemIcons: Record<string, typeof Layers> = {
 
 export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
   const pathname = usePathname();
-  const [, setActiveSection] = useState<string>("top");
   const [scrolled, setScrolled] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -102,6 +101,10 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
 
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        const focused = document.activeElement;
+        if (focused instanceof HTMLElement && headerRef.current?.contains(focused)) {
+          (focused.closest("[data-navigation-group]")?.querySelector("button") ?? headerRef.current.querySelector("[data-mobile-toggle]"))?.focus();
+        }
         setOpenDropdown(null);
         setMobileOpen(false);
       }
@@ -115,32 +118,6 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
     };
   }, []);
 
-  useEffect(() => {
-    const sectionIds = ["top", "about", "solutions", "media-formats", "corporate-pillars", "contact"];
-    const observers: IntersectionObserver[] = [];
-
-    sectionIds.forEach((id) => {
-      const element = document.getElementById(id);
-      if (!element) return;
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setActiveSection(id);
-            }
-          });
-        },
-        { rootMargin: "-35% 0px -55% 0px", threshold: 0.01 }
-      );
-      observer.observe(element);
-      observers.push(observer);
-    });
-
-    return () => {
-      observers.forEach((obs) => obs.disconnect());
-    };
-  }, []);
 
   const handleMouseEnter = (label: string) => {
     if (closeTimeoutRef.current) {
@@ -156,10 +133,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
     }, 140);
   };
 
-  const handleNavClick = (item: NavItem) => {
-    if (item.sectionId) {
-      setActiveSection(item.sectionId);
-    }
+  const handleNavClick = () => {
     setOpenDropdown(null);
     setMobileOpen(false);
   };
@@ -183,7 +157,6 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:h-[84px] lg:px-8">
         <Link
           href="/"
-          onClick={() => setActiveSection("top")}
           className="flex shrink-0 items-center py-1 focus-visible:rounded-md"
           aria-label="Art Media Ads (P) Limited — Home"
         >
@@ -212,7 +185,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
                 <Link
                   key={item.label}
                   href={item.href}
-                  onClick={() => handleNavClick(item)}
+                  onClick={handleNavClick}
                   className={`relative whitespace-nowrap px-2 py-2 text-[13.5px] font-semibold tracking-[-0.01em] transition-colors xl:px-2.5 xl:text-[15.5px] ${isActive
                     ? "text-[#1668B2]"
                     : "text-[#0A0A0A] hover:text-[#1668B2]"
@@ -231,6 +204,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
             return (
               <div
                 key={item.label}
+                data-navigation-group
                 className="relative"
                 onMouseEnter={() => handleMouseEnter(item.label)}
                 onMouseLeave={handleMouseLeave}
@@ -238,7 +212,6 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
                 <button
                   type="button"
                   aria-expanded={isOpen}
-                  aria-haspopup="true"
                   onClick={() => setOpenDropdown(isOpen ? null : item.label)}
                   className={`relative inline-flex items-center gap-1 whitespace-nowrap px-2 py-2 text-[13.5px] font-semibold tracking-[-0.01em] transition-colors xl:px-2.5 xl:text-[15.5px] ${isActive || isOpen
                     ? "text-[#1668B2]"
@@ -261,7 +234,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
                 {isOpen && item.children ? (
                   item.label === "Our Solutions" ? (
                     <div
-                      role="menu"
+                     
                       className="absolute left-1/2 top-full z-50 mt-2.5 w-[680px] -translate-x-1/2 rounded-2xl border border-[#4B5563]/15 bg-white/95 p-3.5 shadow-2xl backdrop-blur-md"
                     >
                       <div className="grid grid-cols-[1.08fr_0.92fr] gap-3.5">
@@ -277,7 +250,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
                               <li key={child.label}>
                                 <a
                                   href={child.href}
-                                  role="menuitem"
+                                 
                                   onMouseEnter={() => setHoveredSolutionIdx(idx)} onFocus={() => setHoveredSolutionIdx(idx)}
                                   onClick={() => {
                                     if (child.verticalId && onSelectVertical) {
@@ -384,7 +357,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
                     </div>
                   ) : (
                     <div
-                      role="menu"
+                     
                       className="absolute right-0 top-full z-50 mt-2.5 w-[360px] rounded-2xl border border-[#4B5563]/15 bg-white/95 p-3 shadow-2xl backdrop-blur-md"
                     >
                       <ul className="grid grid-cols-2 gap-2">
@@ -395,7 +368,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
                             <li key={child.label}>
                               <a
                                 href={child.href}
-                                role="menuitem"
+                               
                                 onClick={() => setOpenDropdown(null)}
                                 className="group flex h-full flex-col items-center justify-center gap-2 rounded-xl border border-transparent bg-[#F6F8FB] p-3.5 text-center transition-colors hover:border-[#1668B2]/25 hover:bg-[#EEF5FC]"
                               >
@@ -430,7 +403,8 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            data-mobile-toggle
+          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-[#0A0A0A] hover:bg-[#EEF5FC] hover:text-[#1668B2]"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

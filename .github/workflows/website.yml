@@ -49,3 +49,10 @@ jobs:
           (cd web && npm run start) > "$RUNNER_TEMP/artmedia-web.log" 2>&1 &
           curl -fsS --retry 15 --retry-all-errors --retry-delay 1 http://127.0.0.1:3000/ >/dev/null
           node --test tests/website.test.mjs
+      - name: Check desktop and mobile navigation
+        run: |
+          npm install --prefix "$RUNNER_TEMP/artmedia-browser" playwright@1.57.0
+          "$RUNNER_TEMP/artmedia-browser/node_modules/.bin/playwright" install --with-deps chromium
+          (cd web && npm run start -- --port 3001) > "$RUNNER_TEMP/artmedia-browser-web.log" 2>&1 &
+          curl -fsS --retry 12 --retry-all-errors --retry-delay 1 http://127.0.0.1:3001/ >/dev/null
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/artmedia-browser/node_modules/playwright/index.mjs" node --test tests/browser.test.mjs

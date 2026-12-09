@@ -103,7 +103,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
       if (event.key === "Escape") {
         const focused = document.activeElement;
         if (focused instanceof HTMLElement && headerRef.current?.contains(focused)) {
-          (focused.closest("[data-navigation-group]")?.querySelector("button") ?? headerRef.current.querySelector("[data-mobile-toggle]"))?.focus();
+          (focused.closest("[data-navigation-group]")?.querySelector<HTMLButtonElement>("button") ?? headerRef.current.querySelector<HTMLButtonElement>("[data-mobile-toggle]"))?.focus();
         }
         setOpenDropdown(null);
         setMobileOpen(false);
@@ -425,7 +425,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
                   <a
                     key={item.label}
                     href={item.href}
-                    onClick={() => handleNavClick(item)}
+                    onClick={handleNavClick}
                     className={`block rounded-lg px-3 py-2.5 text-sm font-semibold ${(item.href === '/' ? pathname === '/' : pathname.startsWith(item.href))
                       ? "bg-[#EEF5FC] text-[#1668B2]"
                       : "text-[#0A0A0A] hover:bg-[#F6F8FB]"

@@ -20,7 +20,7 @@ test('desktop services, mobile navigation and gallery controls', async () => {
     await desktop.getByRole('button', { name: 'View gallery' }).click();
     const gallery = desktop.getByRole('dialog', { name: 'Placement gallery' });
     await gallery.getByRole('button', { name: 'Next', exact: true }).click();
-    assert.match(await gallery.getByRole('status').count() ? await gallery.getByRole('status').innerText() : await gallery.locator('[aria-live]').innerText(), /2\//);
+    assert.match(await gallery.locator('[aria-live]').innerText(), /2\//);
     await desktop.keyboard.press('Escape');
     await gallery.waitFor({ state: 'hidden' });
 

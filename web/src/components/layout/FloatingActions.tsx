@@ -5,8 +5,7 @@ import {siteConfig} from "@/data/site";
 import { usePathname } from "next/navigation";
 import { ArrowUp, Cookie } from "lucide-react";
 
-const COOKIE_STORAGE_KEY = "artmedia_cookie_consent_v1";
-const COOKIE_CHANGE_EVENT = "artmedia-cookie-consent-change";
+import { ANALYTICS_CONSENT_KEY as COOKIE_STORAGE_KEY, ANALYTICS_CONSENT_EVENT as COOKIE_CHANGE_EVENT } from "@/services/analyticsConsent";
 
 function subscribeCookieChoice(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -73,7 +72,7 @@ export function FloatingActions() {
                   Cookie Preferences
                 </h2>
                 <p className="mt-1 text-xs leading-relaxed text-[#4B5563]">
-                  We remember your choice in this browser. Allow optional analytics to help us understand which pages visitors use.
+                  Optional analytics, including PostHog, help us understand which pages visitors use.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">

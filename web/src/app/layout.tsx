@@ -3,6 +3,7 @@ import { siteConfig } from "@/data/site";
 import "./globals.css";
 import "./editorial.css";
 import {VisitCounter} from "@/components/layout/VisitCounter";
+import { PostHogAnalytics } from "@/components/layout/PostHogAnalytics";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingActions } from "@/components/layout/FloatingActions";
@@ -60,7 +61,7 @@ export default function RootLayout({
       lang="en"
       
     >
-      <body className="min-h-screen antialiased"><VisitCounter/><SiteHeader />{children}<SiteFooter /><FloatingActions /></body>
+      <body className="min-h-screen antialiased"><VisitCounter/><PostHogAnalytics /><SiteHeader />{children}<SiteFooter /><FloatingActions /></body>
     </html>
   );
 }

@@ -18,6 +18,8 @@ const ALLOWED_ORIGINS = [
   'https://artmediaadvt.com',
   'https://www.artmediaadvt.com',
   'https://admin.artmediaadvt.com',
+  'https://art-media-main.artmediaadvertisement.workers.dev',
+  'https://art-media-admin.artmediaadvertisement.workers.dev',
   'http://localhost:3000',
   'http://localhost:5173',
 ];

@@ -15,7 +15,7 @@ let warned = false;
 const allowedProperties = new Set([
   "distinct_id", "$device_id", "$session_id", "$window_id", "$process_person_profile",
   "$host", "$pathname", "$browser", "$browser_version", "$device_type", "$os",
-  "$sdk", "$lib", "$lib_version", "$duration",
+  "$sdk", "$lib", "$lib_version", "$duration", "$insert_id", "token",
 ]);
 
 function loadClient() {
@@ -24,6 +24,7 @@ function loadClient() {
     sdk.init(token!, {
       api_host: host,
       defaults: "2026-08-30",
+      request_batching: false,
       capture_pageview: false,
       capture_pageleave: true,
       autocapture: false,

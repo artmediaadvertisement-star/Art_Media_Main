@@ -67,7 +67,7 @@ export function PostHogAnalytics() {
     async function sync() {
       if (!hasAnalyticsConsent()) {
         last.current = null;
-        if (client && !client.has_opted_out_capturing()) client.opt_out_capturing({ clear_persistence: true });
+        if (client && !client.has_opted_out_capturing()) client.opt_out_capturing();
         return;
       }
       if (!token || !host) {

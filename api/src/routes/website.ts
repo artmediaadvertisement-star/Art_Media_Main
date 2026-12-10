@@ -4,7 +4,7 @@ import rateLimit from 'express-rate-limit';
 import { pool } from '../db.js';
 import { requireAuth, allowRoles } from '../middleware/auth.js';
 import { mailConfigured } from '../mail.js';
-import { bucketConfigured, r2Request } from '../r2.js';
+import { getStorage, storageRequest } from '../objectStorage.js';
 
 export const website = Router();
 const intakeLimit=rateLimit({windowMs:15*60*1000,limit:20,standardHeaders:true,legacyHeaders:false,message:{message:'Too many submissions. Please try again later.'}});
@@ -18,7 +18,7 @@ website.get('/careers',wrap(async (_req,res)=>{
   res.json({jobs:rows});
 }));
 website.get('/careers/settings', (_req, res) => {
-  res.json({ pdfUpload: bucketConfigured(process.env.R2_PRIVATE_CV_BUCKET) });
+  res.json({ pdfUpload: Boolean(getStorage('cv')) });
 });
 website.get('/careers/:id',wrap(async(req,res)=>{
   if(!uuid.test(String(req.params.id))){res.sendStatus(404);return;}
@@ -34,10 +34,10 @@ website.post(['/contact','/careers/applications'],intakeLimit,wrap(async(req,res
   const details:Record<string,string>={};
   for(const key of keys){const val=clean(body[key]);if(val.length>(key==='message'?5000:key==='resumeUrl'?2000:250)){res.status(400).json({message:'One of the fields is too long.'});return;}details[key]=val;}
   let cv: Buffer | undefined;
-  const cvBucket = process.env.R2_PRIVATE_CV_BUCKET;
+  const cvBucket = getStorage('cv');
   if (kind === 'application') {
     if (typeof body.cvBase64 === 'string' && body.cvBase64) {
-      if (!cvBucket || !bucketConfigured(cvBucket)) {
+      if (!cvBucket) {
         res.status(503).json({ message: 'PDF upload is unavailable. Please use a read-only CV link.' });
         return;
       }
@@ -80,7 +80,7 @@ website.post(['/contact','/careers/applications'],intakeLimit,wrap(async(req,res
     const inserted=await client.query('INSERT INTO website_requests(id,kind,request_hash,name,email,details) VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT DO NOTHING RETURNING id',[id,kind,hash,name,email,details]);
     if (inserted.rowCount) {
       if (cv && cvBucket) {
-        await r2Request(cvBucket, details.cvKey, { bytes: cv, mime: 'application/pdf' });
+        await storageRequest(cvBucket, details.cvKey, { bytes: cv, mime: 'application/pdf' });
       }
       await client.query("INSERT INTO website_mail(request_id,audience) VALUES($1,'staff'),($1,'customer')",[id]);
     }
@@ -190,11 +190,12 @@ for(const [section,role,kinds,statuses] of [
 }
 website.get('/admin/website/applications/:id/cv', allowRoles('HR Manager'), wrap(async (req, res) => {
   const id = String(req.params.id);
-  const bucket = process.env.R2_PRIVATE_CV_BUCKET;
-  if (!uuid.test(id) || !bucket || !bucketConfigured(bucket)) { res.sendStatus(404); return; }
+  const bucket = getStorage('cv');
+  if (!uuid.test(id) || !bucket) { res.sendStatus(404); return; }
   const { rows } = await pool.query("SELECT details->>'cvKey' AS key FROM website_requests WHERE id=$1 AND kind='application'", [id]);
   if (!rows[0]?.key) { res.sendStatus(404); return; }
-  const response = await r2Request(bucket, rows[0].key);
+  const response = await storageRequest(bucket, rows[0].key);
+  if (!response.ok) { await response.body?.cancel(); res.sendStatus(404); return; }
   res.attachment('art-media-application.pdf');
   res.type('application/pdf').setHeader('X-Content-Type-Options', 'nosniff');
   res.send(Buffer.from(await response.arrayBuffer()));

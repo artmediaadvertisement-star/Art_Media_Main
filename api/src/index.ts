@@ -5,7 +5,7 @@ import { initDatabase, pool } from './db.js';
 import authRoutes from './routes/auth.js';
 import { adminBlogRouter, publicBlogRouter } from './routes/blogs.js';
 import teamRoutes from './routes/team.js';
-import uploadRoutes from './routes/uploads.js';
+import uploadRoutes, { publicMedia } from './routes/uploads.js';
 
 import { website } from './routes/website.js';
 import { startEmailWorker } from './mail.js';
@@ -39,6 +39,7 @@ app.get('/api/health', async (_req, res) => {
   }
 });
 
+app.use('/api/media', publicMedia);
 app.use('/api', (_req,res,next)=>{res.setHeader('Cache-Control','no-store');next();}, website);
 app.use('/api/auth', authRoutes);
 app.use('/api/blogs', publicBlogRouter);

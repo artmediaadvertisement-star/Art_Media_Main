@@ -52,7 +52,9 @@ Supports optional `search`, `status`, and `category` query parameters.
 Full CRUD and status transitions (`DRAFT | SCHEDULED | PUBLISHED`) for structured JSON-block blog articles.
 
 ## Media Uploads (`/api/admin/uploads`) *(Requires Auth)*
-Validates image upload payloads and returns `{ url, fileName, storage }`.
+Validates image upload payloads and returns `{ url, fileName, storage }` with `storage` set to `railway` or `r2`.
+
+`GET /api/media/:fileName` serves validated article images from the Railway media bucket by generated filename. It does not have access to the separate CV bucket. Responses use `Cache-Control: no-store`.
 
 ## Website and operations
 

@@ -1,6 +1,7 @@
 import {useCallback,useEffect,useState,type FormEvent} from 'react';
 import {Alert,Button,Card,Empty,Popconfirm,Select,Space,Table,Tabs,Tag,Typography} from 'antd';
 import {request, downloadApplicationCv} from '../lib/api';
+import TopPagesChart, { type PageViews } from './TopPagesChart';
 import type { WebsiteNotification } from '../../../shared/types';
 type Entry={id:string;kind:string;name:string;email:string;status:string;receivedAt:string;details:Record<string,string>;meetingConfirmedAt:string|null;notifications:WebsiteNotification[]};
 type Job={id:string;title:string;department:string;location:string;type:string;description:string;status:string};
@@ -105,4 +106,4 @@ function Jobs(){
  <Table<Job> rowKey="id" dataSource={rows} loading={loading} columns={[{title:'Role',dataIndex:'title'},{title:'Location',dataIndex:'location'},{title:'Status',dataIndex:'status'},{title:'',render:(_,r)=><Button onClick={()=>setJob(r)}>Edit</Button>}]}/></Card>;
 }
 export function HiringDesk(){return <Tabs items={[{key:'jobs',label:'Openings',children:<Jobs/>},{key:'applications',label:'Applicants',children:<RequestInbox section="applications"/>}]}/>;}
-export function LiveAnalytics(){const {rows,error,loading,reload}=useRecords<{path:string;views:number}>('analytics','pages');return <Card title="Website visits · last 30 days" extra={<Button onClick={reload}>Refresh</Button>}>{error&&<Alert type="error" message={error}/>}<Typography.Paragraph>Consented page views: {rows.reduce((total,p)=>total+p.views,0)}</Typography.Paragraph><Table rowKey="path" dataSource={rows} loading={loading} locale={{emptyText:<Empty description="No recorded visits"/>}} columns={[{title:'Page',dataIndex:'path'},{title:'Views',dataIndex:'views'}]}/></Card>;}
+export function LiveAnalytics(){const {rows,error,loading,reload}=useRecords<PageViews>('analytics','pages');return <Card title="Website visits · last 30 days" extra={<Button onClick={reload}>Refresh</Button>}>{error&&<Alert type="error" message={error}/>}<Typography.Paragraph>Consented page views: {rows.reduce((total,p)=>total+p.views,0)}</Typography.Paragraph>{!loading && !error && <div style={{ marginBottom: 24 }}><TopPagesChart pages={rows} /></div>}<Table rowKey="path" dataSource={rows} loading={loading} locale={{emptyText:<Empty description="No recorded visits"/>}} columns={[{title:'Page',dataIndex:'path'},{title:'Views',dataIndex:'views'}]}/></Card>;}

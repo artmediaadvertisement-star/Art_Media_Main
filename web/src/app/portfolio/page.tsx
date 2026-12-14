@@ -53,7 +53,7 @@ export default async function Portfolio({
           </select>
         </label>
         <button className="primary">Apply filters</button>
-        <Link href="/portfolio">Clear</Link>
+        <a href="/portfolio">Clear</a>
       </form>
       {photos.length > 0 ? (
         <>

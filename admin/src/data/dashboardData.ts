@@ -2,6 +2,7 @@ export type MenuKey =
   | 'home'
   | 'analytics'
   | 'customers'
+  | 'meetings'
   | 'blogs'
   | 'careers'
   | 'team'

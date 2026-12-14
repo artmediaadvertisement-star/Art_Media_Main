@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {siteConfig} from "@/data/site";
-const links=[["About us","/about"],["Services","/services"],["Portfolio","/portfolio"],["Awards","/awards-recognition"],["Sponsored events","/sponsored-events"],["Community","/csr"],["Careers","/careers"],["Blog","/blog"],["Contact","/contact"]];
+const links=[["About us","/about"],["Services","/services"],["Portfolio","/portfolio"],["Awards","/awards-recognition"],["Sponsored events","/sponsored-events"],["Community","/csr"],["Careers","/careers"],["Blog","/blog"],["Contact Us","/contact"]];
 export function SiteFooter(){
   return <footer id="footer" className="relative overflow-hidden bg-[#081523] text-white">
     <div className="page-width grid gap-10 py-14 md:grid-cols-3">

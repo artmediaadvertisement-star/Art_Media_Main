@@ -37,6 +37,6 @@ export const siteConfig: SiteConfig = {
       ...services.slice(0,6).map(service=>({label:service.title,description:service.intro,href:"/services/"+service.slug,previewSrc:"/media/"+service.image+".jpg",previewAlt:service.title,previewCaption:service.planning}))
     ]},
     {label:"Portfolio",href:"/portfolio"},{label:"Awards",href:"/awards-recognition"},
-    {label:"Careers",href:"/careers"},{label:"Contact",href:"/contact"}
+    {label:"Careers",href:"/careers"},{label:"Contact Us",href:"/contact"}
   ]
 };

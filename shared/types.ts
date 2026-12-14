@@ -114,3 +114,21 @@ export interface WebsiteNotification {
   status: 'setup_required' | 'queued' | 'retrying' | 'accepted' | 'failed';
   sentAt: string | null;
 }
+
+export interface WebsiteCalBooking {
+  id: string;
+  title: string;
+  start: string;
+  end: string | null;
+  status: string;
+  attendees: { name: string; email: string; timeZone?: string }[];
+  description: string;
+  location: string;
+  meetingUrl: string;
+}
+
+export interface WebsiteCalBookingsResponse {
+  configured: boolean;
+  source?: 'v2';
+  bookings: WebsiteCalBooking[];
+}

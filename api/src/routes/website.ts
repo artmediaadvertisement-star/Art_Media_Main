@@ -3,6 +3,7 @@ import { Router, type RequestHandler } from 'express';
 import rateLimit from 'express-rate-limit';
 import { pool } from '../db.js';
 import { requireAuth, allowRoles } from '../middleware/auth.js';
+import { CalBookingsError, listCalBookings } from '../calBookings.js';
 import { mailConfigured } from '../mail.js';
 import { getStorage, storageRequest } from '../objectStorage.js';
 
@@ -208,4 +209,25 @@ website.put('/admin/website/jobs/:id',allowRoles('HR Manager'),wrap(async(req,re
   if(!uuid.test(id)||![title,department,location,type,description].every(v=>typeof v==='string'&&v.trim()&&v.length<=5000)||!['Open','Paused','Closed'].includes(status)){res.status(400).json({error:'Complete every job field.'});return;}
   await pool.query(`INSERT INTO website_jobs(id,title,department,location,employment_type,description,status) VALUES($1,$2,$3,$4,$5,$6,$7)
   ON CONFLICT(id) DO UPDATE SET title=excluded.title,department=excluded.department,location=excluded.location,employment_type=excluded.employment_type,description=excluded.description,status=excluded.status`,[id,title,department,location,type,description,status]);res.sendStatus(204);
+}));
+
+website.get('/admin/website/cal-bookings', allowRoles('Sales Lead'), wrap(async (_req, res) => {
+  const apiKey = process.env.CAL_API_KEY?.trim();
+  res.set('Cache-Control', 'no-store');
+
+  if (!apiKey) {
+    res.json({ configured: false, bookings: [] });
+    return;
+  }
+
+  try {
+    const bookings = await listCalBookings(apiKey);
+    res.json({ configured: true, source: 'v2', bookings });
+  } catch (error) {
+    res.status(502).json({
+      message: error instanceof CalBookingsError
+        ? error.message
+        : 'Cal.com could not be reached. Try refreshing the calendar.',
+    });
+  }
 }));

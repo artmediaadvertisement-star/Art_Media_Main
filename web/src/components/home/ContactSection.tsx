@@ -93,7 +93,7 @@ export function ContactSection({
               eyebrow="Contact Art Media"
               title="Start Your Next"
               accentWord="Campaign"
-              description="Share your target markets, preferred advertising vertical, and campaign dates. Our Mumbai planning team prepares tailored availability and commercial structures."
+              description="Share your target markets, preferred advertising vertical, and campaign dates. Our planning team prepares tailored availability and commercial structures."
             />
 
             <div className="space-y-4 rounded-2xl border border-slate-200 bg-[#EEF5FC]/70 p-6">

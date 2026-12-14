@@ -31,7 +31,7 @@ test('desktop services, mobile navigation and gallery controls', async () => {
     await mobile.getByRole('button', { name: 'Essential Only' }).click();
     await mobile.getByRole('button', { name: 'Open navigation menu' }).click();
     const nav = mobile.getByRole('navigation', { name: 'Mobile navigation' });
-    await nav.getByRole('link', { name: 'Contact', exact: true }).click();
+    await nav.getByRole('link', { name: 'Contact Us', exact: true }).click();
     await mobile.getByRole('heading', { name: 'Plan a campaign', exact: true }).waitFor();
     const booking = mobile.locator('#book');
     assert.equal(await booking.getByRole('link', { name: /Campaign consultation/ }).getAttribute('href'),
@@ -41,12 +41,17 @@ test('desktop services, mobile navigation and gallery controls', async () => {
     if (process.env.REVIEW_SCREENSHOTS) await mobile.screenshot({path: join(process.env.REVIEW_SCREENSHOTS, 'contact-mobile.png'), fullPage: true});
     assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
 
-    const browserReceipt = mobile.locator('form').filter({ has: mobile.getByRole('button', { name: 'Send campaign brief' }) });
-    await browserReceipt.getByLabel('Full name').fill('Browser verification');
-    await browserReceipt.getByLabel('Email').fill('artmedia-browser@example.invalid');
-    await browserReceipt.getByLabel('Campaign brief').fill('Isolated browser test. No email delivery is configured.');
-    await browserReceipt.getByRole('button', { name: 'Send campaign brief' }).click();
-    await mobile.getByRole('heading', { name: 'Inquiry received' }).waitFor();
+    const campaignForm = mobile.locator('form').filter({
+      has: mobile.getByRole('navigation', { name: 'Form progress' }),
+    });
+    await campaignForm.getByRole('button', { name: /OOH & DOOH/ }).click();
+    await campaignForm.getByRole('button', { name: 'Continue' }).click();
+    await campaignForm.getByLabel('Campaign brief').fill('Isolated browser test. No email delivery is configured.');
+    await campaignForm.getByRole('button', { name: 'Continue' }).click();
+    await campaignForm.getByLabel('Full name').fill('Browser verification');
+    await campaignForm.getByLabel('Email').fill('artmedia-browser@example.invalid');
+    await campaignForm.getByRole('button', { name: 'Send campaign brief' }).click();
+    await mobile.getByRole('heading', { name: 'Campaign brief received' }).waitFor();
 
     const consentPage = await browser.newPage({ reducedMotion: 'reduce' });
     const pageViews = [];

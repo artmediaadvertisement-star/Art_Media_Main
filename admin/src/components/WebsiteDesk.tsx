@@ -1,5 +1,6 @@
-import {useCallback,useEffect,useState,type FormEvent} from 'react';
-import {Alert,Button,Card,Empty,Popconfirm,Select,Space,Table,Tabs,Tag,Typography} from 'antd';
+import {useCallback,useEffect,useState} from 'react';
+import {Alert,Button,Card,Col,Empty,Input,Modal,Popconfirm,Row,Select,Space,Table,Tabs,Tag,Tooltip,Typography} from 'antd';
+import {DeleteOutlined,EditOutlined,PlusOutlined} from '@ant-design/icons';
 import {request, downloadApplicationCv} from '../lib/api';
 import TopPagesChart, { type PageViews } from './TopPagesChart';
 import type { WebsiteNotification } from '../../../shared/types';
@@ -99,11 +100,80 @@ export function RequestInbox({section}:{section:'leads'|'applications'}){
 }
 const blank=():Job=>({id:crypto.randomUUID(),title:'',department:'',location:'Mumbai',type:'Full-time',description:'',status:'Open'});
 function Jobs(){
- const {rows,error,setError,loading,reload}=useRecords<Job>('jobs','jobs');const [job,setJob]=useState<Job|null>(null),[busy,setBusy]=useState(false);
- const save=async(e:FormEvent)=>{e.preventDefault();if(!job)return;setBusy(true);try{await request(root+'jobs/'+job.id,{method:'PUT',body:JSON.stringify(job)});setJob(null);reload();}catch(err){setError(msg(err));}finally{setBusy(false);}};
- return <Card title="Job openings" extra={<Button onClick={()=>setJob(blank())}>Add opening</Button>}>{error&&<Alert type="error" message={error}/>}
- {job&&<form onSubmit={save} style={{display:'grid',gap:10,maxWidth:600,marginBottom:24}}>{(['title','department','location','type','description','status'] as const).map(key=><label key={key} style={{display:'grid',textTransform:'capitalize'}}>{key}{key==='status'?<select value={job.status} onChange={e=>setJob({...job,status:e.target.value})}>{['Open','Paused','Closed'].map(x=><option key={x}>{x}</option>)}</select>:key==='description'?<textarea required value={job.description} onChange={e=>setJob({...job,description:e.target.value})}/>:<input required value={job[key]} onChange={e=>setJob({...job,[key]:e.target.value})}/>}</label>)}<Space><Button htmlType="submit" loading={busy} type="primary">Save opening</Button><Button onClick={()=>setJob(null)}>Cancel</Button></Space></form>}
- <Table<Job> rowKey="id" dataSource={rows} loading={loading} columns={[{title:'Role',dataIndex:'title'},{title:'Location',dataIndex:'location'},{title:'Status',dataIndex:'status'},{title:'',render:(_,r)=><Button onClick={()=>setJob(r)}>Edit</Button>}]}/></Card>;
+ const {rows,error,setError,loading,reload}=useRecords<Job>('jobs','jobs');
+ const [job,setJob]=useState<Job|null>(null);
+ const [isNew,setIsNew]=useState(false);
+ const [busy,setBusy]=useState(false);
+ const [deletingId,setDeletingId]=useState<string|null>(null);
+ const openNew=()=>{setIsNew(true);setError('');setJob(blank());};
+ const openEdit=(record:Job)=>{setIsNew(false);setError('');setJob({...record});};
+ const save=async()=>{
+  if(!job)return;
+  if(![job.title,job.department,job.location,job.type,job.description].every(v=>v.trim())){
+   setError('Complete every job field.');
+   return;
+  }
+  setBusy(true);setError('');
+  try{await request(root+'jobs/'+job.id,{method:'PUT',body:JSON.stringify(job)});setJob(null);reload();}
+  catch(err){setError(msg(err));}
+  finally{setBusy(false);}
+ };
+ const remove=async(id:string)=>{setDeletingId(id);setError('');try{await request(root+'jobs/'+id,{method:'DELETE'});if(job?.id===id)setJob(null);reload();}catch(err){setError(msg(err));}finally{setDeletingId(null);}};
+ const statusColor=(status:string)=>status==='Open'?'green':status==='Paused'?'orange':'default';
+ return <Card
+  title={<span style={{fontSize:18,fontWeight:700}}>Job openings</span>}
+  extra={<Button type="primary" size="large" icon={<PlusOutlined/>} onClick={openNew}>Add opening</Button>}
+  style={{minHeight:'calc(100vh - 260px)',borderRadius:14}}
+  styles={{body:{padding:'24px 28px'}}}
+ >
+ {error&&!job&&<Alert type="error" message={error} style={{marginBottom:16}}/>}
+ <Table<Job> rowKey="id" dataSource={rows} loading={loading} locale={{emptyText:<Empty description="No job openings yet"/>}} columns={[
+  {title:'Role',dataIndex:'title',render:(title:string,r:Job)=><div><div style={{fontWeight:600}}>{title}</div>{(r.department||r.type)&&<div style={{fontSize:12,color:'#64748B'}}>{[r.department,r.type].filter(Boolean).join(' · ')}</div>}</div>},
+  {title:'Location',dataIndex:'location',width:180},
+  {title:'Status',dataIndex:'status',width:130,render:(status:string)=><Tag color={statusColor(status)} style={{borderRadius:999,margin:0}}>{status}</Tag>},
+  {title:'Actions',align:'right',width:120,render:(_,r)=><Space size={4}><Tooltip title="Edit opening"><Button type="text" icon={<EditOutlined/>} aria-label={`Edit ${r.title}`} onClick={()=>openEdit(r)}/></Tooltip><Popconfirm title="Delete this job opening?" description="Existing applications will not be removed." okText="Delete" okButtonProps={{danger:true}} onConfirm={()=>void remove(r.id)}><Tooltip title="Delete opening"><Button type="text" danger icon={<DeleteOutlined/>} aria-label={`Delete ${r.title}`} loading={deletingId===r.id}/></Tooltip></Popconfirm></Space>}
+ ]}/>
+ <Modal
+  title={isNew?'Add job opening':'Edit job opening'}
+  open={Boolean(job)}
+  onCancel={()=>setJob(null)}
+  onOk={()=>void save()}
+  okText={isNew?'Create opening':'Save changes'}
+  confirmLoading={busy}
+  width={620}
+  destroyOnHidden
+ >
+  {job&&<div style={{display:'grid',gap:16,paddingTop:8}}>
+   {error&&<Alert type="error" message={error}/>}
+   <Row gutter={[16,16]}>
+    <Col xs={24} sm={12}>
+     <div style={{fontSize:13,fontWeight:600,marginBottom:6}}>Role Title</div>
+     <Input size="large" placeholder="e.g., Media Executive" value={job.title} onChange={e=>setJob({...job,title:e.target.value})}/>
+    </Col>
+    <Col xs={24} sm={12}>
+     <div style={{fontSize:13,fontWeight:600,marginBottom:6}}>Department</div>
+     <Input size="large" placeholder="e.g., Outdoor Sales" value={job.department} onChange={e=>setJob({...job,department:e.target.value})}/>
+    </Col>
+    <Col xs={24} sm={12}>
+     <div style={{fontSize:13,fontWeight:600,marginBottom:6}}>Location</div>
+     <Input size="large" placeholder="e.g., Mumbai" value={job.location} onChange={e=>setJob({...job,location:e.target.value})}/>
+    </Col>
+    <Col xs={24} sm={12}>
+     <div style={{fontSize:13,fontWeight:600,marginBottom:6}}>Employment Type</div>
+     <Select size="large" style={{width:'100%'}} value={job.type} onChange={value=>setJob({...job,type:value})} options={['Full-time','Part-time','Contract','Internship'].map(value=>({value,label:value}))}/>
+    </Col>
+    <Col xs={24}>
+     <div style={{fontSize:13,fontWeight:600,marginBottom:6}}>Status</div>
+     <Select size="large" style={{width:'100%'}} value={job.status} onChange={value=>setJob({...job,status:value})} options={['Open','Paused','Closed'].map(value=>({value,label:value}))}/>
+    </Col>
+    <Col xs={24}>
+     <div style={{fontSize:13,fontWeight:600,marginBottom:6}}>Description</div>
+     <Input.TextArea rows={4} placeholder="Outline responsibilities, experience, and qualifications..." value={job.description} onChange={e=>setJob({...job,description:e.target.value})}/>
+    </Col>
+   </Row>
+  </div>}
+ </Modal>
+ </Card>;
 }
 export function HiringDesk(){return <Tabs items={[{key:'jobs',label:'Openings',children:<Jobs/>},{key:'applications',label:'Applicants',children:<RequestInbox section="applications"/>}]}/>;}
 export function LiveAnalytics(){const {rows,error,loading,reload}=useRecords<PageViews>('analytics','pages');return <Card title="Website visits · last 30 days" extra={<Button onClick={reload}>Refresh</Button>}>{error&&<Alert type="error" message={error}/>}<Typography.Paragraph>Consented page views: {rows.reduce((total,p)=>total+p.views,0)}</Typography.Paragraph>{!loading && !error && <div style={{ marginBottom: 24 }}><TopPagesChart pages={rows} /></div>}<Table rowKey="path" dataSource={rows} loading={loading} locale={{emptyText:<Empty description="No recorded visits"/>}} columns={[{title:'Page',dataIndex:'path'},{title:'Views',dataIndex:'views'}]}/></Card>;}

@@ -11,7 +11,7 @@ const { useBreakpoint } = Grid;
 
 const metricCards = [
   { key: 'activeInquiries', title: 'Active campaign inquiries', menu: 'customers', link: 'Open inquiries' },
-  { key: 'meetingRequests', title: 'Meeting requests to confirm', menu: 'customers', link: 'Open requests' },
+  { key: 'meetingRequests', title: 'Confirmed meetings', menu: 'meetings', link: 'Open calendar' },
   { key: 'pageViews', title: 'Consented page views', menu: 'analytics', link: 'View analytics' },
   { key: 'openJobs', title: 'Open roles', menu: 'careers', link: 'Manage careers' },
   { key: 'newApplications', title: 'New applications', menu: 'careers', link: 'Open careers' },
@@ -47,6 +47,7 @@ export default function DashboardHome({ onNavigate }: { onNavigate: (menu: MenuK
   const wide = Boolean(screens.xl);
   const tablet = Boolean(screens.sm);
   const [metrics, setMetrics] = useState<WebsiteOverviewMetrics | null>(null);
+  const [confirmedMeetings, setConfirmedMeetings] = useState<number | null>(null);
   const [pages, setPages] = useState<PageViews[] | null>(null);
   const [error, setError] = useState('');
   const [chartError, setChartError] = useState('');
@@ -60,6 +61,21 @@ export default function DashboardHome({ onNavigate }: { onNavigate: (menu: MenuK
         const { metrics: result } = await request<{ metrics: WebsiteOverviewMetrics }>('/api/admin/website/overview', options);
         if (controller.signal.aborted) return;
         setMetrics(result);
+        if (typeof result.meetingRequests === 'number') {
+          request<{ configured: boolean; bookings: Array<{ status?: string }> }>(
+            '/api/admin/website/cal-bookings',
+            options
+          )
+            .then((cal) => {
+              if (controller.signal.aborted || !cal.configured) return;
+              const activeCount = (cal.bookings || []).filter((b) => {
+                const s = String(b.status || '').toLowerCase();
+                return s === 'accepted' || s === 'confirmed';
+              }).length;
+              setConfirmedMeetings(activeCount);
+            })
+            .catch(() => undefined);
+        }
         if (typeof result.pageViews !== 'number') return;
         try {
           const data = await request<{ pages: PageViews[] }>('/api/admin/website/analytics', options);
@@ -79,6 +95,7 @@ export default function DashboardHome({ onNavigate }: { onNavigate: (menu: MenuK
     setError('');
     setChartError('');
     setMetrics(null);
+    setConfirmedMeetings(null);
     setPages(null);
     setRefresh(value => value + 1);
   }
@@ -100,7 +117,10 @@ export default function DashboardHome({ onNavigate }: { onNavigate: (menu: MenuK
               <div key={card.key} className="dash-kpi-tile">
                 <Text style={{ color: BRAND_TOKENS.bodySlate }}>{card.title}</Text>
                 <div className="font-display" style={{ fontSize: tablet ? 28 : 22, fontWeight: 700, lineHeight: 1.2, margin: '9px 0', color: BRAND_TOKENS.primaryInk }}>
-                  {metrics?.[card.key]?.toLocaleString('en-IN')}
+                  {(card.key === 'meetingRequests' && confirmedMeetings !== null
+                    ? confirmedMeetings
+                    : metrics?.[card.key]
+                  )?.toLocaleString('en-IN')}
                 </div>
                 {card.key === 'pageViews' && <Text type="secondary" style={{ display: 'block', fontSize: 12 }}>Last 30 days</Text>}
                 <Button type="link" size="small" style={{ paddingInline: 0 }} onClick={() => onNavigate(card.menu)}>{card.link}</Button>
@@ -135,7 +155,10 @@ export default function DashboardHome({ onNavigate }: { onNavigate: (menu: MenuK
                 <div>
                   <Text strong>Campaign follow-up</Text>
                   <RailRow label="Active inquiries" value={metrics.activeInquiries} />
-                  <RailRow label="Meetings to confirm" value={metrics.meetingRequests} />
+                  <RailRow
+                    label="Confirmed meetings"
+                    value={confirmedMeetings !== null ? confirmedMeetings : metrics.meetingRequests}
+                  />
                   <Button size="small" onClick={() => onNavigate('customers')}>Review leads</Button>
                 </div>
               </div>

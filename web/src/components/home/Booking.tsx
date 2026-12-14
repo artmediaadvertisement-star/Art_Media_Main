@@ -23,13 +23,15 @@ export function Booking({ links }: { links: BookingOption[] }) {
           Pick a date and time that works for you. You’ll receive a calendar invitation and can reschedule anytime.
         </p>
       </div>
-      <div className="link-row justify-center">
-        {options.map((link) => (
-          <a className="action-link" key={link.url} href={link.url}>
-            {link.title} ↗
-          </a>
-        ))}
-      </div>
+      {links.length > 0 && (
+        <div className="link-row justify-center">
+          {links.map((link) => (
+            <a className="action-link" key={link.url} href={link.url}>
+              {link.title} ↗
+            </a>
+          ))}
+        </div>
+      )}
       <CalScheduler calLink={calendarPath} />
     </section>
   );

@@ -210,6 +210,12 @@ website.put('/admin/website/jobs/:id',allowRoles('HR Manager'),wrap(async(req,re
   await pool.query(`INSERT INTO website_jobs(id,title,department,location,employment_type,description,status) VALUES($1,$2,$3,$4,$5,$6,$7)
   ON CONFLICT(id) DO UPDATE SET title=excluded.title,department=excluded.department,location=excluded.location,employment_type=excluded.employment_type,description=excluded.description,status=excluded.status`,[id,title,department,location,type,description,status]);res.sendStatus(204);
 }));
+website.delete('/admin/website/jobs/:id',allowRoles('HR Manager'),wrap(async(req,res)=>{
+  const id=String(req.params.id);
+  if(!uuid.test(id)){res.sendStatus(400);return;}
+  const result=await pool.query('DELETE FROM website_jobs WHERE id=$1',[id]);
+  res.sendStatus(result.rowCount?204:404);
+}));
 
 website.get('/admin/website/cal-bookings', allowRoles('Sales Lead'), wrap(async (_req, res) => {
   const apiKey = process.env.CAL_API_KEY?.trim();

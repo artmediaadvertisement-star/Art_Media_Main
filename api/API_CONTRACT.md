@@ -69,6 +69,7 @@ Validates image upload payloads and returns `{ url, fileName, storage }` with `s
 | `GET /api/admin/website/leads`, `GET /api/admin/website/applications` | Sales Lead or HR Manager respectively, with Super Admin access to both. Returns `{ records }` with `meetingConfirmedAt` and `notifications: WebsiteNotification[]`. An accepted email was accepted by Resend. Inbox delivery is separate. |
 | `PATCH /api/admin/website/leads/:id`, `PATCH /api/admin/website/applications/:id` | Access matches the list endpoint. Updates workflow status via `{ status }` and returns 204. |
 | `POST /api/admin/website/meetings/:id/confirm` | Sales Lead or Super Admin. Confirms the stored requested time and queues one email atomically. Returns 204 for first or repeated confirmation, 404 for a missing meeting and 409 for an unconfirmed past or closed request. Staff coordinates calendar availability and joining details. Cal.com manages its own bookings. |
+| `GET /api/admin/website/cal-bookings` | Sales Lead or Super Admin. Returns `{ configured: true, source: "v2", bookings }` for the Cal.com account set by `CAL_API_KEY`, `{ configured: false, bookings: [] }` when the key is absent, or 502 with a `message` when Cal.com cannot return bookings. Times are ISO 8601 strings. |
 | `GET /api/admin/website/jobs`, `PUT /api/admin/website/jobs/:id` | HR Manager or Super Admin. Lists or upserts job openings, including their publication status. |
 | `GET /api/admin/website/applications/:id/cv` | HR Manager or Super Admin. Streams the stored private PDF as an attachment. |
 

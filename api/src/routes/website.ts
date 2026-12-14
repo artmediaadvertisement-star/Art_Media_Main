@@ -3,6 +3,7 @@ import { Router, type RequestHandler } from 'express';
 import rateLimit from 'express-rate-limit';
 import { pool } from '../db.js';
 import { requireAuth, allowRoles } from '../middleware/auth.js';
+import { CalBookingsError, listCalBookings } from '../calBookings.js';
 import { mailConfigured } from '../mail.js';
 import { getStorage, storageRequest } from '../objectStorage.js';
 
@@ -210,117 +211,23 @@ website.put('/admin/website/jobs/:id',allowRoles('HR Manager'),wrap(async(req,re
   ON CONFLICT(id) DO UPDATE SET title=excluded.title,department=excluded.department,location=excluded.location,employment_type=excluded.employment_type,description=excluded.description,status=excluded.status`,[id,title,department,location,type,description,status]);res.sendStatus(204);
 }));
 
-interface CalBookingNormalized {
-  id: string;
-  title: string;
-  start: string;
-  end: string | null;
-  status: string;
-  attendees: { name: string; email: string; timeZone?: string }[];
-  description: string;
-  location: string;
-  meetingUrl: string;
-}
-
 website.get('/admin/website/cal-bookings', allowRoles('Sales Lead'), wrap(async (_req, res) => {
-  const apiKey = (process.env.CAL_API_KEY || '').trim();
+  const apiKey = process.env.CAL_API_KEY?.trim();
+  res.set('Cache-Control', 'no-store');
+
   if (!apiKey) {
     res.json({ configured: false, bookings: [] });
     return;
   }
 
-  // Try Cal.com v2 API first
   try {
-    const v2Res = await fetch('https://api.cal.com/v2/bookings?take=100', {
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'cal-api-version': '2024-08-13',
-      },
-      signal: AbortSignal.timeout(10_000),
+    const bookings = await listCalBookings(apiKey);
+    res.json({ configured: true, source: 'v2', bookings });
+  } catch (error) {
+    res.status(502).json({
+      message: error instanceof CalBookingsError
+        ? error.message
+        : 'Cal.com could not be reached. Try refreshing the calendar.',
     });
-
-    if (v2Res.ok) {
-      const payload = (await v2Res.json()) as { data?: Array<Record<string, unknown>> };
-      const rows = Array.isArray(payload.data) ? payload.data : [];
-      const bookings: CalBookingNormalized[] = rows.map((item) => {
-        const attendeesRaw = Array.isArray(item.attendees) ? item.attendees : [];
-        const attendees = attendeesRaw.map((a) => {
-          const obj = a as Record<string, unknown>;
-          return {
-            name: String(obj.name || 'Guest'),
-            email: String(obj.email || ''),
-            timeZone: typeof obj.timeZone === 'string' ? obj.timeZone : undefined,
-          };
-        });
-        const meetingUrl =
-          typeof item.meetingUrl === 'string'
-            ? item.meetingUrl
-            : typeof item.location === 'string' && item.location.startsWith('http')
-              ? item.location
-              : '';
-        return {
-          id: String(item.uid || item.id || ''),
-          title: String(item.title || 'Campaign Consultation'),
-          start: String(item.start || item.startTime || ''),
-          end: typeof item.end === 'string' ? item.end : typeof item.endTime === 'string' ? item.endTime : null,
-          status: String(item.status || 'accepted').toLowerCase(),
-          attendees,
-          description: typeof item.description === 'string' ? item.description : '',
-          location: typeof item.location === 'string' ? item.location : '',
-          meetingUrl,
-        };
-      });
-      res.json({ configured: true, source: 'v2', bookings });
-      return;
-    }
-
-    if (v2Res.status !== 401 && v2Res.status !== 403 && v2Res.status !== 404) {
-      res.status(502).json({ error: `Cal.com API error (${v2Res.status}).` });
-      return;
-    }
-  } catch {
-    // Fall through to v1 check
   }
-
-  // Fallback to Cal.com v1 API
-  const v1Res = await fetch(
-    `https://api.cal.com/v1/bookings?apiKey=${encodeURIComponent(apiKey)}`,
-    { signal: AbortSignal.timeout(10_000) }
-  );
-  if (!v1Res.ok) {
-    res.status(502).json({ error: `Cal.com API error (${v1Res.status}). Check CAL_API_KEY.` });
-    return;
-  }
-  const v1Payload = (await v1Res.json()) as { bookings?: Array<Record<string, unknown>> };
-  const rows = Array.isArray(v1Payload.bookings) ? v1Payload.bookings : [];
-  const bookings: CalBookingNormalized[] = rows.map((item) => {
-    const attendeesRaw = Array.isArray(item.attendees) ? item.attendees : [];
-    const attendees = attendeesRaw.map((a) => {
-      const obj = a as Record<string, unknown>;
-      return {
-        name: String(obj.name || 'Guest'),
-        email: String(obj.email || ''),
-        timeZone: typeof obj.timeZone === 'string' ? obj.timeZone : undefined,
-      };
-    });
-    const metadata = (item.metadata || {}) as Record<string, unknown>;
-    const meetingUrl =
-      typeof metadata.videoCallUrl === 'string'
-        ? metadata.videoCallUrl
-        : typeof item.location === 'string' && item.location.startsWith('http')
-          ? item.location
-          : '';
-    return {
-      id: String(item.uid || item.id || ''),
-      title: String(item.title || 'Campaign Consultation'),
-      start: String(item.startTime || item.start || ''),
-      end: typeof item.endTime === 'string' ? item.endTime : typeof item.end === 'string' ? item.end : null,
-      status: String(item.status || 'accepted').toLowerCase(),
-      attendees,
-      description: typeof item.description === 'string' ? item.description : '',
-      location: typeof item.location === 'string' ? item.location : '',
-      meetingUrl,
-    };
-  });
-  res.json({ configured: true, source: 'v1', bookings });
 }));

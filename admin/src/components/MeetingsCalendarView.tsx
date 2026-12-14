@@ -26,7 +26,8 @@ import {
 } from '@ant-design/icons';
 import dayjs, { type Dayjs } from 'dayjs';
 import { BRAND_TOKENS } from '../data/dashboardData';
-import { request } from '../lib/api';
+import { ApiError, request } from '../lib/api';
+import type { WebsiteCalBooking, WebsiteCalBookingsResponse } from '../../../shared/types';
 
 const { Title, Text } = Typography;
 
@@ -39,18 +40,6 @@ interface MeetingEntry {
   receivedAt: string;
   details: Record<string, string>;
   meetingConfirmedAt: string | null;
-}
-
-interface CalBooking {
-  id: string;
-  title: string;
-  start: string;
-  end: string | null;
-  status: string;
-  attendees: { name: string; email: string; timeZone?: string }[];
-  description: string;
-  location: string;
-  meetingUrl: string;
 }
 
 interface UnifiedMeeting {
@@ -95,7 +84,7 @@ function mapCalStatus(status: string): {
 
 export const MeetingsCalendarView: React.FC = () => {
   const [formMeetings, setFormMeetings] = useState<MeetingEntry[]>([]);
-  const [calBookings, setCalBookings] = useState<CalBooking[]>([]);
+  const [calBookings, setCalBookings] = useState<WebsiteCalBooking[]>([]);
   const [calConfigured, setCalConfigured] = useState<boolean | null>(null);
   const [calError, setCalError] = useState('');
   const [loading, setLoading] = useState(true);
@@ -133,22 +122,21 @@ export const MeetingsCalendarView: React.FC = () => {
         }
       });
 
-    const calPromise = request<{
-      configured: boolean;
-      bookings: CalBooking[];
-    }>('/api/admin/website/cal-bookings', { signal: abort.signal })
+    const calPromise = request<WebsiteCalBookingsResponse>(
+      '/api/admin/website/cal-bookings', { signal: abort.signal }
+    )
       .then((data) => {
         if (abort.signal.aborted) return;
-        setCalConfigured(Boolean(data.configured));
-        setCalBookings(Array.isArray(data.bookings) ? data.bookings : []);
+        setCalConfigured(data.configured);
+        setCalBookings(data.bookings);
       })
       .catch((err) => {
         if (!abort.signal.aborted) {
-          setCalConfigured(false);
+          setCalConfigured(null);
           setCalError(
-            err instanceof Error
-              ? err.message
-              : 'Live calendar endpoint is not deployed yet on the API.'
+            err instanceof ApiError && err.status === 404
+              ? 'The deployed API does not include the Cal.com calendar endpoint.'
+              : err instanceof Error ? err.message : 'Live Cal.com bookings could not be loaded.'
           );
         }
       });
@@ -186,7 +174,10 @@ export const MeetingsCalendarView: React.FC = () => {
 
     for (const m of formMeetings) {
       const raw = m.details?.preferredTime;
-      const parsed = raw ? dayjs(raw) : dayjs(m.receivedAt);
+      const preferredTime = raw && /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(raw)
+        ? `${raw}+05:30`
+        : raw;
+      const parsed = dayjs(preferredTime || m.receivedAt);
       if (!parsed.isValid()) continue;
       const confirmed = Boolean(m.meetingConfirmedAt);
       list.push({
@@ -208,7 +199,7 @@ export const MeetingsCalendarView: React.FC = () => {
           : m.status === 'Closed'
             ? 'default'
             : 'processing',
-        canConfirm: !confirmed && m.status !== 'Closed',
+        canConfirm: !confirmed && m.status !== 'Closed' && parsed.isAfter(dayjs()),
       });
     }
 
@@ -338,16 +329,22 @@ export const MeetingsCalendarView: React.FC = () => {
         </Space>
       </div>
 
-      {calConfigured === false && (
+      {calError && (
+        <Alert
+          type="warning"
+          showIcon
+          message="Cal.com bookings could not be refreshed"
+          description={calError}
+          style={{ borderRadius: 12 }}
+        />
+      )}
+
+      {!loading && calConfigured === false && (
         <Alert
           type="info"
           showIcon
-          message="Live calendar sync not active yet"
-          description={
-            calError
-              ? `${calError} Deploy the updated API to Railway with CAL_API_KEY set to show live Cal.com bookings directly here.`
-              : 'Add CAL_API_KEY to your Railway API variables and deploy to show live Cal.com bookings directly here.'
-          }
+          message="Cal.com is not connected"
+          description="Set CAL_API_KEY on the Railway API service to load Cal.com bookings here."
           style={{ borderRadius: 12 }}
         />
       )}

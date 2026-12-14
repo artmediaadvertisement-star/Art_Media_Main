@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { listCalBookings } from '../api/dist/calBookings.js';
 const api=process.env.API_BASE_URL;
 if(!api || !['localhost','127.0.0.1'].includes(new URL(api).hostname))throw new Error('Use the isolated local test API.');
 const web='http://127.0.0.1:3000';
@@ -17,6 +18,10 @@ test('campaign and meeting requests persist once, and hiring uses the published 
  const auth=await call('/auth/login','POST',{email:process.env.BOOTSTRAP_ADMIN_EMAIL,password:process.env.BOOTSTRAP_ADMIN_PASSWORD});
  assert.equal(auth.status,200);const {token}=await auth.json();assert.ok(token);
  assert.equal((await call('/admin/website/leads')).status,401);
+ assert.equal((await call('/admin/website/cal-bookings')).status,401);
+ const calendar = await call('/admin/website/cal-bookings', 'GET', undefined, token);
+ assert.equal(calendar.status, 200);
+ assert.deepEqual(await calendar.json(), { configured: false, bookings: [] });
  const body={requestId:crypto.randomUUID(),fullName:'QA Example',email:'qa@example.invalid',message:'Isolated test brief'};
  assert.equal((await call('/contact','POST',{...body,email:'invalid'})).status,400);
  const sent=await call('/contact','POST',body);assert.equal(sent.status,201);assert.equal((await sent.json()).referenceId,body.requestId);
@@ -127,4 +132,44 @@ test('staff confirmation queues exactly one email and gives it a stable retry ke
     delete process.env.MAIL_FROM;
     await pool.end();
   }
+});
+
+test('Cal.com v2 booking sync follows cursors and normalizes meeting data', async (t) => {
+  const first = {
+    uid: 'first', title: 'Consultation', start: '2027-01-05T09:30:00Z',
+    end: '2027-01-05T10:00:00Z', status: 'accepted',
+    attendees: [{ name: 'Guest', email: 'guest@example.invalid', timeZone: 'Asia/Kolkata' }],
+    meetingUrl: 'https://example.invalid/meeting',
+  };
+  const second = {
+    uid: 'second', start: '2027-01-07T09:30:00Z', status: 'pending',
+    attendees: [], location: 'In person',
+  };
+  const nextCursor = 'next+/=';
+  const fetchMock = t.mock.method(globalThis, 'fetch', async (request, { headers }) => {
+    const url = new URL(request);
+    assert.equal(url.origin + url.pathname, 'https://api.cal.com/v2/bookings');
+    assert.equal(url.searchParams.get('limit'), '100');
+    assert.equal(headers['cal-api-version'], '2026-05-01');
+    assert.equal(headers.Authorization, 'Bearer cal_test');
+    const cursor = url.searchParams.get('cursor');
+    if (cursor === null) {
+      return Response.json({ status: 'success', data: [first], pagination: { hasMore: true, nextCursor } });
+    }
+    assert.equal(cursor, nextCursor);
+    return Response.json({ status: 'success', data: [second], pagination: { hasMore: false, nextCursor: null } });
+  });
+  const bookings = await listCalBookings('cal_test');
+  assert.equal(fetchMock.mock.callCount(), 2);
+  assert.deepEqual(bookings.map(({ id }) => id), ['first', 'second']);
+  assert.deepEqual(bookings[0].attendees, first.attendees);
+  assert.equal(bookings[0].meetingUrl, first.meetingUrl);
+  assert.equal(bookings[1].meetingUrl, '');
+  assert.equal(bookings[1].status, 'pending');
+});
+
+test('Cal.com v2 surfaces rejected credentials without retrying through a legacy endpoint', async (t) => {
+  const fetchMock = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 401 }));
+  await assert.rejects(listCalBookings('cal_test'), /rejected the Railway API key/);
+  assert.equal(fetchMock.mock.callCount(), 1);
 });

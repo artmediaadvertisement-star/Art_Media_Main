@@ -2,7 +2,14 @@ import { CalScheduler } from "./CalScheduler";
 
 type BookingOption = { title: string; url: string };
 
+const defaultBooking: BookingOption = {
+  title: "Book on Cal.com",
+  url: "https://cal.com/artmedia-advertisement-odfdfx/campaign-consultation",
+};
+
 export function Booking({ links }: { links: BookingOption[] }) {
+  const options = links.length > 0 ? links : [defaultBooking];
+  const calendarPath = new URL(options[0].url).pathname.replace(/^\//, "");
   return (
     <section id="book" className="w-full">
       <div className="mx-auto max-w-2xl text-center">
@@ -16,16 +23,14 @@ export function Booking({ links }: { links: BookingOption[] }) {
           Pick a date and time that works for you. You’ll receive a calendar invitation and can reschedule anytime.
         </p>
       </div>
-      {links.length > 0 && (
-        <div className="link-row justify-center">
-          {links.map((link) => (
-            <a className="action-link" key={link.url} href={link.url}>
-              {link.title} ↗
-            </a>
-          ))}
-        </div>
-      )}
-      <CalScheduler />
+      <div className="link-row justify-center">
+        {options.map((link) => (
+          <a className="action-link" key={link.url} href={link.url}>
+            {link.title} ↗
+          </a>
+        ))}
+      </div>
+      <CalScheduler calLink={calendarPath} />
     </section>
   );
 }

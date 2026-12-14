@@ -264,6 +264,6 @@ export const faqItems: FaqItem[] = [
     id: "proposal",
     question: "How can we request site availability or a campaign proposal?",
     answer:
-      "Use the campaign inquiry form below (or click any vertical's inquiry button) with your preferred vertical, target markets, and timeline. Our Mumbai planning team responds with tailored site options and commercial structures.",
+      "Use the campaign inquiry form below (or click any vertical's inquiry button) with your preferred vertical, target markets, and timeline. Our planning team responds with tailored site options and commercial structures.",
   },
 ];

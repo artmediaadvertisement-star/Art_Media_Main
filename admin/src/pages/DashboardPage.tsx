@@ -8,6 +8,7 @@ import {
 } from 'antd';
 import {
   BarChartOutlined,
+  CalendarOutlined,
   CloseOutlined,
   DoubleLeftOutlined,
   DoubleRightOutlined,
@@ -103,6 +104,7 @@ const PRIMARY_MENU_ITEMS: NavItemConfig[] = [
   { key: 'home', label: 'Home', icon: <HomeOutlined /> },
   { key: 'analytics', label: 'Analytics', icon: <BarChartOutlined /> },
   { key: 'customers', label: 'Customers', icon: <UserSwitchOutlined /> },
+  { key: 'meetings', label: 'Meetings', icon: <CalendarOutlined /> },
   { key: 'blogs', label: 'Blogs', icon: <FileTextOutlined /> },
   { key: 'careers', label: 'Careers', icon: <IdcardOutlined /> },
   { key: 'team', label: 'Team', icon: <TeamOutlined /> },

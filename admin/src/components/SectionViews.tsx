@@ -4,6 +4,7 @@ import type {UploadProps} from 'antd';import {UploadOutlined,ReloadOutlined} fro
 import {BRAND_TOKENS,type AdminProfile,type MenuKey} from '../data/dashboardData';
 import BlogsView from './BlogsView';import TeamView from './TeamView';import UserAvatar,{generateAvatarDataUrl} from './UserAvatar';
 import {RequestInbox,HiringDesk,LiveAnalytics} from './WebsiteDesk';
+import MeetingsCalendarView from './MeetingsCalendarView';
 const { Title, Text } = Typography;
 
 interface SectionViewsProps {
@@ -35,6 +36,7 @@ export const SectionViews: React.FC<SectionViewsProps> = ({
 
   if(activeMenu==='analytics') return <LiveAnalytics/>;
   if(activeMenu==='customers') return <RequestInbox section="leads"/>;
+  if(activeMenu==='meetings') return <MeetingsCalendarView />;
   if (activeMenu === 'blogs') {
     return <BlogsView authorName={profile.name} />;
   }

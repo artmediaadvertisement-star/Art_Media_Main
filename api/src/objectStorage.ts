@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 interface SignedRequest {
   host: string;
   path: string;
-  method: 'PUT' | 'GET';
+  method: 'PUT' | 'GET' | 'DELETE';
   service: 's3';
   region: string;
   headers: Record<string, string>;
@@ -52,14 +52,16 @@ export function getStorage(purpose: 'media' | 'cv'): Storage | null {
   };
 }
 
-export async function storageRequest(storage: Storage, key: string, upload?: { bytes: Buffer; mime: string }) {
+export async function storageRequest(storage: Storage, key: string, operation?: { bytes: Buffer; mime: string } | 'DELETE') {
   const url = new URL(storage.endpoint);
   const parts = key.split('/');
   if (storage.virtualHost) url.hostname = storage.bucket + '.' + url.hostname;
   else parts.unshift(storage.bucket);
   const path = '/' + parts.map(encodeURIComponent).join('/');
+  const upload = typeof operation === 'object' ? operation : undefined;
+  const method = operation === 'DELETE' ? 'DELETE' : upload ? 'PUT' : 'GET';
   const signed = sign({
-    host: url.host, path, service: 's3', region: storage.region, method: upload ? 'PUT' : 'GET',
+    host: url.host, path, service: 's3', region: storage.region, method,
     headers: upload ? { 'Content-Type': upload.mime, 'Cache-Control': 'no-store' } : {},
     body: upload?.bytes,
   }, { accessKeyId: storage.accessKeyId, secretAccessKey: storage.secretAccessKey });

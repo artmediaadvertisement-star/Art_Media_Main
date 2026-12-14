@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
   Building2,
@@ -13,7 +14,15 @@ import { solutionVerticals } from "@/data/home";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { SolutionVerticalId } from "@/types/site";
 
+export type SolutionPhotos = Partial<Record<SolutionVerticalId, {
+  id: string;
+  title: string;
+  imageSrc: string;
+  imageAlt: string;
+}[]>>;
+
 interface SolutionsSectionProps {
+  photos: SolutionPhotos;
   activeVertical: SolutionVerticalId;
   onSelectVertical: (id: SolutionVerticalId) => void;
   onInquireVertical: (id: SolutionVerticalId) => void;
@@ -27,6 +36,7 @@ const verticalIcons: Record<SolutionVerticalId, typeof Megaphone> = {
 };
 
 export function SolutionsSection({
+  photos,
   activeVertical,
   onSelectVertical,
   onInquireVertical,
@@ -34,6 +44,7 @@ export function SolutionsSection({
   const selected =
     solutionVerticals.find((v) => v.id === activeVertical) ?? solutionVerticals[0];
   const SelectedIcon = verticalIcons[selected.id];
+  const examples = photos[selected.id] ?? [];
 
   return (
     <section id="solutions" className="bg-[#F6F8FB] py-16 sm:py-20 lg:py-24">
@@ -218,6 +229,18 @@ export function SolutionsSection({
             </div>
           </div>
         </div>
+        {examples.length > 0 && (
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            {examples.map(photo => (
+              <Link key={photo.id} href={"/portfolio/" + photo.id}
+                className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                <img loading="lazy" className="aspect-[16/10] w-full object-cover"
+                  width={640} height={400} src={photo.imageSrc} alt={photo.imageAlt} />
+                <span className="block px-4 py-3 text-sm font-semibold">{photo.title}</span>
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

@@ -3,6 +3,7 @@ export type MenuKey =
   | 'analytics'
   | 'customers'
   | 'meetings'
+  | 'gallery'
   | 'blogs'
   | 'careers'
   | 'team'

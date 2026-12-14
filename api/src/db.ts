@@ -1,3 +1,4 @@
+import { gallerySchema } from './gallerySchema.js';
 import { intakeSchema } from './intakeSchema.js';
 import bcrypt from 'bcryptjs';
 import { Pool } from 'pg';
@@ -28,6 +29,7 @@ export async function initDatabase(): Promise<void> {
   `);
 
   await pool.query(intakeSchema);
+  await pool.query(gallerySchema);
   const { rows } = await pool.query<{ count: string }>(
     'SELECT COUNT(*)::text AS count FROM admin_users'
   );

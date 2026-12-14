@@ -7,13 +7,13 @@ import { portfolio } from "@/data/portfolio";
 import { HeroSection } from "@/components/home/HeroSection";
 import { HeritageStatsSection } from "@/components/home/HeritageStatsSection";
 import { AboutPreviewSection } from "@/components/home/AboutPreviewSection";
-import { SolutionsSection } from "@/components/home/SolutionsSection";
+import { SolutionsSection, type SolutionPhotos } from "@/components/home/SolutionsSection";
 import { MediaFormatsSection } from "@/components/home/MediaFormatsSection";
 import { FaqSection } from "@/components/home/FaqSection";
 import { ContactSection } from "@/components/home/ContactSection";
 import type { SolutionVerticalId } from "@/types/site";
 
-export function HomePageClient() {
+export function HomePageClient({ solutionPhotos }: { solutionPhotos: SolutionPhotos }) {
   const [activeVertical, setActiveVertical] = useState<SolutionVerticalId>(
     "outdoor-advertising"
   );
@@ -34,6 +34,7 @@ export function HomePageClient() {
         <HeritageStatsSection />
         <AboutPreviewSection />
         <SolutionsSection
+          photos={solutionPhotos}
           activeVertical={activeVertical}
           onSelectVertical={handleSelectVertical}
           onInquireVertical={handleSelectVertical}

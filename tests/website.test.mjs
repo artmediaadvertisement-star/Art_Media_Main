@@ -173,3 +173,31 @@ test('Cal.com v2 surfaces rejected credentials without retrying through a legacy
   await assert.rejects(listCalBookings('cal_test'), /rejected the Railway API key/);
   assert.equal(fetchMock.mock.callCount(), 1);
 });
+
+test('campaign gallery protects changes and validates WebP uploads', async () => {
+  const list = await call('/gallery');
+  assert.equal(list.status, 200);
+  assert.deepEqual(await list.json(), { images: [] });
+  assert.equal((await call('/gallery?service=outdoor-media')).status, 200);
+  assert.equal((await call('/gallery?service=unknown-service')).status, 400);
+  assert.equal((await call('/gallery/missing-0011223344556677/image')).status, 404);
+  assert.equal((await call('/admin/gallery')).status, 401);
+  assert.equal((await call('/admin/gallery', 'POST', {})).status, 401);
+
+  const session = await call('/auth/login', 'POST', {
+    email: process.env.BOOTSTRAP_ADMIN_EMAIL,
+    password: process.env.BOOTSTRAP_ADMIN_PASSWORD,
+  });
+  assert.equal(session.status, 200);
+  const { token } = await session.json();
+  assert.equal((await call('/admin/gallery', 'GET', undefined, token)).status, 200);
+
+  const metadata = {
+    title: 'Gallery verification', imageAlt: 'Example billboard',
+    summary: 'Isolated test', category: 'roadside', categoryLabel: 'Roadside billboard',
+    industry: 'Finance', services: ['outdoor-media', 'static-billboards'],
+  };
+  assert.equal((await call('/admin/gallery', 'POST', {
+    ...metadata, dataUrl: 'data:image/webp;base64,AA==',
+  }, token)).status, 400);
+});

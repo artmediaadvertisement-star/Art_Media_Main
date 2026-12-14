@@ -132,3 +132,20 @@ export interface WebsiteCalBookingsResponse {
   source?: 'v2';
   bookings: WebsiteCalBooking[];
 }
+
+export interface GalleryMetadata {
+  title: string;
+  imageAlt: string;
+  summary: string;
+  category: string;
+  categoryLabel: string;
+  industry: string;
+  services: string[];
+}
+
+export interface GalleryImage extends GalleryMetadata {
+  id: string;
+  imagePath: string;
+  createdAt: string;
+  removing: boolean;
+}

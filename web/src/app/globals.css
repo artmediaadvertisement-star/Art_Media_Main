@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  --brand-primary: #1668B2;
+  --brand-deep: #10518C;
+  --brand-soft: #EEF5FC;
+  --surface-white: #FFFFFF;
+  --surface-secondary: #F6F8FB;
+  --dark-accent: #080D18;
+  --ink-primary: #0A0A0A;
+  --ink-secondary: #4B5563;
+  --border-subtle: #E2E8F0;
+}
+
+@theme inline {
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-soft: var(--brand-soft);
+  --color-surface-white: var(--surface-white);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-dark-accent: var(--dark-accent);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --font-display: var(--font-syne), system-ui, sans-serif;
+  --font-serif-accent: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+    background-color: var(--surface-white);
+    color: var(--ink-primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--surface-white);
+    color: var(--ink-primary);
+    font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--brand-primary);
+    color: #FFFFFF;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-syne), system-ui, sans-serif;
+}
+
+.font-serif-accent {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+  }
+}

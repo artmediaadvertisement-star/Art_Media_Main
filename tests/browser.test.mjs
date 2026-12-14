@@ -53,6 +53,18 @@ test('desktop services, mobile navigation and gallery controls', async () => {
     await campaignForm.getByRole('button', { name: 'Send campaign brief' }).click();
     await mobile.getByRole('heading', { name: 'Campaign brief received' }).waitFor();
 
+    await mobile.goto('http://localhost:3000/careers');
+    await mobile.getByRole('heading', { level: 1 }).waitFor();
+    const footer = mobile.getByRole('contentinfo');
+    assert.equal(await footer.getByRole('link', { name: 'Projects', exact: true }).getAttribute('href'), '/portfolio');
+    assert.equal(await footer.getByRole('link', { name: 'Privacy Policy', exact: true }).getAttribute('href'), '/privacy-policy');
+    assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+    const application = mobile.locator('#apply');
+    await application.getByRole('button', { name: 'Share Link', exact: true }).click();
+    await application.getByLabel('Resume link').fill('https://example.invalid/resume.pdf');
+    await application.getByRole('button', { name: 'Continue', exact: true }).click();
+    await application.getByLabel('Full name').waitFor();
+
     const consentPage = await browser.newPage({ reducedMotion: 'reduce' });
     const pageViews = [];
     await consentPage.route('**/api/views', async route => {

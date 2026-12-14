@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { heroContent } from "@/data/home";
 import { ArrowFillButton } from "@/components/ui/ArrowFillButton";
 
@@ -67,7 +66,7 @@ export function HeroSection() {
 
           <div className="mt-7 flex flex-wrap items-center">
             <ArrowFillButton
-              btnText="Plan a campaign"
+              btnText={heroContent.ctaLabel}
               href="/contact"
               bgColor="rgba(9, 13, 22, 0.55)"
               borderColor="rgba(255, 255, 255, 0.8)"
@@ -79,7 +78,6 @@ export function HeroSection() {
               arrowColor="#FFFFFF"
               hoverArrowColor="#FFFFFF"
             />
-            <Link href="/portfolio" className="ml-4 rounded-full border border-white/80 px-4 py-2 text-sm font-bold text-white">View portfolio</Link>
           </div>
         </div>
       </div>

@@ -34,7 +34,7 @@ interface SiteHeaderProps {
  * - Change `backdrop-blur-[2px]` / `backdrop-blur-sm` below (`backdrop-blur-none`,
  *   `backdrop-blur-[2px]`, `backdrop-blur-sm`, `backdrop-blur-md`) to adjust glass blur.
  */
-const HEADER_TOP_OPACITY = 0.93;
+const HEADER_TOP_OPACITY = 0.09;
 const HEADER_SCROLLED_OPACITY = 0.72;
 
 const verticalIcons: Record<SolutionVerticalId, typeof Megaphone> = {
@@ -119,6 +119,14 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
   }, []);
 
 
+  const overHero = pathname === "/" && !scrolled && !mobileOpen;
+  const navTextClass = overHero
+    ? "text-white hover:text-[#CEE7FF] [text-shadow:0_1px_4px_#081322]"
+    : "text-[#0A0A0A] hover:text-[#1668B2]";
+  const activeTextClass = overHero
+    ? "text-[#CEE7FF] [text-shadow:0_1px_4px_#081322]"
+    : "text-[#1668B2]";
+
   const handleMouseEnter = (label: string) => {
     if (closeTimeoutRef.current) {
       clearTimeout(closeTimeoutRef.current);
@@ -142,11 +150,11 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
     <header
       ref={headerRef}
       aria-hidden={footerVisible}
+      inert={footerVisible}
       style={{
-        backgroundColor: `rgba(255, 255, 255, ${scrolled ? HEADER_SCROLLED_OPACITY : HEADER_TOP_OPACITY
-          })`,
+        backgroundColor: `rgba(255, 255, 255, ${overHero ? HEADER_TOP_OPACITY : scrolled ? HEADER_SCROLLED_OPACITY : 0.93})`,
       }}
-      className={`fixed left-0 right-0 top-0 z-50 w-full transition-all duration-300 ${footerVisible
+      className={`fixed left-0 right-0 top-0 z-50 w-full transition-[background-color,backdrop-filter,box-shadow,opacity,translate] duration-300 motion-reduce:transition-none ${footerVisible
         ? "pointer-events-none -translate-y-full opacity-0"
         : "translate-y-0 opacity-100"
         } ${scrolled
@@ -161,7 +169,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
           aria-label="Art Media Ads (P) Limited — Home"
         >
           <Image
-            src={siteConfig.logoColorSrc}
+            src={overHero ? siteConfig.logoWhiteSrc : siteConfig.logoColorSrc}
             alt="Art Media Ads (P) Limited"
             width={220}
             height={114}
@@ -187,8 +195,8 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
                   href={item.href}
                   onClick={handleNavClick}
                   className={`relative whitespace-nowrap px-2 py-2 text-[13.5px] font-semibold tracking-[-0.01em] transition-colors xl:px-2.5 xl:text-[15.5px] ${isActive
-                    ? "text-[#1668B2]"
-                    : "text-[#0A0A0A] hover:text-[#1668B2]"
+                    ? activeTextClass
+                    : navTextClass
                     }`}
                 >
                   {item.label}
@@ -214,8 +222,8 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
                   aria-expanded={isOpen}
                   onClick={() => setOpenDropdown(isOpen ? null : item.label)}
                   className={`relative inline-flex items-center gap-1 whitespace-nowrap px-2 py-2 text-[13.5px] font-semibold tracking-[-0.01em] transition-colors xl:px-2.5 xl:text-[15.5px] ${isActive || isOpen
-                    ? "text-[#1668B2]"
-                    : "text-[#0A0A0A] hover:text-[#1668B2]"
+                    ? activeTextClass
+                    : navTextClass
                     }`}
                 >
                   {item.label}
@@ -235,7 +243,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
                   item.label === "Our Solutions" ? (
                     <div
                      
-                      className="absolute left-1/2 top-full z-50 mt-2.5 w-[680px] -translate-x-1/2 rounded-2xl border border-[#4B5563]/15 bg-white/95 p-3.5 shadow-2xl backdrop-blur-md"
+                      className="absolute left-1/2 top-full z-50 mt-2.5 w-[min(680px,calc(100vw-2rem))] -translate-x-1/2 animate-fade-up rounded-2xl border border-[#4B5563]/15 bg-white/95 p-3.5 shadow-2xl backdrop-blur-md"
                     >
                       <div className="grid grid-cols-[1.08fr_0.92fr] gap-3.5">
                         {/* Left stack of solution options */}
@@ -405,7 +413,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
             aria-expanded={mobileOpen}
             data-mobile-toggle
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-[#0A0A0A] hover:bg-[#EEF5FC] hover:text-[#1668B2]"
+            className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 hover:bg-[#EEF5FC] hover:text-[#1668B2] ${overHero ? "text-white" : "text-[#0A0A0A]"}`}
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -414,7 +422,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
 
       {/* Mobile navigation drawer */}
       {mobileOpen ? (
-        <div className="border-t border-white/40 bg-white/92 px-4 py-4 shadow-lg backdrop-blur-xl lg:hidden">
+        <div className="max-h-[calc(100dvh-5rem)] animate-fade-up overflow-y-auto border-t border-white/40 bg-white/95 px-4 py-4 shadow-lg backdrop-blur-xl lg:hidden">
           <nav aria-label="Mobile navigation" className="space-y-1">
             {siteConfig.navItems.map((item) => {
               const hasChildren = Boolean(item.children && item.children.length > 0);

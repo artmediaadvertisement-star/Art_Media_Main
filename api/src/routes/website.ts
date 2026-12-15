@@ -4,7 +4,7 @@ import rateLimit from 'express-rate-limit';
 import { pool } from '../db.js';
 import { requireAuth, allowRoles } from '../middleware/auth.js';
 import { CalBookingsError, listCalBookings } from '../calBookings.js';
-import { mailConfigured } from '../mail.js';
+import { mailConfigured, mailStartAt } from '../mail.js';
 import { getStorage, storageRequest } from '../objectStorage.js';
 
 export const website = Router();
@@ -179,9 +179,10 @@ for(const [section,role,kinds,statuses] of [
               ELSE 'queued'
             END, 'sentAt', m.sent_at) ORDER BY m.id)
           FROM website_mail m WHERE m.request_id = r.id
+            AND (m.sent_at IS NOT NULL OR $3::timestamptz IS NULL OR m.available_at >= $3)
         ), '[]'::jsonb) AS notifications
       FROM website_requests r WHERE r.kind=ANY($1::text[]) ORDER BY r.created_at DESC
-    `, [kinds, mailConfigured()]);
+    `, [kinds, mailConfigured(), mailStartAt()]);
     res.json({ records: rows });
   }));
   website.patch(path+'/:id',allowRoles(role),wrap(async(req,res)=>{

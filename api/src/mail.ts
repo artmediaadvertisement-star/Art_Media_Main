@@ -1,4 +1,5 @@
 import { pool } from './db.js';
+import { websiteReceipt } from './mailTemplates.js';
 
 interface MailJob {
   id: string;
@@ -26,6 +27,15 @@ export function mailConfigured() {
   return mailSettings() !== null;
 }
 
+// On the first rollout, only jobs queued at or after this time should send.
+export function mailStartAt(): string | null {
+  const value = process.env.MAIL_DELIVERY_START_AT;
+  if (!value) return null;
+  const time = Date.parse(value);
+  if (!Number.isFinite(time)) throw new Error('MAIL_DELIVERY_START_AT must be an ISO timestamp.');
+  return new Date(time).toISOString();
+}
+
 function buildMessage(entry: WebsiteRequest, audience: MailJob['audience']) {
   const { LEADS_EMAIL, CAREERS_EMAIL } = process.env;
   const inbox = (entry.kind === 'application' ? CAREERS_EMAIL : LEADS_EMAIL) || 'info@artmediaadvt.com';
@@ -49,12 +59,9 @@ function buildMessage(entry: WebsiteRequest, audience: MailJob['audience']) {
   }
 
   return {
-    to: [entry.email], reply_to: inbox, subject: 'Art Media received your ' + entry.kind,
-    text: [
-      'Thank you for contacting Art Media. Our team will review your ' + entry.kind + '.',
-      reference,
-      entry.kind === 'meeting' ? 'A meeting request is pending until confirmed by our team.' : '',
-    ].filter(Boolean).join('\n\n'),
+    to: [entry.email],
+    reply_to: inbox,
+    ...websiteReceipt(entry.kind, entry.id),
   };
 }
 
@@ -69,9 +76,10 @@ export async function deliverNextWebsiteEmail(send: typeof fetch = fetch): Promi
     WHERE id=(
       SELECT id FROM website_mail
       WHERE sent_at IS NULL AND failed_at IS NULL AND attempts < $1 AND available_at <= now()
+        AND ($2::timestamptz IS NULL OR available_at >= $2)
       ORDER BY available_at, id LIMIT 1 FOR UPDATE SKIP LOCKED
     ) RETURNING id, request_id, audience, attempts
-  `, [maxAttempts]);
+  `, [maxAttempts, mailStartAt()]);
   if (!job) return false;
 
   const { rows: [entry] } = await pool.query<WebsiteRequest>(

@@ -1,0 +1,377 @@
+.page {
+  --about-ink: #111e33;
+  --about-quiet: #49566b;
+  --about-blue: #105fab;
+  --about-paper: #f5f4ef;
+  --about-rule: #d7dce1;
+  color: var(--about-ink);
+}
+
+.wrap {
+  width: min(100% - 96px, 1320px);
+  margin-inline: auto;
+}
+
+.hero {
+  padding-top: clamp(112px, 11vw, 155px);
+  background: var(--about-paper);
+}
+
+.heroGrid {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 0.91fr 1.09fr;
+  gap: clamp(36px, 5vw, 92px);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  color: var(--about-blue);
+  font-size: .73rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  width: 22px;
+  height: 1px;
+  flex: none;
+  background: currentColor;
+  content: "";
+}
+
+.heroCopy h1,
+.page h2 {
+  margin: 0;
+  font-family: var(--font-syne), system-ui, sans-serif;
+  font-weight: 750;
+  letter-spacing: -.075em;
+}
+
+.heroCopy h1 {
+  font-size: clamp(4rem, 7.3vw, 7.4rem);
+  line-height: .89;
+}
+
+.heroCopy em {
+  display: block;
+  color: var(--about-blue);
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -.055em;
+}
+
+.heroCopy > p:not(.eyebrow) {
+  max-width: 36ch;
+  margin: 27px 0 25px;
+  color: var(--about-quiet);
+  font-size: clamp(.98rem, 1.3vw, 1.14rem);
+  line-height: 1.7;
+}
+
+.heroFigure {
+  min-width: 0;
+  margin: 0;
+}
+
+.heroPhoto,
+.founderPhoto,
+.teamPhoto {
+  position: relative;
+  overflow: hidden;
+  background-color: #dce5eb;
+}
+
+.heroPhoto {
+  height: clamp(345px, 36vw, 535px);
+  border-radius: 4px;
+}
+
+.heroPhoto img {
+  object-fit: cover;
+  object-position: 47% 42%;
+  transform: scale(1.045);
+}
+
+.heroFigure figcaption,
+.heroFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--about-quiet);
+  font-size: .76rem;
+  font-weight: 700;
+}
+
+.heroFigure figcaption {
+  padding-block: 12px 0;
+}
+
+.heroFoot {
+  margin-top: clamp(34px, 6vw, 72px);
+  padding: 15px 0 17px;
+  border-top: 1px solid var(--about-rule);
+}
+
+.heroFoot strong { color: var(--about-ink); }
+
+.heroFoot a,
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--about-ink);
+}
+
+.textLink {
+  width: fit-content;
+  padding-block: 5px;
+  border-bottom: 1px solid currentColor;
+  font-size: .9rem;
+  font-weight: 800;
+}
+
+.textLink:hover, .heroFoot a:hover { color: var(--about-blue); }
+.textLink svg, .heroFoot svg, .contactButton svg { flex: none; }
+
+.story {
+  padding-block: clamp(65px, 9vw, 132px);
+  background: #0c2039;
+  color: #fff;
+}
+
+.storyGrid {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  gap: clamp(40px, 8vw, 124px);
+}
+
+.founder { margin: 0; }
+
+.founderPhoto {
+  aspect-ratio: 1.11;
+  border-radius: 4px;
+  background: #29243d;
+}
+
+.founderPhoto img {
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.founder figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 20px;
+  padding: 15px 0 0;
+  color: #b5c8e1;
+  font-size: .83rem;
+}
+
+.founder figcaption strong {
+  color: #fff;
+  font-size: 1rem;
+}
+
+.storyCopy .eyebrow { color: #9bcbfb; }
+
+.page h2 {
+  font-size: clamp(2.5rem, 5.1vw, 5.4rem);
+  line-height: .99;
+  text-wrap: balance;
+}
+
+.storyCopy > p:not(.eyebrow) {
+  max-width: 54ch;
+  margin: 21px 0 0;
+  color: #cad6e6;
+  line-height: 1.72;
+}
+
+.storyCopy .textLink {
+  margin-top: 24px;
+  color: #fff;
+}
+
+.storyCopy .textLink:hover { color: #9bcbfb; }
+
+.team {
+  padding-block: clamp(64px, 8vw, 116px);
+  background: #f8fafc;
+}
+
+.teamHeading {
+  max-width: 750px;
+  margin: 0 auto clamp(32px, 4.7vw, 63px);
+  text-align: center;
+}
+
+.teamHeading .eyebrow { justify-content: center; }
+
+.teamGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(13px, 2vw, 26px);
+}
+
+.teamCard { min-width: 0; }
+.teamCard:nth-child(2) { --reveal-delay: 65ms; }
+.teamCard:nth-child(3) { --reveal-delay: 130ms; }
+.teamCard:nth-child(4) { --reveal-delay: 195ms; }
+
+.teamPhoto {
+  aspect-ratio: 4 / 4.7;
+  border-radius: 4px;
+}
+
+.teamPhoto img { object-fit: cover; }
+.familyPhoto img { object-position: 50% 11%; }
+
+.cardLabel {
+  margin: 14px 0 6px;
+  color: var(--about-blue);
+  font-size: .67rem;
+  font-weight: 800;
+  letter-spacing: .095em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.teamCard h3 {
+  margin: 0;
+  font-family: var(--font-syne), system-ui, sans-serif;
+  font-size: clamp(1.15rem, 2vw, 1.58rem);
+  font-weight: 750;
+  line-height: 1.14;
+  letter-spacing: -.045em;
+}
+
+.teamCard > p:last-child {
+  margin: 6px 0 0;
+  color: var(--about-quiet);
+  font-size: .86rem;
+  line-height: 1.6;
+}
+
+.photoCredit {
+  margin: 23px 0 0;
+  color: var(--about-quiet);
+  font-size: .72rem;
+}
+
+.photoCredit a, .contactLinks a { text-decoration: underline; text-underline-offset: 3px; }
+
+.contact {
+  padding-block: clamp(46px, 6.7vw, 88px);
+  background: #dfebf8;
+}
+
+.contactGrid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px 32px;
+}
+
+.contact h2 {
+  max-width: 15ch;
+  font-size: clamp(2.2rem, 4.5vw, 4.9rem);
+}
+
+.contactLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 20px;
+  color: #234266;
+  font-size: .86rem;
+  font-weight: 700;
+}
+
+.contactButton {
+  display: inline-flex;
+  width: fit-content;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 19px;
+  border-radius: 3px;
+  background: #0c2039;
+  color: #fff;
+  font-size: .92rem;
+  font-weight: 800;
+}
+
+.contactButton:hover { background: #15477d; }
+
+.page :is(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+@media (max-width: 900px) {
+  .wrap { width: calc(100% - 56px); }
+}
+
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 40px); }
+  .hero { padding-top: 105px; }
+  .heroGrid, .storyGrid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .heroCopy h1 { font-size: clamp(3.8rem, 13vw, 6rem); }
+  .heroPhoto { height: auto; aspect-ratio: 1.27; }
+  .heroCopy > p:not(.eyebrow) { margin-block: 18px 14px; }
+  .heroFoot { margin-top: 24px; }
+  .storyCopy { grid-row: 1; }
+  .teamGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 27px 14px; }
+  .eyebrow { margin-bottom: 15px; }
+  .contactGrid { align-items: flex-start; flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heroCopy { animation: about-enter .66s cubic-bezier(.21, .47, .32, .98) both; }
+  .page [data-about-reveal] {
+    transition: opacity .65s ease var(--reveal-delay, 0ms),
+      transform .65s cubic-bezier(.21, .47, .32, .98) var(--reveal-delay, 0ms);
+  }
+  .page [data-about-reveal="pending"]:not(:focus-within) {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  .teamPhoto img { transition: transform .45s ease, filter .45s ease; }
+}
+
+@media (hover: hover) {
+  .teamCard:hover .teamPhoto img { filter: grayscale(.8); transform: scale(1.045); }
+}
+
+@supports (animation-timeline: scroll(root block)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .heroPhoto img {
+      animation: about-parallax linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 620px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teamCard:hover .teamPhoto img { transform: none; }
+}
+
+@keyframes about-enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes about-parallax {
+  from { transform: translateY(-1.5%) scale(1.12); }
+  to { transform: translateY(4%) scale(1.12); }
+}

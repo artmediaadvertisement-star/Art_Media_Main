@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import cors from 'cors';
 import express from 'express';
+import { fileURLToPath } from 'node:url';
 import { initDatabase, pool } from './db.js';
 import authRoutes from './routes/auth.js';
 import { adminBlogRouter, publicBlogRouter } from './routes/blogs.js';
@@ -43,6 +44,9 @@ app.get('/api/health', async (_req, res) => {
 });
 
 app.use('/api/media', publicMedia);
+app.use('/api/email-assets', express.static(fileURLToPath(new URL('../email-assets/', import.meta.url)), {
+  index: false, maxAge: '1d', redirect: false,
+}));
 app.use('/api/gallery', gallery);
 app.use('/api/admin/gallery', adminGallery);
 app.use('/api', (_req,res,next)=>{res.setHeader('Cache-Control','no-store');next();}, website);

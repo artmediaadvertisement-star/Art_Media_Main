@@ -6,6 +6,7 @@ import { siteConfig } from "@/data/site";
 import { submitCampaignInquiry } from "@/services/inquiryService";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ErrorState } from "@/components/ui/StateDisplay";
+import { SubmissionReference } from "./SubmissionReference";
 import type {
   ContactInquiryResponse,
   DealPreference,
@@ -153,15 +154,13 @@ export function ContactSection({
                     <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
-                      Reference: {result.referenceId}
-                    </p>
                     <h3 className="mt-2 font-display text-2xl font-bold text-[#0A0A0A]">
                       Inquiry Logged
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
                       {result.message}
                     </p>
+                    <SubmissionReference referenceId={result.referenceId} />
                   </div>
                   <button
                     type="button"

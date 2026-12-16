@@ -52,6 +52,8 @@ test('desktop services, mobile navigation and gallery controls', async () => {
     await campaignForm.getByLabel('Email').fill('artmedia-browser@example.invalid');
     await campaignForm.getByRole('button', { name: 'Send campaign brief' }).click();
     await mobile.getByRole('heading', { name: 'Campaign brief received' }).waitFor();
+    const campaignReceipt = mobile.getByRole('status').filter({ hasText: 'Reference number' });
+    assert.match(await campaignReceipt.innerText(), /[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}/i);
 
     await mobile.goto('http://localhost:3000/careers');
     await mobile.getByRole('heading', { level: 1 }).waitFor();

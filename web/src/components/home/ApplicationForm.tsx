@@ -20,6 +20,7 @@ import {
   X,
 } from "lucide-react";
 import { postJson } from "@/services/apiClient";
+import { SubmissionReference } from "./SubmissionReference";
 import { parseResumePdf } from "./resumeParser";
 
 type Step = 1 | 2 | 3;
@@ -298,9 +299,6 @@ export function ApplicationForm({
         <div className="form-pop mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 ring-8 ring-emerald-50/60">
           <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
         </div>
-        <p className="mt-5 inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-emerald-700">
-          Ref · {receipt}
-        </p>
         <h3 className="font-display mt-3 text-2xl font-bold tracking-tight text-[#0A0A0A]">
           Application{" "}
           <span className="font-serif-accent font-normal italic text-[#1668B2]">
@@ -311,6 +309,7 @@ export function ApplicationForm({
           Thank you for applying to Art Media. Our recruitment team will review your
           profile and reach out if there’s a strong match.
         </p>
+        <SubmissionReference referenceId={receipt} />
         <button
           type="button"
           onClick={handleReset}

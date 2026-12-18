@@ -266,4 +266,16 @@ export const faqItems: FaqItem[] = [
     answer:
       "Use the campaign inquiry form below (or click any vertical's inquiry button) with your preferred vertical, target markets, and timeline. Our planning team responds with tailored site options and commercial structures.",
   },
+  {
+    id: "execution",
+    question: "Does Art Media manage complete campaign execution?",
+    answer:
+      "Yes. From site selection, creative adaptation, and printing to mounting, illumination checks, and campaign monitoring, our team manages end-to-end execution across all four verticals.",
+  },
+  {
+    id: "planning",
+    question: "How early should we plan and book an advertising campaign?",
+    answer:
+      "We recommend initiating planning 2 to 4 weeks ahead of your target launch date—especially for peak festive windows or high-demand arterial hoardings—to lock in prime inventory.",
+  },
 ];

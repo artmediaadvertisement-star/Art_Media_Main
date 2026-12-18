@@ -66,8 +66,8 @@ export function HeroSection() {
 
           <div className="mt-7 flex flex-wrap items-center">
             <ArrowFillButton
-              btnText={heroContent.ctaLabel}
-              href="/contact"
+              btnText="View Our Services"
+              href="/services"
               bgColor="rgba(9, 13, 22, 0.55)"
               borderColor="rgba(255, 255, 255, 0.8)"
               textColor="#FFFFFF"

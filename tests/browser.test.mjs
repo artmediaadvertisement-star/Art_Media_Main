@@ -31,6 +31,7 @@ test('desktop services, mobile navigation and gallery controls', async () => {
     await mobile.getByRole('button', { name: 'Essential Only' }).click();
     await mobile.getByRole('button', { name: 'Open navigation menu' }).click();
     const nav = mobile.getByRole('navigation', { name: 'Mobile navigation' });
+    assert.equal(await nav.getByRole('link', { name: 'Projects', exact: true }).getAttribute('href'), '/portfolio');
     await nav.getByRole('link', { name: 'Contact Us', exact: true }).click();
     await mobile.getByRole('heading', { name: 'Plan a campaign', exact: true }).waitFor();
     const booking = mobile.locator('#book');
@@ -59,6 +60,7 @@ test('desktop services, mobile navigation and gallery controls', async () => {
     await mobile.getByRole('heading', { level: 1 }).waitFor();
     const footer = mobile.getByRole('contentinfo');
     assert.equal(await footer.getByRole('link', { name: 'Projects', exact: true }).getAttribute('href'), '/portfolio');
+    assert.equal(await footer.getByRole('link', { name: 'Careers', exact: true }).getAttribute('href'), '/careers');
     assert.equal(await footer.getByRole('link', { name: 'Privacy Policy', exact: true }).getAttribute('href'), '/privacy-policy');
     assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     const application = mobile.locator('#apply');

@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
-  Calendar,
   CalendarCheck2,
   ChevronRight,
   Globe,
@@ -59,6 +59,12 @@ function SocialGlyph({ name }: { name: keyof SocialLinks }) {
           <path d="M21.58 7.19C21.35 6.33 20.67 5.65 19.81 5.42C18.25 5 12 5 12 5C12 5 5.75 5 4.19 5.42C3.33 5.65 2.65 6.33 2.42 7.19C2 8.75 2 12 2 12C2 12 2 15.25 2.42 16.81C2.65 17.67 3.33 18.35 4.19 18.58C5.75 19 12 19 12 19C12 19 18.25 19 19.81 18.58C20.67 18.35 21.35 17.67 21.58 16.81C22 15.25 22 12 22 12C22 12 22 8.75 21.58 7.19ZM10 15V9L15.2 12L10 15Z" />
         </svg>
       );
+    case "threads":
+      return (
+        <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
+          <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32l-1.757-1.182c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221Z" />
+        </svg>
+      );
   }
 }
 
@@ -100,6 +106,7 @@ const quickLinks = [
   { label: "Our Services", href: "/services" },
   { label: "Projects", href: "/portfolio" },
   { label: "Awards & CSR", href: "/awards-recognition" },
+  { label: "Careers", href: "/careers" },
   { label: "Contact Us", href: "/contact" },
 ];
 
@@ -108,6 +115,7 @@ const socialChannels: { key: keyof SocialLinks; label: string }[] = [
   { key: "instagram", label: "Instagram" },
   { key: "facebook", label: "Facebook" },
   { key: "youtube", label: "YouTube" },
+  { key: "threads", label: "Threads" },
 ];
 
 export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
@@ -156,23 +164,10 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
             </div>
 
             <p className="text-[13.5px] leading-relaxed text-[#4B5563]">
-              A Mumbai-based media-owner company and 360° advertising agency,
-              delivering high-impact brand visibility through Out-of-Home, Indoor,
-              Digital and Events &amp; Entertainment.
+              A 360° advertising agency, delivering high-impact brand visibility
+              through Out-of-Home, Indoor, Digital and Events &amp;
+              Entertainment.
             </p>
-
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-semibold text-[#0A0A0A]">
-              <span className="inline-flex items-center gap-1.5">
-                <Calendar className="h-4 w-4 text-[#1668B2]" aria-hidden="true" />
-                <span>
-                  Est. <strong>{siteConfig.establishedYear}</strong>
-                </span>
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-[#1668B2]" aria-hidden="true" />
-                <span>{siteConfig.city}</span>
-              </span>
-            </div>
           </div>
 
           {/* Column 2: Our Services */}
@@ -211,7 +206,7 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
             <ul className="mt-4 divide-y divide-slate-200/90">
               {quickLinks.map((link) => (
                 <li key={link.label}>
-                  <a
+                  <Link
                     href={link.href}
                     className="group flex items-center justify-between py-2.5 text-[13.5px] font-medium text-[#0A0A0A] transition-colors hover:text-[#1668B2]"
                   >
@@ -220,7 +215,7 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
                       className="h-3.5 w-3.5 text-[#4B5563] transition-transform group-hover:translate-x-0.5 group-hover:text-[#1668B2]"
                       aria-hidden="true"
                     />
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -299,7 +294,7 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
               Follow Us
             </h3>
             <div className="mt-1.5 h-[2.5px] w-10 rounded-full bg-[#1668B2]" />
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+            <div className="mt-5 grid w-fit grid-cols-3 gap-2.5">
               {socialChannels.map((channel) => {
                 const url = siteConfig.socialLinks[channel.key];
 
@@ -310,8 +305,9 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
                       href={url}
                       target="_blank"
                       rel="noopener noreferrer"
+                      title={channel.label}
                       aria-label={`Art Media on ${channel.label}`}
-                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#1668B2]/35 bg-white/85 text-[#1668B2] shadow-xs transition-all hover:border-[#1668B2] hover:bg-[#1668B2] hover:text-white"
+                      className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#1668B2] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1668B2] hover:bg-[#1668B2] hover:text-white hover:shadow-sm"
                     >
                       <SocialGlyph name={channel.key} />
                     </a>
@@ -322,17 +318,36 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
                   <button
                     key={channel.key}
                     type="button"
+                    title={channel.label}
                     aria-label={`Art Media on ${channel.label}`}
                     onClick={() => {
                       setSelectedSocialName(channel.label);
                       setModalType("social");
                     }}
-                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#1668B2]/35 bg-white/85 text-[#1668B2] shadow-xs transition-all hover:border-[#1668B2] hover:bg-[#1668B2] hover:text-white"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#1668B2] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1668B2] hover:bg-[#1668B2] hover:text-white hover:shadow-sm"
                   >
                     <SocialGlyph name={channel.key} />
                   </button>
                 );
               })}
+              {siteConfig.whatsappNumber ? (
+                <a
+                  href={`https://wa.me/${siteConfig.whatsappNumber.replace(/\D/g, "")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="WhatsApp"
+                  aria-label="Chat with Art Media on WhatsApp"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#1668B2] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1668B2] hover:bg-[#1668B2] hover:text-white hover:shadow-sm"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-4 w-4 fill-current"
+                    aria-hidden="true"
+                  >
+                    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.96L0 24l6.33-1.66a11.84 11.84 0 0 0 5.73 1.46h.01c6.57 0 11.9-5.33 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
+                  </svg>
+                </a>
+              ) : null}
             </div>
           </div>
         </div>

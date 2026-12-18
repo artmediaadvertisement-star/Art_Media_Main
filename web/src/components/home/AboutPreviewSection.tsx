@@ -1,73 +1,96 @@
-import { ArrowUpRight, CheckCircle2, ShieldCheck } from "lucide-react";
-import { siteConfig } from "@/data/site";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ArrowFillButton } from "@/components/ui/ArrowFillButton";
+import {
+  RadialWedgeGallery,
+  type RadialWedgeItem,
+} from "@/components/ui/RadialWedgeGallery";
 
-const agencyPillars = [
-  "Direct Mumbai-based media ownership paired with pan-India execution reach",
-  "Four integrated verticals: Outdoor (OOH), Indoor, Digital Marketing & Events",
-  "Cost-effective Customized Package Deals & structured corporate Barter Deals",
-  "Founded in 1997 by Mr. Sunil Sethi on long-term corporate trust",
+const verticalItems: RadialWedgeItem[] = [
+  {
+    id: "ooh-dooh",
+    src: "/media/verticals/vertical-ooh.webp",
+    alt: "OOH & DOOH outdoor skywalk gantry and metro transit media",
+    title: "OOH & DOOH",
+    description:
+      "Billboards, outdoor media, transit and digital outdoor advertising.",
+    discipline: "Outdoor & Transit",
+  },
+  {
+    id: "digital-marketing",
+    src: "/media/verticals/vertical-digital.webp",
+    alt: "Illuminated digital and DOOH brand showcase campaign",
+    title: "Digital Marketing",
+    description: "SMM, SEO, Content Production, Consulting",
+    discipline: "Digital Growth",
+  },
+  {
+    id: "events-experiences",
+    src: "/media/verticals/vertical-events.webp",
+    alt: "Events & Experiences — Digital Awards Season 8 showcase",
+    title: "Events & Experiences",
+    description: "Corporate events, brand activations and Media partnership",
+    discipline: "Live Activations",
+  },
+  {
+    id: "entertainment-marketing",
+    src: "/media/verticals/vertical-entertainment.webp",
+    alt: "Entertainment Marketing — Dhamaal 4 film promotion campaign",
+    title: "Entertainment Marketing",
+    description: "End-to-end brand engagement",
+    discipline: "Media & OTT",
+  },
 ];
 
 export function AboutPreviewSection() {
   return (
-    <section id="about" className="bg-white py-16 sm:py-20 lg:py-24">
+    <section id="about" className="bg-white py-10 sm:py-12 lg:py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="space-y-6 lg:col-span-7">
-            <SectionHeading
-              eyebrow="About Art Media Ads"
-              title="Built on Media Ownership. Driven by"
-              accentWord="360° Execution."
-              description="Established in 1997 by Mr. Sunil Sethi, Art Media Ads (P) Limited is a Mumbai-based media-owner company and full-service 360-degree advertising agency built around enduring business relationships and decisive brand visibility."
-            />
+          <div className="space-y-6 lg:col-span-6">
+            <p className="inline-flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#1668B2]">
+              <span>Art Media Ads</span>
+              <span aria-hidden="true" className="h-px w-12 bg-[#1668B2]/70" />
+            </p>
 
-            <p className="text-base leading-relaxed text-[#4B5563]">
-              From landmark arterial hoardings and civic transit networks to digital
-              amplification and live event activations, we combine owned physical
-              media inventory with agile campaign planning so corporate brands achieve
-              consistent presence across every touchpoint.
+            <h2 className="font-display text-3xl font-extrabold leading-[1.12] tracking-tight text-[#0A0A0A] sm:text-4xl lg:text-[2.75rem]">
+              Built on Media Ownership.
+              <br />
+              Driven by{" "}
+              <span className="font-serif-accent font-normal italic text-[#1668B2]">
+                360° Execution.
+              </span>
+            </h2>
+
+            <p className="max-w-xl text-base leading-relaxed text-[#4B5563] sm:text-[1.0625rem]">
+              A Mumbai-based, media-owner advertising agency combining owned
+              media, digital marketing, and live events to deliver consistent
+              brand visibility.
             </p>
 
             <div className="pt-2">
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-full border border-[#1668B2] bg-[#EEF5FC] px-6 py-3 text-sm font-bold text-[#10518C] transition-colors hover:bg-[#1668B2] hover:text-white"
-              >
-                Partner With Art Media
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              <ArrowFillButton
+                btnText="Our Projects"
+                href="/portfolio"
+                bgColor="#EEF5FC"
+                borderColor="#1668B2"
+                textColor="#10518C"
+                fillBgColor="#1668B2"
+                fillTextColor="#FFFFFF"
+                hoverFillBgColor="#10518C"
+                hoverFillTextColor="#FFFFFF"
+                arrowColor="#FFFFFF"
+                hoverArrowColor="#FFFFFF"
+              />
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-slate-200 bg-[#F6F8FB] p-6 sm:p-8">
-              <div className="flex items-center gap-3 border-b border-slate-200 pb-4">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1668B2] text-white">
-                  <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <h3 className="font-display text-base font-bold text-[#0A0A0A]">
-                    {siteConfig.companyName}
-                  </h3>
-                  <p className="text-xs font-medium text-[#4B5563]">
-                    Est. {siteConfig.establishedYear} · Headquartered in {siteConfig.city}
-                  </p>
-                </div>
-              </div>
-
-              <ul className="mt-5 space-y-3.5">
-                {agencyPillars.map((point) => (
-                  <li key={point} className="flex items-start gap-3 text-sm text-[#0A0A0A]">
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#1668B2]"
-                      aria-hidden="true"
-                    />
-                    <span className="leading-relaxed text-[#4B5563]">{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="lg:col-span-6">
+            <RadialWedgeGallery
+              items={verticalItems}
+              defaultActive={3}
+              hubTitle="360°"
+              hubSubtitle="Hover to explore verticals"
+              className="mx-auto max-w-[490px]"
+            />
           </div>
         </div>
       </div>

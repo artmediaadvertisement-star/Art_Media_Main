@@ -95,20 +95,6 @@ export function FloatingActions() {
           </div>
         </aside>
       ) : null}
-
-      {showWhatsApp && siteConfig.whatsappNumber && <a className="fixed bottom-20 right-5 z-40 rounded-full bg-green-800 px-4 py-3 text-sm font-bold text-white" href={"https://wa.me/"+siteConfig.whatsappNumber.replace(/\D/g,"")}>WhatsApp</a>}
-      {showBackToTop ? (
-        <div className="fixed bottom-5 right-5 z-40 sm:bottom-6 sm:right-6">
-          <button
-            type="button"
-            onClick={scrollToTop}
-            aria-label="Back to top"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0A0A0A] shadow-lg transition-all hover:-translate-y-0.5 hover:border-[#1668B2] hover:text-[#1668B2]"
-          >
-            <ArrowUp className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
-      ) : null}
     </>
   );
 }

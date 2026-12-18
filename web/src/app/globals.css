@@ -38,6 +38,13 @@
     scroll-padding-top: 90px;
     background-color: var(--surface-white);
     color: var(--ink-primary);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
   }
 
   @media (prefers-reduced-motion: reduce) {

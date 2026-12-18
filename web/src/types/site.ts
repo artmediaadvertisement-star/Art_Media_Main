@@ -126,6 +126,7 @@ export interface SocialLinks {
   instagram: string | null;
   facebook: string | null;
   youtube: string | null;
+  threads: string | null;
 }
 
 export interface SiteConfig {

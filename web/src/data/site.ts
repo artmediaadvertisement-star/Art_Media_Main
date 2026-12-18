@@ -29,6 +29,7 @@ export const siteConfig: SiteConfig = {
     instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/artmediaadvertising",
     facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/artmediaadvertisement",
     youtube: process.env.NEXT_PUBLIC_YOUTUBE_URL ?? null,
+    threads: process.env.NEXT_PUBLIC_THREADS_URL ?? null,
   },
   navItems: [
     {label:"Home",href:"/"},{label:"About Us",href:"/about"},
@@ -36,7 +37,7 @@ export const siteConfig: SiteConfig = {
       {label:"All services",description:"Browse the complete service directory.",href:"/services",previewSrc:"/media/hero-poster.jpg",previewAlt:"Mumbai media network"},
       ...services.slice(0,6).map(service=>({label:service.title,description:service.intro,href:"/services/"+service.slug,previewSrc:"/media/"+service.image+".jpg",previewAlt:service.title,previewCaption:service.planning}))
     ]},
-    {label:"Portfolio",href:"/portfolio"},{label:"Awards",href:"/awards-recognition"},
-    {label:"Careers",href:"/careers"},{label:"Contact Us",href:"/contact"}
+    {label:"Projects",href:"/portfolio"},{label:"Awards",href:"/awards-recognition"},
+    {label:"Contact Us",href:"/contact"}
   ]
 };

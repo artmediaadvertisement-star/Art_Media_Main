@@ -66,8 +66,8 @@ export function HeroSection() {
 
           <div className="mt-7 flex flex-wrap items-center">
             <ArrowFillButton
-              btnText={heroContent.ctaLabel}
-              href="/contact"
+              btnText="View Our Services"
+              href="/services"
               bgColor="rgba(9, 13, 22, 0.55)"
               borderColor="rgba(255, 255, 255, 0.8)"
               textColor="#FFFFFF"
@@ -81,10 +81,6 @@ export function HeroSection() {
           </div>
         </div>
       </div>
-      <button type="button" className="absolute bottom-5 right-4 z-20 rounded-full bg-black/80 px-4 py-2 text-xs font-semibold text-white sm:bottom-8 sm:right-8"
-        onClick={() => playing ? video.current?.pause() : void video.current?.play().catch(() => {})}>
-        {playing ? "Pause background video" : "Play background video"}
-      </button>
     </section>
   );
 }

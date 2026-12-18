@@ -2,12 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  Award,
   Briefcase,
-  Building2,
   MapPin,
-  Sparkles,
 } from "lucide-react";
+import { AnimatedFeatureCard } from "@/components/ui/animated-feature-card";
 import { Apply } from "@/components/home/Apply";
 import { publicData, type Opening } from "@/services/publicContent";
 
@@ -19,22 +17,31 @@ export const metadata = {
 
 const HIGHLIGHTS = [
   {
-    icon: Award,
-    title: "25+ Years of Legacy",
+    index: "001",
+    tag: "LEGACY",
+    heading: "25+ Years of Legacy",
     description:
       "Work with Mumbai’s trusted media owner behind iconic outdoor, indoor, and event campaigns.",
+    imageSrc: "/media/career-legacy.webp",
+    color: "orange" as const,
   },
   {
-    icon: Building2,
-    title: "Mumbai & Pan-India Scale",
+    index: "002",
+    tag: "SCALE",
+    heading: "Mumbai & Pan-India Scale",
     description:
       "From premium transit hubs to digital marketing and national exhibitions across India.",
+    imageSrc: "/media/career-scale.webp",
+    color: "purple" as const,
   },
   {
-    icon: Sparkles,
-    title: "Creative & On-Field Impact",
+    index: "003",
+    tag: "IMPACT",
+    heading: "Creative & On-Field Impact",
     description:
       "See your ideas come to life on billboards, screens, stages, and campaigns seen by millions.",
+    imageSrc: "/media/career-impact.webp",
+    color: "blue" as const,
   },
 ];
 
@@ -102,26 +109,18 @@ export default async function Careers() {
       <div className="page-body w-full space-y-16 px-6 sm:px-10 lg:px-16 xl:px-20">
         {/* Why Art Media Strip */}
         <section aria-label="Why join Art Media">
-          <div className="grid gap-5 md:grid-cols-3">
-            {HIGHLIGHTS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="rounded-2xl border border-[#DCE6EF] bg-[#F8FAFC] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#9CC0E0] hover:bg-white hover:shadow-[0_16px_32px_-20px_rgba(16,38,56,0.2)]"
-                >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#D4E3F0] bg-white text-[#1668B2] shadow-sm">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="font-display mt-4 text-base font-bold text-[#0A0A0A]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#4B5563]">
-                    {item.description}
-                  </p>
-                </div>
-              );
-            })}
+          <div className="grid gap-6 md:grid-cols-3">
+            {HIGHLIGHTS.map((item) => (
+              <AnimatedFeatureCard
+                key={item.index}
+                index={item.index}
+                tag={item.tag}
+                heading={item.heading}
+                description={item.description}
+                imageSrc={item.imageSrc}
+                color={item.color}
+              />
+            ))}
           </div>
         </section>
 

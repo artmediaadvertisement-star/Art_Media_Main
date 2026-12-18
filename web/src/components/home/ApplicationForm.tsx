@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type DragEvent, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -9,17 +9,16 @@ import {
   CheckCircle2,
   FileText,
   GraduationCap,
-  Link2,
   Loader2,
   Mail,
   Phone,
   Send,
   Sparkles,
-  UploadCloud,
   User,
   X,
 } from "lucide-react";
 import { postJson } from "@/services/apiClient";
+import { IllosUploadDropzone } from "@/components/ui/illos-upload-dropzone";
 import { SubmissionReference } from "./SubmissionReference";
 import { parseResumePdf } from "./resumeParser";
 
@@ -42,7 +41,6 @@ function formatBytes(bytes: number): string {
 export function ApplicationForm({
   jobId = "",
   profile = "",
-  allowPdf = false,
 }: {
   jobId?: string;
   profile?: string;
@@ -52,10 +50,7 @@ export function ApplicationForm({
   const [direction, setDirection] = useState<"forward" | "back">("forward");
   const [maxVisitedStep, setMaxVisitedStep] = useState<Step>(1);
 
-  const [cvMethod, setCvMethod] = useState<"pdf" | "link">(allowPdf ? "pdf" : "link");
   const [cvFile, setCvFile] = useState<File | null>(null);
-  const [resumeUrl, setResumeUrl] = useState("");
-  const [dragActive, setDragActive] = useState(false);
   const [parsing, setParsing] = useState(false);
   const [autoFillNote, setAutoFillNote] = useState("");
   const [autoFilledFields, setAutoFilledFields] = useState<Record<string, boolean>>({});
@@ -70,7 +65,6 @@ export function ApplicationForm({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [receipt, setReceipt] = useState("");
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
   const last = useRef({ fingerprint: "", id: "" });
 
   const inputClass =
@@ -144,26 +138,12 @@ export function ApplicationForm({
     }
   }
 
-  function handleDrop(e: DragEvent<HTMLDivElement>) {
-    e.preventDefault();
-    e.stopPropagation();
-    setDragActive(false);
-    handleSelectedFile(e.dataTransfer.files?.[0]);
-  }
-
   function goToStep(target: Step) {
     setError("");
     if (target > step) {
-      if (step === 1) {
-        if (cvMethod === "pdf") {
-          if (!cvFile) {
-            setError("Please upload your resume PDF (up to 3 MB), or switch to Share Link.");
-            return;
-          }
-        } else if (!/^https:\/\/[^\s/]+\//i.test(resumeUrl.trim())) {
-          setError("Please enter a valid read-only https:// link to your resume.");
-          return;
-        }
+      if (step === 1 && !cvFile) {
+        setError("Please upload your resume PDF (up to 3 MB) to continue.");
+        return;
       }
       if (step === 2) {
         if (
@@ -200,25 +180,21 @@ export function ApplicationForm({
     if (busy) return;
     setError("");
 
-    if (cvMethod === "pdf" && !allowPdf) {
-      setError(
-        "Direct PDF upload isn’t enabled on this server yet. Go back to Step 1 and switch to Share Link (Google Drive / Dropbox)."
-      );
+    if (!cvFile) {
+      setError("Please upload your resume PDF (up to 3 MB).");
       return;
     }
 
     setBusy(true);
     let cvBase64: string | undefined;
     try {
-      if (cvMethod === "pdf" && cvFile) {
-        const dataUrl = await new Promise<string>((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(String(reader.result));
-          reader.onerror = () => reject(new Error("The resume PDF could not be read."));
-          reader.readAsDataURL(cvFile);
-        });
-        cvBase64 = dataUrl.slice(dataUrl.indexOf(",") + 1);
-      }
+      const dataUrl = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(new Error("The resume PDF could not be read."));
+        reader.readAsDataURL(cvFile);
+      });
+      cvBase64 = dataUrl.slice(dataUrl.indexOf(",") + 1);
     } catch (err) {
       setError(err instanceof Error ? err.message : "The resume PDF could not be read.");
       setBusy(false);
@@ -233,7 +209,7 @@ export function ApplicationForm({
       phone: phone.trim(),
       profile: targetProfile.trim(),
       qualification: qualification.trim(),
-      resumeUrl: cvMethod === "link" ? resumeUrl.trim() : "",
+      resumeUrl: "",
       message: message.trim(),
       cvBase64,
     };
@@ -270,7 +246,6 @@ export function ApplicationForm({
     setStep(1);
     setMaxVisitedStep(1);
     setCvFile(null);
-    setResumeUrl("");
     setAutoFillNote("");
     setAutoFilledFields({});
     setFullName("");
@@ -409,191 +384,76 @@ export function ApplicationForm({
         {/* STEP 1: Upload Resume First & Auto-Fill */}
         {step === 1 && (
           <div className="space-y-5">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <h3 className="font-display text-xl font-bold tracking-tight text-[#0A0A0A]">
-                  Upload your{" "}
-                  <span className="font-serif-accent text-2xl font-normal italic text-[#1668B2]">
-                    resume
-                  </span>
-                </h3>
-                <p className="mt-1 text-sm text-[#64748B]">
-                  Drop your PDF and we’ll automatically pre-fill your details in the next step.
-                </p>
-              </div>
-
-              <div className="inline-flex rounded-full border border-[#DCE6EF] bg-[#F8FAFC] p-0.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCvMethod("pdf");
-                    setError("");
-                  }}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                    cvMethod === "pdf"
-                      ? "bg-[#1668B2] text-white shadow-sm"
-                      : "text-[#475569] hover:text-[#1668B2]"
-                  }`}
-                >
-                  <UploadCloud className="h-3.5 w-3.5" aria-hidden="true" />
-                  Upload PDF
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setCvMethod("link");
-                    setError("");
-                  }}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                    cvMethod === "link"
-                      ? "bg-[#1668B2] text-white shadow-sm"
-                      : "text-[#475569] hover:text-[#1668B2]"
-                  }`}
-                >
-                  <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  Share Link
-                </button>
-              </div>
+            <div>
+              <h3 className="font-display text-xl font-bold tracking-tight text-[#0A0A0A]">
+                Upload your{" "}
+                <span className="font-serif-accent text-2xl font-normal italic text-[#1668B2]">
+                  resume
+                </span>
+              </h3>
+              <p className="mt-1 text-sm text-[#64748B]">
+                Drop your PDF and we’ll automatically pre-fill your details in the next step.
+              </p>
             </div>
 
-            {cvMethod === "pdf" ? (
-              <div className="space-y-3">
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="application/pdf,.pdf"
-                  className="sr-only"
-                  onChange={(e) => {
-                    void handleSelectedFile(e.target.files?.[0]);
-                    e.target.value = "";
-                  }}
-                />
-
-                {cvFile ? (
-                  <div className="flex items-center gap-3.5 rounded-2xl border border-[#1668B2]/35 bg-gradient-to-br from-[#EEF5FC] to-white p-5 shadow-sm">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-[#1668B2] shadow-sm">
-                      <FileText className="h-6 w-6" aria-hidden="true" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="truncate text-sm font-bold text-[#0A0A0A]">
-                        {cvFile.name}
-                      </div>
-                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#475569]">
-                        <span>{formatBytes(cvFile.size)} of 3 MB max</span>
-                        {parsing ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-[#1668B2]">
-                            <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
-                            Reading resume…
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
-                            <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-                            Ready
-                          </span>
-                        )}
-                      </div>
+            <div className="space-y-3">
+              {cvFile ? (
+                <div className="flex items-center gap-3.5 rounded-2xl border border-[#1668B2]/35 bg-gradient-to-br from-[#EEF5FC] to-white p-5 shadow-sm">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-[#1668B2] shadow-sm">
+                    <FileText className="h-6 w-6" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate text-sm font-bold text-[#0A0A0A]">
+                      {cvFile.name}
                     </div>
-                    <button
-                      type="button"
-                      aria-label="Remove resume file"
-                      onClick={() => {
-                        setCvFile(null);
-                        setAutoFillNote("");
-                      }}
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#CBDCE8] bg-white text-[#475569] transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-600"
-                    >
-                      <X className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  </div>
-                ) : (
-                  <div
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => fileInputRef.current?.click()}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        fileInputRef.current?.click();
-                      }
-                    }}
-                    onDragEnter={(e) => {
-                      e.preventDefault();
-                      setDragActive(true);
-                    }}
-                    onDragOver={(e) => {
-                      e.preventDefault();
-                      setDragActive(true);
-                    }}
-                    onDragLeave={() => setDragActive(false)}
-                    onDrop={handleDrop}
-                    className={`flex min-h-[210px] w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed px-6 py-8 text-center transition-all duration-200 ${
-                      dragActive
-                        ? "border-[#1668B2] bg-[#EEF5FC]"
-                        : "border-[#CBDCE8] bg-[#F8FAFC] hover:border-[#1668B2]/70 hover:bg-[#EEF5FC]/55"
-                    }`}
-                  >
-                    <div
-                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#D4E3F0] bg-white text-[#1668B2] shadow-sm ring-4 ring-[#EEF5FC]"
-                      aria-hidden="true"
-                    >
-                      <UploadCloud className="h-6 w-6 shrink-0" />
-                    </div>
-                    <div className="space-y-1">
-                      <div className="text-sm font-semibold text-[#0A0A0A]">
-                        Drag &amp; drop your resume, or{" "}
-                        <span className="text-[#1668B2] underline underline-offset-2">
-                          browse files
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#475569]">
+                      <span>{formatBytes(cvFile.size)} of 3 MB max</span>
+                      {parsing ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-[#1668B2]">
+                          <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
+                          Reading resume…
                         </span>
-                      </div>
-                      <div className="text-xs text-[#64748B]">
-                        Auto-fills your name, email, phone &amp; qualification in your browser.
-                      </div>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                          <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                          Ready
+                        </span>
+                      )}
                     </div>
-                    <span className="inline-flex items-center rounded-full border border-[#D4E3F0] bg-white px-3 py-1 text-[11px] font-semibold text-[#475569]">
-                      PDF only · Max 3 MB
-                    </span>
                   </div>
-                )}
-
-                {autoFillNote && (
-                  <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/80 px-4 py-2.5 text-xs font-medium text-emerald-800">
-                    <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span>{autoFillNote}</span>
-                  </div>
-                )}
-
-                {!allowPdf && (
-                  <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 px-4 py-2.5 text-xs text-amber-800">
-                    Direct PDF storage isn’t enabled on this server yet — you can still auto-fill from your PDF, then switch to <strong>Share Link</strong> before submitting.
-                  </div>
-                )}
-              </div>
-            ) : (
-              <div className="space-y-2 rounded-2xl border border-[#DCE6EF] bg-[#F8FAFC] p-5">
-                <label
-                  htmlFor="app-resume-url"
-                  className="block text-sm font-semibold text-[#0A0A0A]"
-                >
-                  Resume link *
-                </label>
-                <input
-                  id="app-resume-url"
-                  type="url"
-                  pattern="https://.+"
-                  maxLength={2000}
-                  value={resumeUrl}
-                  onChange={(e) => {
-                    setResumeUrl(e.target.value);
-                    setError("");
+                  <button
+                    type="button"
+                    aria-label="Remove resume file"
+                    onClick={() => {
+                      setCvFile(null);
+                      setAutoFillNote("");
+                    }}
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#CBDCE8] bg-white text-[#475569] transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-600"
+                  >
+                    <X className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+              ) : (
+                <IllosUploadDropzone
+                  title="Drag & drop your resume here"
+                  description="PDF only · Max 3 MB · Auto-fills your name, email, phone & qualification."
+                  buttonLabel="Browse files"
+                  accept="application/pdf,.pdf"
+                  multiple={false}
+                  showFileList={false}
+                  onFiles={(files) => {
+                    void handleSelectedFile(files[0]);
                   }}
-                  placeholder="https://drive.google.com/..."
-                  className={inputClass}
                 />
-                <p className="text-xs text-[#64748B]">
-                  Share a read-only link (Google Drive, Dropbox, or Notion) accessible to our team.
-                </p>
-              </div>
-            )}
+              )}
+
+              {autoFillNote && (
+                <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/80 px-4 py-2.5 text-xs font-medium text-emerald-800">
+                  <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{autoFillNote}</span>
+                </div>
+              )}
+            </div>
           </div>
         )}
 
@@ -774,9 +634,7 @@ export function ApplicationForm({
               </div>
               <div className="sm:col-span-2 truncate">
                 <strong className="text-[#1668B2]">Resume:</strong>{" "}
-                {cvMethod === "pdf"
-                  ? `${cvFile?.name} (${cvFile ? formatBytes(cvFile.size) : ""})`
-                  : resumeUrl}
+                {cvFile ? `${cvFile.name} (${formatBytes(cvFile.size)})` : "—"}
               </div>
             </div>
 

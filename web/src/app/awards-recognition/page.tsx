@@ -1,5 +1,21 @@
-import { AwardHighlights } from "@/components/home/AwardHighlights";
 import { PageFrame } from "@/components/layout/PageFrame";
-import { awards } from "@/data/catalogue";
-export const metadata = { title: "Awards & recognition", description: "Industry recognition from the Art Media company profile, organised by year.", alternates:{canonical:"/awards-recognition"} };
-export default function Page(){return <PageFrame title="Awards & recognition" intro="Industry recognition from the Art Media company profile, organised by year."><AwardHighlights/><section aria-label="Awards by year">{[...new Set(awards.map(a=>a.year))].map(year=><section className="split" key={year}><h2>{year}</h2><div>{awards.filter(a=>a.year===year).map(a=><article className="record" key={a.title}><h3>{a.title}</h3>{a.issuer!==a.title&&<p>{a.issuer}</p>}</article>)}</div></section>)}</section></PageFrame>}
+import { AwardsGalleryClient } from "@/components/awards/AwardsGalleryClient";
+
+export const metadata = {
+  title: "Awards & Recognition",
+  description:
+    "Explore Art Media Ads (P) Limited's trophies, industry awards, and official media partner recognitions.",
+  alternates: { canonical: "/awards-recognition" },
+};
+
+export default function Page() {
+  return (
+    <PageFrame
+      title="Awards & Recognition"
+      intro="A curated gallery of trophies, honours, and official outdoor media partner recognitions earned across India and internationally."
+      heroImageSrc="/media/awards/background-awards.webp"
+    >
+      <AwardsGalleryClient />
+    </PageFrame>
+  );
+}

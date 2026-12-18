@@ -48,7 +48,7 @@ export function HomePageClient() {
   return (
     <div className="flex min-h-screen flex-col bg-white text-[#0A0A0A]">
 
-      <main className="flex-1">
+      <main className="min-w-0 flex-1 overflow-x-clip">
         <HeroSection />
         <HeritageStatsSection />
         <AboutPreviewSection />

@@ -7,6 +7,7 @@ import { PostHogAnalytics } from "@/components/layout/PostHogAnalytics";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingActions } from "@/components/layout/FloatingActions";
+import { PageTransition } from "@/components/layout/PageTransition";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -61,7 +62,7 @@ export default function RootLayout({
       lang="en"
       
     >
-      <body className="min-h-screen antialiased"><VisitCounter/><PostHogAnalytics /><SiteHeader />{children}<SiteFooter /><FloatingActions /></body>
+      <body className="min-h-screen antialiased"><VisitCounter/><PostHogAnalytics /><SiteHeader /><PageTransition>{children}</PageTransition><SiteFooter /><FloatingActions /></body>
     </html>
   );
 }

@@ -31,18 +31,71 @@ function useHoverSliderContext() {
   return context;
 }
 
+export interface HoverSliderProps extends React.HTMLAttributes<HTMLDivElement> {
+  slideCount?: number;
+}
+
 export const HoverSlider = React.forwardRef<
   HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ children, className, ...props }, ref) => {
+  HoverSliderProps
+>(({ children, className, slideCount = 0, ...props }, ref) => {
   const [activeSlide, setActiveSlide] = React.useState<number>(0);
-  const changeSlide = React.useCallback(
-    (index: number) => setActiveSlide(index),
-    [],
+  const innerRef = React.useRef<HTMLDivElement | null>(null);
+  const hasAutoRolled = React.useRef(false);
+  const userInteracted = React.useRef(false);
+
+  const setRefs = React.useCallback(
+    (node: HTMLDivElement | null) => {
+      innerRef.current = node;
+      if (typeof ref === "function") ref(node);
+      else if (ref) ref.current = node;
+    },
+    [ref],
   );
+
+  const changeSlide = React.useCallback((index: number) => {
+    userInteracted.current = true;
+    setActiveSlide(index);
+  }, []);
+
+  React.useEffect(() => {
+    const el = innerRef.current;
+    if (!el || slideCount <= 1 || hasAutoRolled.current) return;
+
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting && !hasAutoRolled.current) {
+          hasAutoRolled.current = true;
+          observer.disconnect();
+
+          for (let i = 1; i < slideCount; i++) {
+            timers.push(
+              setTimeout(() => {
+                if (!userInteracted.current) setActiveSlide(i);
+              }, i * 650),
+            );
+          }
+          timers.push(
+            setTimeout(() => {
+              if (!userInteracted.current) setActiveSlide(0);
+            }, slideCount * 650),
+          );
+        }
+      },
+      { threshold: 0.35 },
+    );
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      timers.forEach(clearTimeout);
+    };
+  }, [slideCount]);
+
   return (
     <HoverSliderContext.Provider value={{ activeSlide, changeSlide }}>
-      <div ref={ref} className={className} {...props}>
+      <div ref={setRefs} className={className} {...props}>
         {children}
       </div>
     </HoverSliderContext.Provider>
@@ -157,7 +210,7 @@ export const HoverSliderImage = React.forwardRef<
       alt={alt}
       draggable={false}
       className={cn(
-        "inline-block size-full object-cover align-middle transition-[clip-path] duration-700 ease-[cubic-bezier(0.33,1,0.68,1)]",
+        "inline-block size-full object-contain align-middle transition-[clip-path] duration-700 ease-[cubic-bezier(0.33,1,0.68,1)]",
         className,
       )}
       style={{

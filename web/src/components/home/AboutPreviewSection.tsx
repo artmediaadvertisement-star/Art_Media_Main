@@ -24,7 +24,7 @@ const verticalItems: RadialWedgeItem[] = [
   },
   {
     id: "events-experiences",
-    src: "/media/verticals/vertical-events.webp",
+    src: "/media/verticals/vertical-events.jpg",
     alt: "Events & Experiences — Digital Awards Season 8 showcase",
     title: "Events & Experiences",
     description: "Corporate events, brand activations and Media partnership",

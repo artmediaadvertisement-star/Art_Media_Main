@@ -567,7 +567,7 @@ export function RadialWedgeGallery({
                 src={item.src}
                 alt={item.alt ?? item.title}
                 draggable={false}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain bg-white"
               />
             </button>
             <div className="pointer-events-none absolute inset-x-4 bottom-4 flex items-end justify-between gap-4 rounded-2xl border border-slate-200 bg-white/95 px-4 py-3 text-[#0A0A0A] shadow-lg backdrop-blur-sm">

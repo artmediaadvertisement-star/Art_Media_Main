@@ -1,12 +1,10 @@
+@import url("https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600,700&f[]=general-sans@400,500,600,700&display=swap");
 @import "tailwindcss";
 
-@font-face{font-family:Syne;src:url('/fonts/syne.ttf') format('truetype');font-weight:400 800;font-display:swap}
-@font-face{font-family:Manrope;src:url('/fonts/manrope.ttf') format('truetype');font-weight:200 800;font-display:swap}
-@font-face{font-family:'Instrument Serif';src:url('/fonts/instrumentserif.ttf') format('truetype');font-style:italic;font-display:swap}
 :root {
-  --font-syne: 'Syne';
-  --font-manrope: 'Manrope';
-  --font-instrument-serif: 'Instrument Serif';
+  --font-syne: 'Clash Grotesk';
+  --font-manrope: 'General Sans';
+  --font-instrument-serif: 'Clash Grotesk';
   --brand-primary: #1469b3;
   --brand-deep: #10518C;
   --brand-soft: #EEF5FC;
@@ -27,9 +25,9 @@
   --color-dark-accent: var(--dark-accent);
   --color-ink-primary: var(--ink-primary);
   --color-ink-secondary: var(--ink-secondary);
-  --font-display: var(--font-syne), system-ui, sans-serif;
-  --font-serif-accent: var(--font-instrument-serif), Georgia, serif;
-  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-display: 'Clash Grotesk', system-ui, sans-serif;
+  --font-serif-accent: 'Clash Grotesk', system-ui, sans-serif;
+  --font-sans: 'General Sans', system-ui, sans-serif;
 }
 
 @layer base {
@@ -49,7 +47,7 @@
   body {
     background-color: var(--surface-white);
     color: var(--ink-primary);
-    font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+    font-family: 'General Sans', system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
@@ -67,11 +65,11 @@
 }
 
 .font-display {
-  font-family: var(--font-syne), system-ui, sans-serif;
+  font-family: 'Clash Grotesk', system-ui, sans-serif;
 }
 
 .font-serif-accent {
-  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-family: 'Clash Grotesk', system-ui, sans-serif;
 }
 
 @keyframes fadeSlideUp {

@@ -25,7 +25,7 @@ const serviceSlides = [
   {
     id: "transit-gantries",
     title: "Transit & Gantries",
-    imageUrl: "/media/verticals/vertical-ooh.webp",
+    imageUrl: "/media/verticals/transit-gantries.jpg",
   },
   {
     id: "digital-marketing",
@@ -35,7 +35,7 @@ const serviceSlides = [
   {
     id: "events-experiences",
     title: "Events & Activations",
-    imageUrl: "/media/verticals/vertical-events.webp",
+    imageUrl: "/media/verticals/vertical-events.jpg",
   },
   {
     id: "entertainment-media",
@@ -54,7 +54,7 @@ export function HomePageClient() {
         <AboutPreviewSection />
         <section
           aria-labelledby="all-services-heading"
-          className="flex min-h-[calc(100svh-84px)] w-full flex-col justify-center bg-[#F6F8FB]/70 py-10 sm:py-12"
+          className="flex min-h-[calc(100svh-80px)] w-full flex-col justify-center bg-[#F6F8FB]/70 py-8 sm:py-10 lg:min-h-[calc(100svh-84px)] lg:py-6 xl:py-8"
         >
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeading
@@ -65,8 +65,11 @@ export function HomePageClient() {
               description="Explore outdoor, digital, events and entertainment media."
             />
 
-            <HoverSlider className="mt-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-              <div className="flex flex-col space-y-4 sm:space-y-5 lg:col-span-7">
+            <HoverSlider
+              slideCount={serviceSlides.length}
+              className="mt-7 grid items-center gap-6 sm:mt-8 sm:gap-8 lg:mt-6 lg:grid-cols-12 lg:gap-10 xl:mt-10"
+            >
+              <div className="flex flex-col space-y-3 sm:space-y-4 lg:col-span-7 lg:space-y-3.5 xl:space-y-4">
                 {serviceSlides.map((slide, index) => (
                   <Link key={slide.id} href="/services" className="w-fit">
                     <TextStaggerHover
@@ -78,15 +81,15 @@ export function HomePageClient() {
                 ))}
               </div>
 
-              <HoverSliderImageWrap className="h-[260px] w-full sm:h-[320px] lg:col-span-5 lg:h-[350px] lg:justify-self-end">
+              <HoverSliderImageWrap className="mx-auto aspect-[7/5] w-full max-w-[490px] overflow-hidden rounded-2xl bg-[#F6F8FB] lg:col-span-5 lg:mx-0 lg:justify-self-end">
                 {serviceSlides.map((slide, index) => (
-                  <div key={slide.id} className="size-full">
+                  <div key={slide.id} className="size-full bg-[#F6F8FB]">
                     <HoverSliderImage
                       index={index}
                       imageUrl={slide.imageUrl}
                       src={slide.imageUrl}
                       alt={slide.title}
-                      className="size-full object-cover"
+                      className="size-full object-contain"
                       loading="lazy"
                       decoding="async"
                     />

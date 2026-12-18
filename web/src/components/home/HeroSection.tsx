@@ -50,11 +50,11 @@ export function HeroSection() {
 
       {/* Foreground content lockup (bottom-left matching reference layout) */}
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col justify-end px-4 pb-12 pt-28 sm:px-6 sm:pb-16 lg:px-8 lg:pb-20">
-        <div className="max-w-2xl animate-fade-up">
-          <h1 className="font-sans text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[4rem]">
+        <div className="max-w-2xl animate-fade-up font-['General_Sans',sans-serif]">
+          <h1 className="font-['Clash_Grotesk',sans-serif] text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[4rem]">
             {heroContent.headlinePrimary}
             <span className="mt-1 block">
-              <span className="font-serif-accent font-normal italic text-[#1668B2] drop-shadow-[0_2px_14px_rgba(238,245,252,0.18)]">
+              <span className="font-['Clash_Grotesk',sans-serif] font-semibold text-[#1668B2] drop-shadow-[0_2px_14px_rgba(238,245,252,0.18)]">
                 {heroContent.headlineAccent}
               </span>
             </span>
@@ -81,10 +81,6 @@ export function HeroSection() {
           </div>
         </div>
       </div>
-      <button type="button" className="absolute bottom-5 right-4 z-20 rounded-full bg-black/80 px-4 py-2 text-xs font-semibold text-white sm:bottom-8 sm:right-8"
-        onClick={() => playing ? video.current?.pause() : void video.current?.play().catch(() => {})}>
-        {playing ? "Pause background video" : "Play background video"}
-      </button>
     </section>
   );
 }

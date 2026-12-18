@@ -165,11 +165,16 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:h-[84px] lg:px-8">
         <Link
           href="/"
+          onClick={() => {
+            if (window.location.pathname === "/") {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }}
           className="flex shrink-0 items-center py-1 focus-visible:rounded-md"
           aria-label="Art Media Ads (P) Limited — Home"
         >
           <Image
-            src={overHero ? siteConfig.logoWhiteSrc : siteConfig.logoColorSrc}
+            src={siteConfig.logoColorSrc}
             alt="Art Media Ads (P) Limited"
             width={220}
             height={114}

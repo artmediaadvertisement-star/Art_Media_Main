@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   CalendarCheck2,
   ChevronRight,
@@ -205,7 +206,7 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
             <ul className="mt-4 divide-y divide-slate-200/90">
               {quickLinks.map((link) => (
                 <li key={link.label}>
-                  <a
+                  <Link
                     href={link.href}
                     className="group flex items-center justify-between py-2.5 text-[13.5px] font-medium text-[#0A0A0A] transition-colors hover:text-[#1668B2]"
                   >
@@ -214,7 +215,7 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
                       className="h-3.5 w-3.5 text-[#4B5563] transition-transform group-hover:translate-x-0.5 group-hover:text-[#1668B2]"
                       aria-hidden="true"
                     />
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

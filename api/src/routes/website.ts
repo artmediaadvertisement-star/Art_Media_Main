@@ -19,7 +19,7 @@ website.get('/careers',wrap(async (_req,res)=>{
   res.json({jobs:rows});
 }));
 website.get('/careers/settings', (_req, res) => {
-  res.json({ pdfUpload: Boolean(getStorage('cv')) });
+  res.json({ pdfUpload: getStorage('cv')?.provider === 'railway' });
 });
 website.get('/careers/:id',wrap(async(req,res)=>{
   if(!uuid.test(String(req.params.id))){res.sendStatus(404);return;}
@@ -31,31 +31,30 @@ website.post(['/contact','/careers/applications'],intakeLimit,wrap(async(req,res
   const kind=req.path==='/careers/applications'?'application':body.kind==='meeting'?'meeting':'inquiry';
   const id=clean(body.requestId),name=clean(body.fullName),email=clean(body.email).toLowerCase();
   if(!uuid.test(id)||!name||name.length>120||!validEmail(email)){res.status(400).json({message:'Enter your name and a valid email address.'});return;}
-  const keys=kind==='application'?['jobId','profile','qualification','phone','resumeUrl','message']:['companyName','phone','vertical','dealPreference','cityOrMarket','message','preferredTime'];
+  const keys=kind==='application'?['jobId','profile','qualification','phone','message']:['companyName','phone','vertical','dealPreference','cityOrMarket','message','preferredTime'];
   const details:Record<string,string>={};
-  for(const key of keys){const val=clean(body[key]);if(val.length>(key==='message'?5000:key==='resumeUrl'?2000:250)){res.status(400).json({message:'One of the fields is too long.'});return;}details[key]=val;}
+  for(const key of keys){const val=clean(body[key]);if(val.length>(key==='message'?5000:250)){res.status(400).json({message:'One of the fields is too long.'});return;}details[key]=val;}
   let cv: Buffer | undefined;
   const cvBucket = getStorage('cv');
   if (kind === 'application') {
-    if (typeof body.cvBase64 === 'string' && body.cvBase64) {
-      if (!cvBucket) {
-        res.status(503).json({ message: 'PDF upload is unavailable. Please use a read-only CV link.' });
-        return;
-      }
-      cv = Buffer.from(body.cvBase64, 'base64');
-      if (cv.length > 3 * 1024 * 1024 || cv.subarray(0, 5).toString('ascii') !== '%PDF-') {
-        res.status(400).json({ message: 'Choose a valid PDF of 3 MB or less.' });
-        return;
-      }
-      const digest = createHash('sha256').update(cv).digest('hex');
-      details.cvKey = 'applications/' + id + '-' + digest + '.pdf';
-      details.resumeUrl = '';
-    }
-    const validLink = /^https:\/\/[^\s/]+\//i.test(details.resumeUrl);
-    if (!details.profile || !details.qualification || !details.phone || (!cv && !validLink)) {
-      res.status(400).json({ message: 'Provide a profile, qualification, phone number and CV.' });
+    if (!details.profile || !details.qualification || !details.phone || typeof body.cvBase64 !== 'string' || !body.cvBase64) {
+      res.status(400).json({ message: 'Provide a profile, qualification, phone number and upload your PDF resume.' });
       return;
     }
+    if (cvBucket?.provider !== 'railway') {
+      res.status(503).json({ message: 'Resume uploads are temporarily unavailable. Please try again later.' });
+      return;
+    }
+    if (body.cvBase64.length > 4 * 1024 * 1024 || !/^[A-Za-z0-9+/]+={0,2}$/.test(body.cvBase64)) {
+      res.status(400).json({ message: 'Choose a valid PDF of 3 MB or less.' }); return;
+    }
+    cv = Buffer.from(body.cvBase64, 'base64');
+    if (cv.length > 3 * 1024 * 1024 || cv.subarray(0, 5).toString('ascii') !== '%PDF-') {
+      res.status(400).json({ message: 'Choose a valid PDF of 3 MB or less.' }); return;
+    }
+    const digest = createHash('sha256').update(cv).digest('hex');
+    details.cvKey = 'applications/' + id + '-' + digest + '.pdf';
+    details.resumeFileName = clean(body.resumeFileName).replace(/[\\/\x00-\x1f\x7f]/g, '_').slice(0, 180) || 'resume.pdf';
   } else if (!details.message) {
     res.status(400).json({message:'Add your campaign brief.'});
     return;
@@ -189,16 +188,37 @@ for(const [section,role,kinds,statuses] of [
     if(!uuid.test(String(req.params.id))||!(statuses as readonly string[]).includes(req.body?.status)){res.sendStatus(400);return;}
     const result=await pool.query('UPDATE website_requests SET status=$1 WHERE id=$2 AND kind=ANY($3::text[])',[req.body.status,req.params.id,kinds]);res.sendStatus(result.rowCount?204:404);
   }));
+  website.delete(path+'/:id',allowRoles(role),wrap(async(req,res)=>{
+    const id=String(req.params.id);
+    if(!uuid.test(id)){res.sendStatus(400);return;}
+    const client=await pool.connect();
+    try{
+      await client.query('BEGIN');
+      const {rows:[record]}=await client.query("SELECT details->>'cvKey' AS key FROM website_requests WHERE id=$1 AND kind=ANY($2::text[]) FOR UPDATE",[id,kinds]);
+      if(!record){await client.query('ROLLBACK');res.sendStatus(404);return;}
+      if(record.key){
+        const bucket=getStorage('cv');
+        if(bucket?.provider!=='railway'){await client.query('ROLLBACK');res.status(503).json({message:'Resume storage is unavailable. Nothing was deleted.'});return;}
+        if(!/^applications\/[0-9a-f-]{36}-[0-9a-f]{64}\.pdf$/.test(record.key)){await client.query('ROLLBACK');res.status(409).json({message:'The resume key is invalid. Nothing was deleted.'});return;}
+        await storageRequest(bucket,record.key,'DELETE');
+      }
+      await client.query('DELETE FROM website_mail WHERE request_id=$1',[id]);
+      await client.query('DELETE FROM website_requests WHERE id=$1',[id]);
+      await client.query('COMMIT');res.sendStatus(204);
+    }catch(err){await client.query('ROLLBACK');throw err;}finally{client.release();}
+  }));
+
 }
 website.get('/admin/website/applications/:id/cv', allowRoles('HR Manager'), wrap(async (req, res) => {
   const id = String(req.params.id);
   const bucket = getStorage('cv');
-  if (!uuid.test(id) || !bucket) { res.sendStatus(404); return; }
+  if (!uuid.test(id) || bucket?.provider !== 'railway') { res.sendStatus(404); return; }
   const { rows } = await pool.query("SELECT details->>'cvKey' AS key FROM website_requests WHERE id=$1 AND kind='application'", [id]);
   if (!rows[0]?.key) { res.sendStatus(404); return; }
   const response = await storageRequest(bucket, rows[0].key);
   if (!response.ok) { await response.body?.cancel(); res.sendStatus(404); return; }
   res.attachment('art-media-application.pdf');
+  res.set('Cache-Control', 'private, no-store');
   res.type('application/pdf').setHeader('X-Content-Type-Options', 'nosniff');
   res.send(Buffer.from(await response.arrayBuffer()));
 }));
@@ -210,6 +230,12 @@ website.put('/admin/website/jobs/:id',allowRoles('HR Manager'),wrap(async(req,re
   if(!uuid.test(id)||![title,department,location,type,description].every(v=>typeof v==='string'&&v.trim()&&v.length<=5000)||!['Open','Paused','Closed'].includes(status)){res.status(400).json({error:'Complete every job field.'});return;}
   await pool.query(`INSERT INTO website_jobs(id,title,department,location,employment_type,description,status) VALUES($1,$2,$3,$4,$5,$6,$7)
   ON CONFLICT(id) DO UPDATE SET title=excluded.title,department=excluded.department,location=excluded.location,employment_type=excluded.employment_type,description=excluded.description,status=excluded.status`,[id,title,department,location,type,description,status]);res.sendStatus(204);
+}));
+
+website.delete('/admin/website/jobs/:id',allowRoles('HR Manager'),wrap(async(req,res)=>{
+  const id=String(req.params.id);
+  if(!uuid.test(id)){res.sendStatus(400);return;}
+  const result=await pool.query('DELETE FROM website_jobs WHERE id=$1',[id]);res.sendStatus(result.rowCount?204:404);
 }));
 
 website.get('/admin/website/cal-bookings', allowRoles('Sales Lead'), wrap(async (_req, res) => {

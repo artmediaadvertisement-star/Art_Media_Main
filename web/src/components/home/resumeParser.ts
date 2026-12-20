@@ -7,108 +7,53 @@ export interface ParsedResume {
   filledCount: number;
 }
 
-function unescapePdfString(raw: string): string {
-  return raw
-    .replace(/\\n/g, "\n")
-    .replace(/\\r/g, " ")
-    .replace(/\\t/g, " ")
-    .replace(/\\\(/g, "(")
-    .replace(/\\\)/g, ")")
-    .replace(/\\\\/g, "\\")
-    .replace(/\\([0-7]{1,3})/g, (_, oct: string) =>
-      String.fromCharCode(parseInt(oct, 8))
-    );
-}
-
-function extractTextFromStream(content: string): string {
-  const parts: string[] = [];
-  // Match (...) Tj
-  const tjRegex = /\(([^\\()]*(?:\\.[^\\()]*)*)\)\s*Tj/g;
-  let m: RegExpExecArray | null;
-  while ((m = tjRegex.exec(content)) !== null) {
-    parts.push(unescapePdfString(m[1]));
-  }
-  // Match [...] TJ
-  const tjArrRegex = /\[([\s\S]*?)\]\s*TJ/g;
-  while ((m = tjArrRegex.exec(content)) !== null) {
-    const inner = m[1];
-    const strRegex = /\(([^\\()]*(?:\\.[^\\()]*)*)\)/g;
-    let s: RegExpExecArray | null;
-    const chunk: string[] = [];
-    while ((s = strRegex.exec(inner)) !== null) {
-      chunk.push(unescapePdfString(s[1]));
-    }
-    if (chunk.length) parts.push(chunk.join(""));
-  }
-  return parts.join(" ");
-}
-
-async function inflateBytes(bytes: Uint8Array): Promise<string | null> {
-  if (typeof DecompressionStream === "undefined") return null;
-  try {
-    const stream = new Blob([bytes as BlobPart])
-      .stream()
-      .pipeThrough(new DecompressionStream("deflate"));
-    const buf = await new Response(stream).arrayBuffer();
-    return new TextDecoder("latin1").decode(buf);
-  } catch {
-    return null;
-  }
-}
-
+// Extract real PDF text locally. No resume or personal data is sent to a third-party parser.
 async function extractPdfText(file: File): Promise<string> {
-  const buffer = await file.arrayBuffer();
-  const bytes = new Uint8Array(buffer);
-  const latin1 = new TextDecoder("latin1").decode(bytes);
-  const collected: string[] = [];
-
-  // Scan FlateDecode streams and uncompressed streams
-  let searchIdx = 0;
-  let streamCount = 0;
-  while (searchIdx < latin1.length && streamCount < 40) {
-    const startMarker = latin1.indexOf("stream", searchIdx);
-    if (startMarker === -1) break;
-    const afterStart = startMarker + 6;
-    const dataStart =
-      latin1[afterStart] === "\r" && latin1[afterStart + 1] === "\n"
-        ? afterStart + 2
-        : latin1[afterStart] === "\n" || latin1[afterStart] === "\r"
-          ? afterStart + 1
-          : -1;
-    if (dataStart === -1) {
-      searchIdx = afterStart;
-      continue;
-    }
-    const endMarker = latin1.indexOf("endstream", dataStart);
-    if (endMarker === -1) break;
-    streamCount += 1;
-
-    // Trim trailing CRLF/LF before endstream
-    let dataEnd = endMarker;
-    if (dataEnd > dataStart && latin1[dataEnd - 1] === "\n") dataEnd -= 1;
-    if (dataEnd > dataStart && latin1[dataEnd - 1] === "\r") dataEnd -= 1;
-
-    const headerSlice = latin1.slice(Math.max(0, startMarker - 200), startMarker);
-    if (headerSlice.includes("FlateDecode")) {
-      const inflated = await inflateBytes(bytes.subarray(dataStart, dataEnd));
-      if (inflated && (inflated.includes("Tj") || inflated.includes("TJ"))) {
-        collected.push(extractTextFromStream(inflated));
+  const pdfjs = await import("pdfjs-dist");
+  const worker = new Worker(new URL("./resume.worker.ts", import.meta.url), { type: "module" });
+  const pdfWorker = pdfjs.PDFWorker.create({ port: worker });
+  const task = pdfjs.getDocument({
+    data: new Uint8Array(await file.arrayBuffer()),
+    worker: pdfWorker,
+    isEvalSupported: false,
+    disableFontFace: true,
+    stopAtErrors: false,
+  });
+  let timeout: ReturnType<typeof setTimeout> | undefined;
+  const deadline = new Promise<never>((_, reject) => { timeout = setTimeout(() => reject(new Error("Resume reading timed out.")), 15000); });
+  const extract = async () => {
+    const pdf = await task.promise;
+    const pages: string[] = [];
+    for (let i = 1; i <= Math.min(pdf.numPages, 8); i++) {
+      const page = await pdf.getPage(i);
+      const content = await page.getTextContent();
+      let line = "", previousY: number | undefined;
+      const lines: string[] = [];
+      for (const item of content.items) {
+        if (!("str" in item)) continue;
+        const y = item.transform[5];
+        if (previousY !== undefined && Math.abs(previousY - y) > 3 && line.trim()) {
+          lines.push(line.trim()); line = "";
+        }
+        line += (line ? " " : "") + item.str;
+        previousY = y;
+        if (item.hasEOL) { lines.push(line.trim()); line = ""; }
       }
-    } else {
-      const raw = latin1.slice(dataStart, dataEnd);
-      if (raw.includes("Tj") || raw.includes("TJ")) {
-        collected.push(extractTextFromStream(raw));
-      }
+      if (line.trim()) lines.push(line.trim());
+      pages.push(lines.join("\n"));
+      page.cleanup();
     }
-
-    searchIdx = endMarker + 9;
+    return pages.join("\n").slice(0, 100000);
+  };
+  try {
+    return await Promise.race([extract(), deadline]);
+  } finally {
+    clearTimeout(timeout);
+    // Do not wait indefinitely for a broken worker when timing out.
+    void task.destroy().catch(() => {});
+    pdfWorker.destroy();
+    worker.terminate();
   }
-
-  return collected
-    .join("\n")
-    .replace(/[^\x20-\x7E\n]/g, " ")
-    .replace(/[ \t]{2,}/g, " ")
-    .trim();
 }
 
 const DEGREE_REGEX =
@@ -186,7 +131,7 @@ export async function parseResumePdf(file: File): Promise<ParsedResume> {
     }
   }
 
-  const name = guessName(text, file.name);
+  const name = text ? guessName(text, file.name) : undefined;
   if (name) {
     result.fullName = name;
     result.filledCount += 1;

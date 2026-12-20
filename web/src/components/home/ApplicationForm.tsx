@@ -65,6 +65,7 @@ export function ApplicationForm({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [receipt, setReceipt] = useState("");
+  const parseRevision = useRef(0);
   const last = useRef({ fingerprint: "", id: "" });
 
   const inputClass =
@@ -99,29 +100,31 @@ export function ApplicationForm({
       return;
     }
 
+    const revision = ++parseRevision.current;
     setCvFile(file);
     setParsing(true);
     try {
       const parsed = await parseResumePdf(file);
+      if (revision !== parseRevision.current) return;
       const nextTags: Record<string, boolean> = {};
       let applied = 0;
 
-      if (parsed.fullName && !fullName.trim()) {
+      if (parsed.fullName && (!fullName.trim() || autoFilledFields.fullName)) {
         setFullName(parsed.fullName);
         nextTags.fullName = true;
         applied += 1;
       }
-      if (parsed.email && !email.trim()) {
+      if (parsed.email && (!email.trim() || autoFilledFields.email)) {
         setEmail(parsed.email);
         nextTags.email = true;
         applied += 1;
       }
-      if (parsed.phone && !phone.trim()) {
+      if (parsed.phone && (!phone.trim() || autoFilledFields.phone)) {
         setPhone(parsed.phone);
         nextTags.phone = true;
         applied += 1;
       }
-      if (parsed.qualification && !qualification.trim()) {
+      if (parsed.qualification && (!qualification.trim() || autoFilledFields.qualification)) {
         setQualification(parsed.qualification);
         nextTags.qualification = true;
         applied += 1;
@@ -134,13 +137,14 @@ export function ApplicationForm({
           : "Resume attached! We couldn’t auto-read text from this PDF — you can enter your details in the next step."
       );
     } finally {
-      setParsing(false);
+      if (revision === parseRevision.current) setParsing(false);
     }
   }
 
   function goToStep(target: Step) {
     setError("");
     if (target > step) {
+      if (step === 1 && parsing) return;
       if (step === 1 && !cvFile) {
         setError("Please upload your resume PDF (up to 3 MB) to continue.");
         return;
@@ -209,7 +213,7 @@ export function ApplicationForm({
       phone: phone.trim(),
       profile: targetProfile.trim(),
       qualification: qualification.trim(),
-      resumeUrl: "",
+      resumeFileName: cvFile.name,
       message: message.trim(),
       cvBase64,
     };
@@ -245,6 +249,8 @@ export function ApplicationForm({
     setDirection("back");
     setStep(1);
     setMaxVisitedStep(1);
+    ++parseRevision.current;
+    setParsing(false);
     setCvFile(null);
     setAutoFillNote("");
     setAutoFilledFields({});
@@ -425,8 +431,15 @@ export function ApplicationForm({
                     type="button"
                     aria-label="Remove resume file"
                     onClick={() => {
+                      ++parseRevision.current;
+                      setParsing(false);
                       setCvFile(null);
                       setAutoFillNote("");
+                      if (autoFilledFields.fullName) setFullName("");
+                      if (autoFilledFields.email) setEmail("");
+                      if (autoFilledFields.phone) setPhone("");
+                      if (autoFilledFields.qualification) setQualification("");
+                      setAutoFilledFields({});
                     }}
                     className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#CBDCE8] bg-white text-[#475569] transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-600"
                   >

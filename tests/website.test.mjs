@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { makeResumePdf } from './resume-fixture.mjs';
 import { listCalBookings } from '../api/dist/calBookings.js';
 const api=process.env.API_BASE_URL;
 if(!api || !['localhost','127.0.0.1'].includes(new URL(api).hostname))throw new Error('Use the isolated local test API.');
@@ -34,13 +35,27 @@ test('campaign and meeting requests persist once, and hiring uses the published 
  const id=crypto.randomUUID();const job={title:'Test planner',department:'Media',location:'Mumbai',type:'Full-time',description:'Test opening',status:'Open'};
  assert.equal((await call('/admin/website/jobs/'+id,'PUT',job,token)).status,204);
  assert.equal((await fetch(web+'/careers/'+id)).status,200);
- const application={...body,requestId:crypto.randomUUID(),jobId:id,profile:job.title,qualification:'Graduate',phone:'0000000000',resumeUrl:'https://example.invalid/test-cv'};
+ const application={...body,requestId:crypto.randomUUID(),jobId:id,profile:job.title,qualification:'Graduate',phone:'0000000000',resumeFileName:'test-resume.pdf',cvBase64:makeResumePdf().toString('base64')};
+ assert.equal((await call('/careers/applications','POST',{...application,cvBase64:undefined,resumeUrl:'https://example.invalid/test-cv'})).status,400);
  assert.equal((await call('/careers/applications','POST',application)).status,201);
+ assert.equal((await call('/careers/applications','POST',application)).status,200);
+ const cvPath='/admin/website/applications/'+application.requestId+'/cv';
+ assert.equal((await call(cvPath)).status,401);
+ const downloaded=await call(cvPath,'GET',undefined,token);
+ assert.equal(downloaded.status,200);
+ assert.deepEqual(Buffer.from(await downloaded.arrayBuffer()),makeResumePdf());
  assert.equal((await call('/admin/website/jobs/'+id,'PUT',{...job,status:'Closed'},token)).status,204);
  assert.equal((await call('/careers/'+id)).status,404);
  assert.equal((await call('/careers/applications','POST',{...application,requestId:crypto.randomUUID()})).status,409);
  const applications=await (await call('/admin/website/applications','GET',undefined,token)).json();
- assert.ok(applications.records.some(r=>r.id===application.requestId));
+ assert.ok(applications.records.some(r=>r.id===application.requestId&&r.details.cvKey&&r.details.resumeFileName==='test-resume.pdf'));
+ assert.equal((await call('/admin/website/jobs/'+id,'DELETE',undefined,token)).status,204);
+ const appPath='/admin/website/applications/'+application.requestId;
+ assert.equal((await call(appPath,'DELETE')).status,401);
+ assert.equal((await call(appPath,'DELETE',undefined,token)).status,204);
+ assert.equal((await call(cvPath,'GET',undefined,token)).status,404);
+ assert.ok(!(await (await call('/admin/website/applications','GET',undefined,token)).json()).records.some(r=>r.id===application.requestId));
+ assert.equal((await call('/admin/website/leads/'+body.requestId,'DELETE',undefined,token)).status,204);
 });
 
 test('public blog reflects publishing and admin sees consented page counts', async () => {

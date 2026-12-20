@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 import { join } from 'node:path';
+import { makeResumePdf } from './resume-fixture.mjs';
 
 const playwright = process.env.PLAYWRIGHT_MODULE;
 if (!playwright) throw new Error('Set PLAYWRIGHT_MODULE to the Playwright module path.');
@@ -57,6 +58,24 @@ test('responsive routes, short-screen menu and touch content', async () => {
       }
       await page.close();
     }));
+  } finally { await browser.close(); }
+});
+
+test('resume PDF auto-fills editable details without a link', async () => {
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+    await page.addInitScript(()=>localStorage.setItem('artmedia_cookie_consent_v2','essential'));
+    await page.goto('http://localhost:3000/careers');
+    const form=page.locator('#apply form');
+    await form.locator('input[type=file]').setInputFiles({name:'qa-resume.pdf',mimeType:'application/pdf',buffer:makeResumePdf()});
+    await form.getByText(/Auto-filled 4 fields/).waitFor({timeout:20000});
+    await form.getByRole('button',{name:'Continue',exact:true}).click();
+    assert.equal(await form.getByLabel('Full name').inputValue(),'Asha Mehta');
+    assert.equal(await form.getByLabel('Email').inputValue(),'resume-qa@example.invalid');
+    assert.match(await form.getByLabel('Phone').inputValue(),/98765 43210/);
+    assert.match(await form.getByLabel('Qualification').inputValue(),/B.Tech/i);
+    assert.equal(await form.getByRole('button',{name:'Share Link',exact:true}).count(),0);
   } finally { await browser.close(); }
 });
 
@@ -119,8 +138,8 @@ test('desktop services, mobile navigation and gallery controls', async () => {
     assert.equal(await footer.getByRole('link', { name: 'Privacy Policy', exact: true }).getAttribute('href'), '/privacy-policy');
     assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     const application = mobile.locator('#apply');
-    await application.getByRole('button', { name: 'Share Link', exact: true }).click();
-    await application.getByLabel('Resume link').fill('https://example.invalid/resume.pdf');
+    await application.locator('input[type=file]').setInputFiles({name:'qa.pdf',mimeType:'application/pdf',buffer:makeResumePdf()});
+    await application.getByText(/Auto-filled 4 fields/).waitFor();
     await application.getByRole('button', { name: 'Continue', exact: true }).click();
     await application.getByLabel('Full name').waitFor();
 

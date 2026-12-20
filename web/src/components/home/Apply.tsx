@@ -1,5 +1,4 @@
 import { ApplicationForm } from "./ApplicationForm";
-import { publicData } from "@/services/publicContent";
 
 export async function Apply({
   jobId,
@@ -8,14 +7,6 @@ export async function Apply({
   jobId?: string;
   profile?: string;
 }) {
-  const form = process.env.CAREERS_FORM_URL;
-  const settings = await publicData<{ pdfUpload: boolean }>(
-    "/api/careers/settings"
-  ).catch(() => null);
-
-  const hasExternalForm =
-    form && /^https:\/\/(?:docs\.google\.com\/forms\/|forms\.gle\/)/.test(form);
-
   return (
     <section id="apply" className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
       <div className="space-y-4 lg:col-span-5">
@@ -47,7 +38,7 @@ export async function Apply({
             What to include
           </div>
           <ul className="space-y-2 pl-4 list-disc">
-            <li>Updated resume in PDF format (up to 3 MB) or a shareable link</li>
+            <li>Updated resume in PDF format (up to 3 MB)</li>
             <li>Your education and relevant experience</li>
             <li>A short note on what excites you about Art Media</li>
           </ul>
@@ -55,22 +46,7 @@ export async function Apply({
       </div>
 
       <div className="lg:col-span-7">
-        {hasExternalForm ? (
-          <div className="rounded-3xl border border-[#DCE6EF] bg-white p-8 shadow-sm">
-            <p className="text-sm text-[#4B5563]">
-              Submit your details and CV through our recruitment form.
-            </p>
-            <a className="action-link mt-4" href={form}>
-              Open application form ↗
-            </a>
-          </div>
-        ) : (
-          <ApplicationForm
-            jobId={jobId}
-            profile={profile}
-            allowPdf={Boolean(settings?.pdfUpload)}
-          />
-        )}
+        <ApplicationForm jobId={jobId} profile={profile} />
       </div>
     </section>
   );

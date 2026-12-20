@@ -74,6 +74,14 @@ html[data-preloader="skip"] #art-media-preloader {
   display: none !important;
 }
 
+/* Let the website remain usable if hydration is delayed or unavailable. */
+html:not([data-preloader="active"]) #art-media-preloader {
+  animation: preloaderFailSafe 0s 2.4s forwards;
+}
+@keyframes preloaderFailSafe {
+  to { visibility: hidden; pointer-events: none; }
+}
+
 .font-display {
   font-family: 'Clash Grotesk', system-ui, sans-serif;
 }

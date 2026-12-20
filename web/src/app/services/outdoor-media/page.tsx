@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { PageFrame } from "@/components/layout/PageFrame";
 import { ArrowFillButton } from "@/components/ui/ArrowFillButton";
 import {
@@ -17,7 +18,7 @@ export const metadata = {
   alternates: { canonical: "/services/outdoor-media" },
 };
 
-export default async function OutdoorMediaPage() {
+async function OutdoorGallery() {
   const photos = await galleryImages(outdoorItem.slug);
 
   const digitalPhotos = photos.filter((photo) =>
@@ -68,6 +69,20 @@ export default async function OutdoorMediaPage() {
       : []),
   ];
 
+  return categories.length > 0 ? (
+        <section className="!mt-12 sm:!mt-14 lg:!mt-16">
+          <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#081A2E] sm:text-3xl">
+            Explore outdoor categories
+          </h2>
+          <p className="mt-2.5 text-sm text-[#36556d] sm:text-base">
+            Select any category card below to open its full campaign gallery
+          </p>
+          <TransitCategoryGallery categories={categories} />
+        </section>
+  ) : null;
+}
+
+export default function OutdoorMediaPage() {
   return (
     <PageFrame
       title={outdoorItem.title}
@@ -116,17 +131,9 @@ export default async function OutdoorMediaPage() {
         </div>
       </section>
 
-      {categories.length > 0 && (
-        <section className="!mt-12 sm:!mt-14 lg:!mt-16">
-          <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#081A2E] sm:text-3xl">
-            Explore outdoor categories
-          </h2>
-          <p className="mt-2.5 text-sm text-[#36556d] sm:text-base">
-            Select any category card below to open its full campaign gallery
-          </p>
-          <TransitCategoryGallery categories={categories} />
-        </section>
-      )}
+      <Suspense fallback={<section className="!mt-12 sm:!mt-14 lg:!mt-16" aria-busy="true"><div className="h-48 animate-pulse rounded-2xl bg-slate-100" /></section>}>
+        <OutdoorGallery />
+      </Suspense>
     </PageFrame>
   );
 }

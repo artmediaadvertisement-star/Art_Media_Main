@@ -17,7 +17,7 @@ export const heroContent: HeroContent = {
     "Over 25 years of trusted media ownership and pan-India execution across Outdoor (OOH), Indoor Media, Digital Marketing, and Events & Entertainment.",
   ctaLabel: "View Our Projects",
   ctaHref: "#media-formats",
-  videoLoopSrc: "/media/hero-loop.mp4",
+  videoLoopSrc: "/media/hero-loop-optimized.mp4",
   posterSrc: "/media/hero-poster.webp",
 };
 

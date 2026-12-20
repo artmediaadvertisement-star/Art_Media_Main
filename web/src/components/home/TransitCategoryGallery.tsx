@@ -87,6 +87,8 @@ export function TransitCategoryGallery({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={category.coverSrc}
+                loading="lazy"
+                decoding="async"
                 alt={category.coverAlt}
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
@@ -151,6 +153,7 @@ export function TransitCategoryGallery({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={currentPhoto.imageSrc}
+                decoding="async"
                 alt={currentPhoto.imageAlt}
                 className="max-h-[60vh] w-auto max-w-full rounded-lg object-contain"
               />
@@ -196,6 +199,9 @@ export function TransitCategoryGallery({
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={photo.imageSrc}
+                        loading="lazy"
+                        decoding="async"
+                        fetchPriority="low"
                         alt={photo.imageAlt}
                         className="h-full w-full object-cover"
                       />

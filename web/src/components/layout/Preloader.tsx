@@ -3,9 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const STORAGE_KEY = "artmedia_preloader_seen";
-const TOTAL_DURATION_MS = 4900;
-const HOLD_AT_END_MS = 580;
-const CURTAIN_DURATION_MS = 850;
+const TOTAL_DURATION_MS = 1900;
+const HOLD_AT_END_MS = 100;
+const CURTAIN_DURATION_MS = 360;
 
 type ReelBeat = {
   idx: string;
@@ -30,6 +30,7 @@ type Phase = "playing" | "hiding" | "done";
 export function Preloader() {
   const [phase, setPhase] = useState<Phase>("playing");
   const [progress, setProgress] = useState(0);
+  const [started, setStarted] = useState(false);
   const [activeBeat, setActiveBeat] = useState(0);
   const [prevBeat, setPrevBeat] = useState(-1);
 
@@ -64,6 +65,7 @@ export function Preloader() {
     document.body.style.overflow = originalOverflowRef.current;
     setPhase("hiding");
     unmountTimerRef.current = window.setTimeout(() => {
+      document.documentElement.dataset.preloader = "skip";
       setPhase("done");
     }, CURTAIN_DURATION_MS + 50);
   }, [clearTimers]);
@@ -82,7 +84,8 @@ export function Preloader() {
       // Continue if sessionStorage is unavailable
     }
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || connection?.saveData || connection?.effectiveType === "2g" || connection?.effectiveType === "slow-2g" || performance.now() > 2200) {
       try {
         window.sessionStorage.setItem(STORAGE_KEY, "1");
       } catch {
@@ -93,6 +96,8 @@ export function Preloader() {
       return;
     }
 
+    document.documentElement.dataset.preloader = "active";
+    setStarted(true);
     originalOverflowRef.current = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     activeBeatRef.current = 0;
@@ -126,7 +131,7 @@ export function Preloader() {
           revealSite();
         }, HOLD_AT_END_MS);
       }
-    }, 32);
+    }, 40);
 
     return () => {
       clearTimers();
@@ -170,7 +175,7 @@ export function Preloader() {
         visibility: isHidden ? "hidden" : "visible",
         pointerEvents: isHidden ? "none" : "auto",
         transition:
-          "clip-path 0.85s cubic-bezier(0.76, 0, 0.24, 1), background-color 0.18s ease, color 0.18s ease, visibility 0.85s",
+          "clip-path 0.36s cubic-bezier(0.76, 0, 0.24, 1), background-color 0.18s ease, color 0.18s ease, visibility 0.36s",
       }}
     >
       {/* Kinetic Video Stage */}
@@ -190,7 +195,9 @@ export function Preloader() {
         >
           <div className="relative aspect-[16/9] w-[min(88vw,720px)] overflow-hidden rounded-[18px] border border-black/[0.08] bg-[#0A0A0A] shadow-[0_28px_64px_-22px_rgba(10,10,10,0.32)]">
             <img
-              src="/media/preloader/billboard.webp"
+              src={started ? "/media/preloader/billboard.webp" : undefined}
+              decoding="async"
+              fetchPriority="low"
               alt="ART MEDIA Highway Billboard"
               className="h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
               style={{ transform: activeBeat === 1 ? "scale(1)" : "scale(1.08)" }}
@@ -216,7 +223,9 @@ export function Preloader() {
         >
           <div className="relative aspect-[16/9] w-[min(88vw,720px)] overflow-hidden rounded-[18px] border border-black/[0.08] bg-[#0A0A0A] shadow-[0_28px_64px_-22px_rgba(10,10,10,0.32)]">
             <img
-              src="/media/preloader/digital-board.webp"
+              src={started ? "/media/preloader/digital-board.webp" : undefined}
+              decoding="async"
+              fetchPriority="low"
               alt="ART MEDIA Digital Street Board"
               className="h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
               style={{ transform: activeBeat === 3 ? "scale(1)" : "scale(1.08)" }}
@@ -242,7 +251,9 @@ export function Preloader() {
         >
           <div className="relative aspect-[16/9] w-[min(88vw,720px)] overflow-hidden rounded-[18px] border border-black/[0.08] bg-[#0A0A0A] shadow-[0_28px_64px_-22px_rgba(10,10,10,0.32)]">
             <img
-              src="/media/preloader/metro-train.webp"
+              src={started ? "/media/preloader/metro-train.webp" : undefined}
+              decoding="async"
+              fetchPriority="low"
               alt="ART MEDIA Branded Metro Train"
               className="h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
               style={{ transform: activeBeat === 5 ? "scale(1)" : "scale(1.08)" }}

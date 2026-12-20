@@ -146,7 +146,7 @@ export function PortfolioGallery({ groups }: { groups: PortfolioGroup[] }) {
 
                     {/* Footer Row */}
                     <div className="flex flex-1 items-center justify-between gap-3 px-5 py-4">
-                      <h3 className="font-display min-w-0 truncate text-base font-bold tracking-tight text-[#0A0A0A] transition-colors group-hover:text-[#1668B2]">
+                      <h3 className="responsive-gallery-title font-display min-w-0 truncate text-base font-bold tracking-tight text-[#0A0A0A] transition-colors group-hover:text-[#1668B2]">
                         {group.name}
                       </h3>
 

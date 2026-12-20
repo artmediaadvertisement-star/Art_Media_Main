@@ -76,7 +76,7 @@ export const LayoutGrid = ({ cards }: { cards: LayoutGridCard[] }) => {
       <AnimatePresence>
         {selected && (
           <div
-            className="fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-8"
+            className="responsive-portfolio-overlay fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-8"
             role="dialog"
             aria-modal="true"
             aria-label={selected.title}
@@ -94,14 +94,14 @@ export const LayoutGrid = ({ cards }: { cards: LayoutGridCard[] }) => {
             {/* Expanded Card */}
             <motion.div
               layoutId={`portfolio-card-${selected.id}`}
-              className="relative z-10 flex max-h-[85vh] w-full max-w-4xl flex-col justify-end overflow-hidden rounded-3xl border border-white/15 bg-[#080D18] shadow-2xl"
+              className="responsive-portfolio-panel relative z-10 flex max-h-[85vh] w-full max-w-4xl flex-col justify-end overflow-hidden rounded-3xl border border-white/15 bg-[#080D18] shadow-2xl"
               style={{ minHeight: "min(560px, 78vh)" }}
             >
               <motion.img
                 layoutId={`portfolio-image-${selected.id}`}
                 src={selected.thumbnail}
                 alt={selected.imageAlt || selected.title}
-                className="absolute inset-0 h-full w-full object-cover object-center"
+                className="responsive-portfolio-photo absolute inset-0 h-full w-full object-cover object-center"
               />
 
               <button
@@ -117,7 +117,7 @@ export const LayoutGrid = ({ cards }: { cards: LayoutGridCard[] }) => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#080D18]/92 via-[#080D18]/40 to-transparent"
+                className="responsive-portfolio-scrim pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#080D18]/92 via-[#080D18]/40 to-transparent"
               />
 
               <motion.div
@@ -125,7 +125,7 @@ export const LayoutGrid = ({ cards }: { cards: LayoutGridCard[] }) => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 16 }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className="relative z-20 p-6 sm:p-8"
+                className="responsive-portfolio-caption relative z-20 p-6 sm:p-8"
               >
                 {selected.content}
               </motion.div>

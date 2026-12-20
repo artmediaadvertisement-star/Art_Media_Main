@@ -89,8 +89,17 @@ export function AboutPreviewSection() {
               defaultActive={3}
               hubTitle="360°"
               hubSubtitle="Hover to explore verticals"
-              className="mx-auto max-w-[490px]"
+              className="responsive-desktop-interaction mx-auto max-w-[490px]"
             />
+            <div className="responsive-touch-only responsive-touch-grid">
+              {verticalItems.map((item) => (
+                <article key={item.id}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
+                  <div><h3>{item.title}</h3><p>{item.description}</p></div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </div>

@@ -58,9 +58,29 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [hoveredSolutionIdx, setHoveredSolutionIdx] = useState<number>(0);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileExpanded, setMobileExpanded] = useState<string | null>("Our Solutions");
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
+  const [touchLayout, setTouchLayout] = useState(false);
+  const hideHeader = footerVisible && !touchLayout;
   const headerRef = useRef<HTMLElement>(null);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 1023px), (max-width: 1366px) and (pointer: coarse)");
+    const sync = () => {
+      setTouchLayout(query.matches);
+      if (!query.matches) setMobileOpen(false);
+    };
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    if (!mobileOpen || !touchLayout) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previous; };
+  }, [mobileOpen, touchLayout]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -82,7 +102,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
         setFooterVisible(isVisible);
         if (isVisible) {
           setOpenDropdown(null);
-          setMobileOpen(false);
+          if (!window.matchMedia("(max-width: 1023px), (max-width: 1366px) and (pointer: coarse)").matches) setMobileOpen(false);
         }
       },
       { rootMargin: "0px 0px -60px 0px", threshold: 0.01 }
@@ -149,12 +169,14 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
   return (
     <header
       ref={headerRef}
-      aria-hidden={footerVisible}
-      inert={footerVisible}
+      aria-hidden={hideHeader}
+      inert={hideHeader}
+      data-mobile-open={mobileOpen}
+      data-over-hero={overHero}
       style={{
         backgroundColor: `rgba(255, 255, 255, ${overHero ? HEADER_TOP_OPACITY : scrolled ? HEADER_SCROLLED_OPACITY : 0.93})`,
       }}
-      className={`fixed left-0 right-0 top-0 z-50 w-full transition-[background-color,backdrop-filter,box-shadow,opacity,translate] duration-300 motion-reduce:transition-none ${footerVisible
+      className={`responsive-site-header fixed left-0 right-0 top-0 z-50 w-full transition-[background-color,backdrop-filter,box-shadow,opacity,translate] duration-300 motion-reduce:transition-none ${hideHeader
         ? "pointer-events-none -translate-y-full opacity-0"
         : "translate-y-0 opacity-100"
         } ${scrolled
@@ -162,10 +184,11 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
           : "backdrop-blur-[2px] border-b border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_4px_24px_rgba(8,13,24,0.08)]"
         }`}
     >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:h-[84px] lg:px-8">
+      <div className="responsive-header-row mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:h-[84px] lg:px-8">
         <Link
           href="/"
           onClick={() => {
+            handleNavClick();
             if (window.location.pathname === "/") {
               window.scrollTo({ top: 0, behavior: "smooth" });
             }
@@ -186,7 +209,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
         {/* Desktop single-row navigation */}
         <nav
           aria-label="Main navigation"
-          className="hidden lg:flex lg:items-center lg:gap-1.5 xl:gap-4"
+          className="responsive-desktop-nav hidden lg:flex lg:items-center lg:gap-1.5 xl:gap-4"
         >
           {siteConfig.navItems.map((item) => {
             const hasChildren = Boolean(item.children && item.children.length > 0);
@@ -397,9 +420,10 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
         </nav>
 
         {/* Mobile menu trigger */}
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="responsive-mobile-toggle flex items-center gap-2 lg:hidden">
           <a
             href="/contact"
+            onClick={handleNavClick}
             className="rounded-full bg-[#1668B2] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#10518C]"
           >
             Inquire
@@ -419,7 +443,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
 
       {/* Mobile navigation drawer */}
       {mobileOpen ? (
-        <div className="max-h-[calc(100dvh-5rem)] animate-fade-up overflow-y-auto border-t border-white/40 bg-white/95 px-4 py-4 shadow-lg backdrop-blur-xl lg:hidden">
+        <div className="responsive-mobile-drawer max-h-[calc(100dvh-5rem)] animate-fade-up overflow-y-auto border-t border-white/40 bg-white/95 px-4 py-4 shadow-lg backdrop-blur-xl lg:hidden">
           <nav aria-label="Mobile navigation" className="space-y-1">
             {siteConfig.navItems.map((item) => {
               const hasChildren = Boolean(item.children && item.children.length > 0);

@@ -48,7 +48,7 @@ export function HeritageStatsSection() {
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const media = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 1023px), (max-width: 1366px) and (pointer: coarse)");
     const updateMedia = () => {
       setReducedMotion(media.matches);
       if (media.matches) setProgress(1);

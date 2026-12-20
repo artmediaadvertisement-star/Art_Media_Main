@@ -7,6 +7,49 @@ const playwright = process.env.PLAYWRIGHT_MODULE;
 if (!playwright) throw new Error('Set PLAYWRIGHT_MODULE to the Playwright module path.');
 const { chromium } = await import(pathToFileURL(playwright).href);
 
+test('responsive routes, short-screen menu and touch content', async () => {
+  const browser = await chromium.launch();
+  const routes = ['/', '/about', '/services', '/portfolio', '/awards-recognition', '/sponsored-events', '/csr', '/careers', '/blog', '/contact', '/privacy-policy', '/cookies-policy'];
+  const sizes = [
+    { width: 320, height: 568, hasTouch: true },
+    { width: 390, height: 844, hasTouch: true },
+    { width: 768, height: 1024, hasTouch: true },
+    { width: 1024, height: 768, hasTouch: true },
+    { width: 844, height: 390, hasTouch: true },
+    { width: 1440, height: 900, hasTouch: false },
+  ];
+  try {
+    await Promise.all(sizes.map(async ({width, height, hasTouch}) => {
+      const page = await browser.newPage({viewport: {width, height}, hasTouch, isMobile: hasTouch, reducedMotion: 'reduce'});
+      await page.addInitScript(() => localStorage.setItem('artmedia_cookie_consent_v2', 'essential'));
+      for (const route of routes) {
+        const response = await page.goto('http://localhost:3000' + route, {waitUntil: 'domcontentloaded'});
+        assert.ok(response?.ok(), route + ' HTTP error');
+        await page.getByRole('heading', {level: 1}).first().waitFor();
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), route + ' horizontal overflow at ' + width);
+        if (route === '/') {
+          const mobile = page.getByRole('button', {name: 'Open navigation menu'});
+          if (hasTouch) {
+            await mobile.click();
+            const nav = page.getByRole('navigation', {name: 'Mobile navigation'});
+            await nav.getByRole('link', {name: 'Contact Us', exact: true}).scrollIntoViewIfNeeded();
+            assert.ok(await nav.getByRole('link', {name: 'Contact Us', exact: true}).isVisible());
+            await page.getByRole('button', {name: 'Close navigation menu'}).click();
+            const question = page.locator('.responsive-faq summary').first();
+            await question.click();
+            assert.ok(await page.locator('.responsive-faq details[open]').first().isVisible());
+          } else {
+            await page.getByRole('navigation', {name: 'Main navigation'}).waitFor();
+            assert.equal(await page.locator('.responsive-faq').isVisible(), false);
+          }
+          if (process.env.REVIEW_SCREENSHOTS) await page.screenshot({path: join(process.env.REVIEW_SCREENSHOTS, 'responsive-' + width + 'x' + height + '.png')});
+        }
+      }
+      await page.close();
+    }));
+  } finally { await browser.close(); }
+});
+
 test('desktop services, mobile navigation and gallery controls', async () => {
   const browser = await chromium.launch();
   try {

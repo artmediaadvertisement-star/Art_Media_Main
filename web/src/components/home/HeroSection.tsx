@@ -8,10 +8,10 @@ export function HeroSection() {
   const video = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
     const player = video.current;
     const sync = () => {
-      if (motion.matches) player?.pause();
+      if (motion.matches || connection?.saveData || (window.matchMedia("(max-width: 639px)").matches && /^(slow-)?2g$/.test(connection?.effectiveType ?? ""))) player?.pause();
       else if (!connection?.saveData) void player?.play().catch(() => {});
     };
     const timer = window.setTimeout(sync, 250);
@@ -23,7 +23,7 @@ export function HeroSection() {
     <section
       id="top"
       aria-label="Art Media Ads Hero"
-      className="relative isolate flex h-[100svh] min-h-[640px] w-full items-end overflow-hidden bg-[#090D16]"
+      className="responsive-home-hero relative isolate flex h-[100svh] min-h-[640px] w-full items-end overflow-hidden bg-[#090D16]"
     >
       {/* Looping pure-media AV background (4K-sourced avartmedia.mp4, cropped H.264) */}
       <video
@@ -36,22 +36,23 @@ export function HeroSection() {
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover object-center"
       >
+        <source media="(max-width: 639px) and (orientation: portrait)" src="/media/hero-loop-mobile.mp4" type="video/mp4" />
         <source src={heroContent.videoLoopSrc} type="video/mp4" />
       </video>
 
       {/* Localized bottom-left contrast scrim only - keeps right & upper video 100% clear */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(9,13,22,0.78)_0%,rgba(9,13,22,0.38)_42%,transparent_72%)]"
+        className="responsive-home-scrim absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(9,13,22,0.78)_0%,rgba(9,13,22,0.38)_42%,transparent_72%)]"
       />
 
       {/* Foreground content lockup (bottom-left matching reference layout) */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col justify-end px-4 pb-12 pt-28 sm:px-6 sm:pb-16 lg:px-8 lg:pb-20">
+      <div className="responsive-hero-content relative z-10 mx-auto flex w-full max-w-7xl flex-col justify-end px-4 pb-12 pt-28 sm:px-6 sm:pb-16 lg:px-8 lg:pb-20">
         <div className="max-w-2xl animate-fade-up font-['General_Sans',sans-serif]">
           <h1 className="font-['Clash_Grotesk',sans-serif] text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[4rem]">
             {heroContent.headlinePrimary}
             <span className="mt-1 block">
-              <span className="font-['Clash_Grotesk',sans-serif] font-semibold text-[#1668B2] drop-shadow-[0_2px_14px_rgba(238,245,252,0.18)]">
+              <span className="responsive-hero-accent font-['Clash_Grotesk',sans-serif] font-semibold text-[#1668B2] drop-shadow-[0_2px_14px_rgba(238,245,252,0.18)]">
                 {heroContent.headlineAccent}
               </span>
             </span>

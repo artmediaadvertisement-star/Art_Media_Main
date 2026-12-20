@@ -52,7 +52,7 @@ export function HomePageClient() {
         <AboutPreviewSection />
         <section
           aria-labelledby="all-services-heading"
-          className="flex min-h-[calc(100svh-80px)] w-full flex-col justify-center bg-[#F6F8FB]/70 py-8 sm:py-10 lg:min-h-[calc(100svh-84px)] lg:py-6 xl:py-8"
+          className="responsive-services-section flex min-h-[calc(100svh-80px)] w-full flex-col justify-center bg-[#F6F8FB]/70 py-8 sm:py-10 lg:min-h-[calc(100svh-84px)] lg:py-6 xl:py-8"
         >
           <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeading
@@ -65,7 +65,7 @@ export function HomePageClient() {
 
             <HoverSlider
               slideCount={serviceSlides.length}
-              className="mt-7 grid items-center gap-6 sm:mt-8 sm:gap-8 lg:mt-6 lg:grid-cols-12 lg:gap-10 xl:mt-10"
+              className="responsive-desktop-interaction mt-7 grid items-center gap-6 sm:mt-8 sm:gap-8 lg:mt-6 lg:grid-cols-12 lg:gap-10 xl:mt-10"
             >
               <div className="flex flex-col space-y-3 sm:space-y-4 lg:col-span-7 lg:space-y-3.5 xl:space-y-4">
                 {serviceSlides.map((slide, index) => (
@@ -94,6 +94,15 @@ export function HomePageClient() {
                 ))}
               </HoverSliderImageWrap>
             </HoverSlider>
+            <div className="responsive-touch-only responsive-touch-grid mt-7">
+              {serviceSlides.map((slide) => (
+                <Link key={slide.id} href="/services">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={slide.imageUrl.endsWith(".mp4") ? "/media/verticals/vertical-digital.webp" : slide.imageUrl} alt="" loading="lazy" decoding="async" />
+                  <div><h3>{slide.title}</h3></div>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
         <ClientsMarqueeSection />

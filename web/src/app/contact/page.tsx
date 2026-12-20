@@ -52,7 +52,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
       <link rel="dns-prefetch" href="https://www.google.com" />
       <link rel="dns-prefetch" href="https://maps.gstatic.com" />
 
-      <header className="relative flex min-h-[420px] w-full items-center overflow-hidden border-b border-[#CDDFED] bg-[#EAF3FB] pt-24 pb-16 sm:min-h-[480px] lg:min-h-[560px]">
+      <header className="responsive-inner-hero relative flex min-h-[420px] w-full items-center overflow-hidden border-b border-[#CDDFED] bg-[#EAF3FB] pt-24 pb-16 sm:min-h-[480px] lg:min-h-[560px]">
         <Image
           src="/media/contact-hero.webp"
           alt="Mumbai coastal skyline and outdoor billboard"
@@ -63,7 +63,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#EAF3FB]/92 via-[#EAF3FB]/55 to-transparent"
+          className="responsive-light-scrim pointer-events-none absolute inset-0 bg-gradient-to-r from-[#EAF3FB]/92 via-[#EAF3FB]/55 to-transparent"
         />
         <div className="relative z-10 w-full px-6 py-10 sm:px-10 lg:px-16 xl:px-20">
           <nav aria-label="Breadcrumb" className="font-sans text-xs font-medium text-[#385369]">

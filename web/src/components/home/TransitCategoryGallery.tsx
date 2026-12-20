@@ -120,11 +120,11 @@ export function TransitCategoryGallery({
           role="dialog"
           aria-modal="true"
           aria-label={`${activeCategory.title} gallery`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#07121d]/90 p-4 backdrop-blur-sm sm:p-6"
+          className="responsive-gallery-overlay fixed inset-0 z-50 flex items-center justify-center bg-[#07121d]/90 p-4 backdrop-blur-sm sm:p-6"
           onClick={closeGallery}
         >
           <div
-            className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+            className="responsive-gallery-panel relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
@@ -149,7 +149,7 @@ export function TransitCategoryGallery({
             </div>
 
             {/* Active Image */}
-            <div className="relative flex min-h-[260px] flex-1 items-center justify-center bg-[#0b1623] p-3 sm:p-5">
+            <div className="responsive-gallery-image relative flex min-h-[260px] flex-1 items-center justify-center bg-[#0b1623] p-3 sm:p-5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={currentPhoto.imageSrc}

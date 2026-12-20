@@ -45,7 +45,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+      className="responsive-modal fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
@@ -56,7 +56,7 @@ export function Modal({
         aria-hidden="true"
       />
       <div
-        className={`relative z-10 w-full ${maxWidthClass} overflow-hidden rounded-2xl border shadow-2xl ${
+        className={`responsive-modal-panel relative z-10 w-full ${maxWidthClass} overflow-hidden rounded-2xl border shadow-2xl ${
           darkSurface
             ? "border-white/15 bg-[#080D18] text-white"
             : "border-slate-200 bg-white text-[#0A0A0A]"
@@ -94,7 +94,7 @@ export function Modal({
             <X className="h-4 w-4" />
           </button>
         </div>
-        <div className="max-h-[82vh] overflow-y-auto p-5 sm:p-6">{children}</div>
+        <div className="responsive-modal-body max-h-[82vh] overflow-y-auto p-5 sm:p-6">{children}</div>
       </div>
     </div>
   );

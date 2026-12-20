@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
 import "./editorial.css";
+import "./responsive.css";
 import {VisitCounter} from "@/components/layout/VisitCounter";
 import { PostHogAnalytics } from "@/components/layout/PostHogAnalytics";
 import { SiteHeader } from "@/components/layout/SiteHeader";

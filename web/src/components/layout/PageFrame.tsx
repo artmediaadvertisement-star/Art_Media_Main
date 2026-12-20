@@ -8,7 +8,7 @@ export function PageFrame({ title, intro, children, parent, heroImageSrc, heroTh
     {heroImageSrc && <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={heroImageSrc} alt="" className={isLightHero ? "pointer-events-none absolute inset-0 h-full w-full object-cover object-right" : "pointer-events-none absolute inset-0 h-full w-full object-contain object-right"} />
-      <div aria-hidden="true" className={isLightHero ? "pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/75 to-transparent sm:via-white/60" : "pointer-events-none absolute inset-0 bg-gradient-to-r from-[#080D18]/85 via-[#080D18]/55 to-transparent"} />
+      <div aria-hidden="true" className={isLightHero ? "responsive-light-scrim pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/75 to-transparent sm:via-white/60" : "responsive-dark-scrim pointer-events-none absolute inset-0 bg-gradient-to-r from-[#080D18]/85 via-[#080D18]/55 to-transparent"} />
     </>}
     <div className={heroImageSrc ? "page-width relative z-10 w-full" : "page-width"}>
     <nav aria-label="Breadcrumb" className={isDarkHero ? "!text-slate-200 [&_a]:!text-white" : undefined}><Link href="/">Home</Link><span> / </span>{parent && <><Link href={parent.href}>{parent.label}</Link><span> / </span></>}{title}</nav>

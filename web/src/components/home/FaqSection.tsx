@@ -62,8 +62,16 @@ export function FaqSection() {
         />
       </div>
 
-      <div className="mt-10 w-full">
+      <div className="responsive-desktop-interaction mt-10 w-full">
         <HoverRevealCards items={faqCards} cardClassName="h-96" />
+      </div>
+      <div className="responsive-touch-only responsive-faq mx-auto mt-8 max-w-3xl px-4 sm:px-6">
+        {faqItems.map((item) => (
+          <details key={item.id}>
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
       </div>
     </section>
   );

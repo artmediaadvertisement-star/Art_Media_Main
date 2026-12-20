@@ -46,7 +46,7 @@ export function FloatingActions() {
       {cookieStatus === "unknown" ? (
         <aside
           aria-label="Cookie consent"
-          className="fixed bottom-4 left-4 right-4 z-40 max-w-md rounded-2xl border border-slate-200 bg-white p-4 shadow-xl sm:bottom-6 sm:left-6 sm:right-auto"
+          className="responsive-cookie-banner fixed bottom-4 left-4 right-4 z-40 max-w-md rounded-2xl border border-slate-200 bg-white p-4 shadow-xl sm:bottom-6 sm:left-6 sm:right-auto"
         >
           <div className="flex items-start gap-3">
             <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EEF5FC] text-[#1668B2]">
@@ -83,7 +83,7 @@ export function FloatingActions() {
       ) : null}
 
       {showWhatsApp && (
-        <div className="fixed bottom-20 right-5 z-40 sm:right-6">
+        <div data-cookie-pending={cookieStatus === "unknown"} className="responsive-quick-actions fixed bottom-20 right-5 z-40 sm:right-6">
           <FloatingButton
             triggerContent={
               <button

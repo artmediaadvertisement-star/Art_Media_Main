@@ -285,7 +285,7 @@ export default function ProjectsPage() {
         href="https://api-staging-a0654c4b.up.railway.app"
       />
       {/* Dark Times Square-Style Curved Billboard Hero */}
-      <header className="relative flex min-h-[460px] w-full items-center overflow-hidden bg-[#080D18] pt-28 pb-16 sm:min-h-[520px] lg:min-h-[580px]">
+      <header className="responsive-inner-hero relative flex min-h-[460px] w-full items-center overflow-hidden bg-[#080D18] pt-28 pb-16 sm:min-h-[520px] lg:min-h-[580px]">
         <Image
           src="/media/portfolio-hero.webp"
           alt="Curved illuminated digital billboard plaza showcasing Art Media Ads"
@@ -296,7 +296,7 @@ export default function ProjectsPage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#080D18]/95 via-[#080D18]/58 via-42% to-transparent"
+          className="responsive-dark-scrim pointer-events-none absolute inset-0 bg-gradient-to-r from-[#080D18]/95 via-[#080D18]/58 via-42% to-transparent"
         />
         <div
           aria-hidden="true"

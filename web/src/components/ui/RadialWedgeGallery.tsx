@@ -475,6 +475,7 @@ export function RadialWedgeGallery({
                         pictures.current[index] = node;
                       }}
                       src={entry.src}
+                      loading="lazy"
                       alt={entry.alt ?? entry.title}
                       draggable={false}
                       decoding="sync"
@@ -569,6 +570,8 @@ export function RadialWedgeGallery({
             >
               <img
                 src={item.src}
+                loading="lazy"
+                decoding="async"
                 alt={item.alt ?? item.title}
                 draggable={false}
                 className="h-full w-full object-contain bg-white"

@@ -126,7 +126,7 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
   return (
     <footer
       id="footer"
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-white text-[#0A0A0A]"
+      className="responsive-footer relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-white text-[#0A0A0A]"
     >
       {/* Bottom-anchored Mumbai skyline & Bandra-Worli Sea Link preserving full width */}
       <div
@@ -144,7 +144,7 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
       </div>
 
       {/* Main 5-column footer grid centered above the skyline */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-6 pb-40 pt-10 sm:px-8 sm:pb-48 lg:px-14 lg:pb-56 lg:pt-12">
+      <div className="responsive-footer-body relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-6 pb-40 pt-10 sm:px-8 sm:pb-48 lg:px-14 lg:pb-56 lg:pt-12">
         <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.2fr_1fr_0.8fr_1.15fr_0.9fr] lg:gap-8">
           {/* Column 1: Brand Identity */}
           <div className="space-y-4">

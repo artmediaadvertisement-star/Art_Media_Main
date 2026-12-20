@@ -30,12 +30,12 @@ const serviceSlides = [
   {
     id: "digital-marketing",
     title: "Digital Marketing",
-    imageUrl: "/media/verticals/vertical-digital.webp",
+    imageUrl: "/media/verticals/digital-marketing.mp4",
   },
   {
     id: "events-experiences",
     title: "Events & Activations",
-    imageUrl: "/media/verticals/vertical-events.jpg",
+    imageUrl: "/media/verticals/events-activations.webp",
   },
   {
     id: "entertainment-media",
@@ -83,17 +83,16 @@ export function HomePageClient() {
 
               <HoverSliderImageWrap className="mx-auto aspect-[7/5] w-full max-w-[490px] overflow-hidden rounded-2xl bg-[#F6F8FB] lg:col-span-5 lg:mx-0 lg:justify-self-end">
                 {serviceSlides.map((slide, index) => (
-                  <div key={slide.id} className="size-full bg-[#F6F8FB]">
-                    <HoverSliderImage
-                      index={index}
-                      imageUrl={slide.imageUrl}
-                      src={slide.imageUrl}
-                      alt={slide.title}
-                      className="size-full object-contain"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
+                  <HoverSliderImage
+                    key={slide.id}
+                    index={index}
+                    imageUrl={slide.imageUrl}
+                    src={slide.imageUrl}
+                    alt={slide.title}
+                    className="size-full object-contain"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 ))}
               </HoverSliderImageWrap>
             </HoverSlider>

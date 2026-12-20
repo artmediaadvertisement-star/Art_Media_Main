@@ -7,9 +7,13 @@ export function publicApiOrigin():string{
 }
 export async function publicData<T>(path:string):Promise<T|null>{
  const base=process.env.API_BASE_URL||process.env.NEXT_PUBLIC_API_BASE_URL||(process.env.NODE_ENV==="development"?"http://localhost:4000":"");
- if(!base)throw new Error("The content service is unavailable.");
- const response=await fetch(base.replace(/\/$/,"")+path,{cache:"no-store",signal:AbortSignal.timeout(6500)});
- if(response.status===404)return null;
- if(!response.ok)throw new Error("The content service is unavailable.");
- return response.json() as Promise<T>;
+ if(!base)return null;
+ try{
+  const response=await fetch(base.replace(/\/$/,"")+path,{cache:"no-store",signal:AbortSignal.timeout(6500)});
+  if(response.status===404)return null;
+  if(!response.ok)return null;
+  return response.json() as Promise<T>;
+ }catch{
+  return null;
+ }
 }

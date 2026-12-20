@@ -180,7 +180,7 @@ export const HoverSliderImageWrap = React.forwardRef<
     <div
       ref={ref}
       className={cn(
-        "grid overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-lg [&>*]:col-start-1 [&>*]:col-end-1 [&>*]:row-start-1 [&>*]:row-end-1 [&>*]:size-full",
+        "relative overflow-hidden rounded-2xl border border-slate-200/80 bg-[#F6F8FB] shadow-lg [&>*]:absolute [&>*]:inset-0 [&>*]:size-full",
         className,
       )}
       {...props}
@@ -201,24 +201,47 @@ export const HoverSliderImage = React.forwardRef<
 >(({ index, imageUrl, src, alt, className, style, ...props }, ref) => {
   const { activeSlide } = useHoverSliderContext();
   const isVisible = activeSlide === index;
+  const mediaSrc = src ?? imageUrl;
+  const isVideo =
+    typeof mediaSrc === "string" && /\.(mp4|webm|ogg)(\?.*)?$/i.test(mediaSrc);
+
+  const sharedClassName = cn(
+    "block size-full object-contain transition-[clip-path] duration-700 ease-[cubic-bezier(0.33,1,0.68,1)]",
+    className,
+  );
+  const sharedStyle: React.CSSProperties = {
+    zIndex: isVisible ? 1 : 0,
+    clipPath: isVisible
+      ? "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)"
+      : "polygon(0% 0%, 100% 0%, 100% 0%, 0% 0px)",
+    ...style,
+  };
+
+  if (isVideo) {
+    return (
+      <video
+        src={mediaSrc}
+        aria-label={alt}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        className={sharedClassName}
+        style={sharedStyle}
+      />
+    );
+  }
 
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       ref={ref}
-      src={src ?? imageUrl}
+      src={mediaSrc}
       alt={alt}
       draggable={false}
-      className={cn(
-        "inline-block size-full object-contain align-middle transition-[clip-path] duration-700 ease-[cubic-bezier(0.33,1,0.68,1)]",
-        className,
-      )}
-      style={{
-        clipPath: isVisible
-          ? "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)"
-          : "polygon(0% 0%, 100% 0%, 100% 0%, 0% 0px)",
-        ...style,
-      }}
+      className={sharedClassName}
+      style={sharedStyle}
       {...props}
     />
   );

@@ -5,6 +5,7 @@ import { listCalBookings } from '../api/dist/calBookings.js';
 const api=process.env.API_BASE_URL;
 if(!api || !['localhost','127.0.0.1'].includes(new URL(api).hostname))throw new Error('Use the isolated local test API.');
 const web='http://127.0.0.1:3000';
+
 function call(path,method='GET',body,token){
  return fetch(api+'/api'+path,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});
 }
@@ -55,7 +56,10 @@ test('campaign and meeting requests persist once, and hiring uses the published 
  assert.equal((await call(appPath,'DELETE',undefined,token)).status,204);
  assert.equal((await call(cvPath,'GET',undefined,token)).status,404);
  assert.ok(!(await (await call('/admin/website/applications','GET',undefined,token)).json()).records.some(r=>r.id===application.requestId));
- assert.equal((await call('/admin/website/leads/'+body.requestId,'DELETE',undefined,token)).status,204);
+ const deleteLead={...body,requestId:crypto.randomUUID()};
+ assert.equal((await call('/contact','POST',deleteLead)).status,201);
+ assert.equal((await call('/admin/website/leads/'+deleteLead.requestId,'DELETE',undefined,token)).status,204);
+ assert.ok(!(await (await call('/admin/website/leads','GET',undefined,token)).json()).records.some(r=>r.id===deleteLead.requestId));
 });
 
 test('public blog reflects publishing and admin sees consented page counts', async () => {

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
-import { PageFrame, CampaignLink } from "@/components/layout/PageFrame";
+import { PageFrame } from "@/components/layout/PageFrame";
+import { ArrowFillButton } from "@/components/ui/ArrowFillButton";
 import { Gallery } from "@/components/home/Gallery";
 import { PlacementCards } from "@/components/home/PlacementCards";
 import { services } from "@/data/catalogue";
@@ -32,9 +32,20 @@ export default async function Page({ params }: Props) {
           <p>{item.formats}.</p>
           <h2 className="mt-8">Planning your campaign</h2>
           <p>{item.planning} Our team will confirm the applicable market, timing and availability with you.</p>
-          <div className="link-row">
-            <CampaignLink service={item.title} />
-            <Link href="/portfolio">View portfolio</Link>
+          <div className="mt-6">
+            <ArrowFillButton
+              btnText="Plan a campaign"
+              href={`/contact?service=${encodeURIComponent(item.title)}`}
+              bgColor="#EEF5FC"
+              borderColor="#1668B2"
+              textColor="#10518C"
+              fillBgColor="#1668B2"
+              fillTextColor="#FFFFFF"
+              hoverFillBgColor="#10518C"
+              hoverFillTextColor="#FFFFFF"
+              arrowColor="#FFFFFF"
+              hoverArrowColor="#FFFFFF"
+            />
           </div>
         </div>
         {cover ? (

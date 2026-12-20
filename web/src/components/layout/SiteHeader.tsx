@@ -254,9 +254,6 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
                         {/* Left stack of solution options */}
                         <ul className="flex flex-col justify-between gap-1">
                           {item.children.map((child, idx) => {
-                            const IconComponent = child.verticalId
-                              ? verticalIcons[child.verticalId]
-                              : Layers;
                             const isHovered = hoveredSolutionIdx === idx;
 
                             return (
@@ -271,21 +268,12 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
                                     }
                                     setOpenDropdown(null);
                                   }}
-                                  className={`group flex items-start gap-3 rounded-xl border p-3 transition-colors ${
+                                  className={`group flex items-start rounded-xl border p-3 transition-colors ${
                                     isHovered
                                       ? "border-[#1668B2]/25 bg-[#EEF5FC]"
                                       : "border-transparent hover:bg-[#EEF5FC]/70"
                                   }`}
                                 >
-                                  <span
-                                    className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
-                                      isHovered
-                                        ? "bg-[#1668B2] text-white"
-                                        : "bg-[#EEF5FC] text-[#1668B2]"
-                                    }`}
-                                  >
-                                    <IconComponent className="h-4 w-4" aria-hidden="true" />
-                                  </span>
                                   <span className="min-w-0">
                                     <span
                                       className={`flex items-center gap-2 text-sm font-bold leading-snug ${

@@ -28,6 +28,7 @@
   --font-display: 'Clash Grotesk', system-ui, sans-serif;
   --font-serif-accent: 'Clash Grotesk', system-ui, sans-serif;
   --font-sans: 'General Sans', system-ui, sans-serif;
+  --font-mono: 'General Sans', system-ui, sans-serif;
 }
 
 @layer base {

@@ -71,13 +71,13 @@ All UI work across `web/` and `admin/` must stay consistent with the official **
 - **Muted Meta Text:** `#6B7280`
 - **Subtle Border:** `#E5E7EB`
 
-### Typography
-- **Main Website (`web/`):**
-  - Display / Headlines: **`Syne`** (700, 800)
-  - Editorial Italic Accent Words (e.g., *Unmissable.* in `#1668B2`): **`Instrument Serif`** (Italic 400)
-  - Body & UI: **`Manrope`** (400, 500, 600, 700)
+### Typography (Strict Site-Wide Rule)
+- **Main Website (`web/`) — use ONLY these 2 fonts (loaded via Fontshare in `web/src/app/globals.css`):**
+  - Display / Headlines / Accent Text: **`Clash Grotesk`** (400, 500, 600, 700 — `--font-display`, `--font-serif-accent`, `.font-display`, `.font-serif-accent`)
+  - Body, UI & Mono: **`General Sans`** (400, 500, 600, 700 — `--font-sans`, `--font-mono`, `body`)
+  - **Do NOT use `Syne`, `Manrope`, `Instrument Serif`, `Arial`, `Georgia`, or any other font anywhere in `web/`.**
 - **Admin Panel (`admin/`):**
-  - Wrap root app in Ant Design `<ConfigProvider>` with `token.colorPrimary = '#1668B2'`, `token.borderRadius = 10`, and `token.fontFamily = "'Manrope', 'Inter', sans-serif"`.
+  - Wrap root app in Ant Design `<ConfigProvider>` with `token.colorPrimary = '#1668B2'`, `token.borderRadius = 10`, and `token.fontFamily = "'General Sans', system-ui, sans-serif"`.
 
 ### Signature Brand UI Elements (`web/`)
 - **Preloader:** Kinetic word-and-visual video-style preloader on `#FFFFFF` (`MAKE` → Billboard → `YOUR` → Digital Board → `BRAND` [blue beat] → Metro Train → `STAND OUT.` → official logo lock-in → upward curtain reveal). Show once per session (`sessionStorage`) so repeat navigation stays instant.

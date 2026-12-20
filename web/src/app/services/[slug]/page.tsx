@@ -51,7 +51,7 @@ export default async function Page({ params }: Props) {
         {cover ? (
           <img className="feature-photo" src={cover.imageSrc} alt={cover.imageAlt} />
         ) : ["Outdoor", "Transit"].includes(item.group) && (
-          <img className="feature-photo" src={"/media/" + item.image + ".jpg"} alt="Illustrative placement from the Art Media network" />
+          <img className="feature-photo" src={"/media/" + item.image + ".webp"} alt="Illustrative placement from the Art Media network" />
         )}
       </section>
       {photos.length > 0 && (

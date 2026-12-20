@@ -17,8 +17,8 @@ export const heroContent: HeroContent = {
     "Over 25 years of trusted media ownership and pan-India execution across Outdoor (OOH), Indoor Media, Digital Marketing, and Events & Entertainment.",
   ctaLabel: "View Our Projects",
   ctaHref: "#media-formats",
-  videoLoopSrc: "/media/hero-loop-optimized.mp4",
-  posterSrc: "/media/hero-poster.jpg",
+  videoLoopSrc: "/media/hero-loop.mp4",
+  posterSrc: "/media/hero-poster.webp",
 };
 
 export const heritageStats: StatItem[] = [
@@ -34,7 +34,7 @@ export const heritageStats: StatItem[] = [
   },
   {
     value: "4 Verticals",
-    label: "360� Agency Scope",
+    label: "360° Agency Scope",
     detail: "Outdoor, Indoor, Digital Marketing, and Events & Entertainment.",
   },
   {
@@ -62,7 +62,7 @@ export const solutionVerticals: SolutionVertical[] = [
       "Mobile Fleet Branding",
     ],
     idealFor: "High-reach brand launches, regional saturation & sustained recall",
-    imageSrc: "/media/ooh-hoardings.jpg",
+    imageSrc: "/media/ooh-hoardings.webp",
     imageAlt: "Highway hoarding displaying Art Media branding over heavy traffic",
   },
   {
@@ -80,7 +80,7 @@ export const solutionVerticals: SolutionVertical[] = [
       "Point-of-Presence Branding",
     ],
     idealFor: "Contextual brand storytelling & high-dwell consumer touchpoints",
-    imageSrc: "/media/ooh-train-media.jpg",
+    imageSrc: "/media/ooh-train-media.webp",
     imageAlt: "Illuminated station display beside commuter rail platform",
   },
   {
@@ -125,7 +125,7 @@ export const mediaFormats: MediaFormatItem[] = [
     categoryLabel: "Roadside & Highway",
     summary:
       "Large-format skyline structures positioned along primary expressways and dense commercial intersections for continuous visibility.",
-    imageSrc: "/media/ooh-hoardings.jpg",
+    imageSrc: "/media/ooh-hoardings.webp",
     imageAlt: "Art Media large-format highway hoarding over multi-lane traffic",
     highlights: ["Expressway Visibility", "High Daily Impressions", "Pan-India Rollout"],
   },
@@ -136,7 +136,7 @@ export const mediaFormats: MediaFormatItem[] = [
     categoryLabel: "Roadside & Highway",
     summary:
       "Spanning overhead structures across major carriageways delivering unavoidable head-on exposure to fast-moving traffic.",
-    imageSrc: "/media/ooh-gantries.jpg",
+    imageSrc: "/media/ooh-gantries.webp",
     imageAlt: "Art Media overhead bridge gantry spanning an urban highway",
     highlights: ["Head-On Sightlines", "Zero Clutter Framing", "Corridor Dominance"],
   },
@@ -147,7 +147,7 @@ export const mediaFormats: MediaFormatItem[] = [
     categoryLabel: "Transit & Commuter",
     summary:
       "Eye-level illuminated panels integrated into busy public transit stops, reaching waiting commuters, pedestrians, and passing motorists.",
-    imageSrc: "/media/ooh-bus-shelter.jpg",
+    imageSrc: "/media/ooh-bus-shelter.webp",
     imageAlt: "Art Media three-bay bus shelter advertising panels",
     highlights: ["Eye-Level Dwell Time", "Pedestrian & Traffic Reach", "Backlit Clarity"],
   },
@@ -158,7 +158,7 @@ export const mediaFormats: MediaFormatItem[] = [
     categoryLabel: "Street Furniture",
     summary:
       "Repetitive sequential street-light kiosks along landmark avenues and civic corridors that reinforce campaign frequency.",
-    imageSrc: "/media/ooh-pole-kiosks.jpg",
+    imageSrc: "/media/ooh-pole-kiosks.webp",
     imageAlt: "Sequential Art Media pole kiosks along a Mumbai heritage boulevard",
     highlights: ["Sequential Frequency", "Landmark Corridors", "Directional Precision"],
   },
@@ -169,7 +169,7 @@ export const mediaFormats: MediaFormatItem[] = [
     categoryLabel: "Transit & Commuter",
     summary:
       "High-frequency station platform panels and commuter rail placements engaging daily working audiences across metropolitan networks.",
-    imageSrc: "/media/ooh-train-media.jpg",
+    imageSrc: "/media/ooh-train-media.webp",
     imageAlt: "Art Media station display board adjacent to commuter train",
     highlights: ["Daily Repeat Audience", "Metropolitan Density", "Platform & Transit Reach"],
   },
@@ -207,7 +207,7 @@ export const corporatePillars: CorporatePillarItem[] = [
     title: "Awards & Recognitions",
     description:
       "Our dedicated Awards & Recognitions showcase is structured for verified industry honours and leadership milestones.",
-    statusNote: "Verified honours archive - Phase 8 page",
+    statusNote: "Verified honours archive — Phase 8 page",
     href: "#contact",
     ctaLabel: "Request Credentials Deck",
   },
@@ -217,7 +217,7 @@ export const corporatePillars: CorporatePillarItem[] = [
     title: "Sponsored Events & CSR",
     description:
       "Connecting brands with cultural events alongside Art Media's corporate social responsibility initiatives across communities.",
-    statusNote: "Event sponsorships & CSR - Phase 8 pages",
+    statusNote: "Event sponsorships & CSR — Phase 8 pages",
     href: "#contact",
     ctaLabel: "Discuss Sponsorships",
   },
@@ -227,7 +227,7 @@ export const corporatePillars: CorporatePillarItem[] = [
     title: "Careers & Insights",
     description:
       "Explore opportunities with our Mumbai media teams and read upcoming agency perspectives on OOH and integrated marketing.",
-    statusNote: "Openings & editorial insights - Phase 8 pages",
+    statusNote: "Openings & editorial insights — Phase 8 pages",
     href: "#contact",
     ctaLabel: "Connect With Our Team",
   },
@@ -246,7 +246,7 @@ export const faqItems: FaqItem[] = [
     id: "verticals",
     question: "What advertising verticals does Art Media Ads (P) Limited offer?",
     answer:
-      "Art Media operates across four primary verticals: Outdoor Advertising (OOH), Indoor Advertising, Digital Marketing, and Events & Entertainment-allowing brands to run focused OOH bursts or integrated 360-degree campaigns through a single partner.",
+      "Art Media operates across four primary verticals: Outdoor Advertising (OOH), Indoor Advertising, Digital Marketing, and Events & Entertainment—allowing brands to run focused OOH bursts or integrated 360-degree campaigns through a single partner.",
   },
   {
     id: "pan-india",
@@ -276,6 +276,6 @@ export const faqItems: FaqItem[] = [
     id: "planning",
     question: "How early should we plan and book an advertising campaign?",
     answer:
-      "We recommend initiating planning 2 to 4 weeks ahead of your target launch date-especially for peak festive windows or high-demand arterial hoardings-to lock in prime inventory.",
+      "We recommend initiating planning 2 to 4 weeks ahead of your target launch date—especially for peak festive windows or high-demand arterial hoardings—to lock in prime inventory.",
   },
 ];

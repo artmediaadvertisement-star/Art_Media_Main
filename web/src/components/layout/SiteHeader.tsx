@@ -311,9 +311,9 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
                                 }
                                 setOpenDropdown(null);
                               }}
-                              className="group flex flex-col justify-between rounded-xl border border-[#4B5563]/15 bg-[#F6F8FB] p-3 transition-colors hover:border-[#1668B2]/35"
+                              className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#1668B2]/15 bg-gradient-to-b from-[#F6F8FB] to-[#EEF5FC]/70 p-2.5 shadow-sm transition-all duration-300 hover:border-[#1668B2]/35 hover:shadow-md"
                             >
-                              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#090D16]">
+                              <div className="relative min-h-[280px] w-full flex-1 overflow-hidden rounded-lg bg-[#090D16]">
                                 {item.children.map((previewItem, idx) =>
                                   previewItem.previewSrc ? (
                                     <Image
@@ -321,32 +321,35 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
                                       src={previewItem.previewSrc}
                                       alt={previewItem.previewAlt ?? previewItem.label}
                                       fill
-                                      className={`object-cover transition-opacity duration-300 ${
+                                      sizes="320px"
+                                      className={`object-cover transition-all duration-500 ${
                                         hoveredSolutionIdx === idx
-                                          ? "opacity-100"
-                                          : "opacity-0"
+                                          ? "scale-100 opacity-100 group-hover:scale-[1.03]"
+                                          : "scale-105 opacity-0"
                                       }`}
                                     />
                                   ) : null
                                 )}
                                 <div
                                   aria-hidden="true"
-                                  className="absolute inset-0 bg-gradient-to-t from-[#090D16]/65 via-transparent to-transparent"
+                                  className="absolute inset-0 bg-gradient-to-t from-[#081322]/75 via-[#081322]/15 to-transparent"
                                 />
-                                <span className="absolute bottom-2.5 left-3 rounded-full bg-[#090D16]/75 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#EEF5FC]">
+                                <span className="absolute bottom-3 left-3 rounded-full border border-white/20 bg-[#081322]/65 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm">
                                   {activeChild.badge ?? "Art Media Vertical"}
                                 </span>
                               </div>
 
-                              <div className="mt-3 space-y-1 px-0.5">
+                              <div className="mt-3 space-y-1.5 px-1 pb-1">
                                 <div className="flex items-center justify-between gap-2">
-                                  <span className="font-display text-sm font-bold text-[#0A0A0A] group-hover:text-[#1668B2]">
+                                  <span className="font-display text-[15px] font-bold tracking-tight text-[#081A2E] transition-colors group-hover:text-[#1668B2]">
                                     {activeChild.label}
                                   </span>
-                                  <ArrowRight
-                                    className="h-3.5 w-3.5 shrink-0 text-[#1668B2] transition-transform group-hover:translate-x-0.5"
-                                    aria-hidden="true"
-                                  />
+                                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-[#1668B2] shadow-sm ring-1 ring-[#1668B2]/15 transition-all duration-200 group-hover:bg-[#1668B2] group-hover:text-white">
+                                    <ArrowRight
+                                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                                      aria-hidden="true"
+                                    />
+                                  </span>
                                 </div>
                                 <p className="line-clamp-2 text-xs leading-relaxed text-[#4B5563]">
                                   {activeChild.previewCaption ?? activeChild.description}

@@ -2,7 +2,7 @@ import { PageFrame } from "@/components/layout/PageFrame";
 import Link from "next/link";
 import { ArrowRight, Monitor, ShoppingBag, Star, TrendingUp } from "lucide-react";
 
-export const metadata = { title: "About Art Media", description: "A Mumbai media owner and advertising agency, founded by Sunil Sethi in 1997.", alternates:{canonical:"/about"} };
+export const metadata = { title: "About Art Media", description: "A Mumbai media owner and advertising agency, founded by Sunil Sethi in 1997", alternates:{canonical:"/about"} };
 
 const journeyItems = [
   { label: "1997", description: "The beginning – founded in Mumbai." },
@@ -13,13 +13,13 @@ const journeyItems = [
 const capabilityCards = [
   {
     title: "Outdoor\nAdvertising\n(OOH)",
-    image: "/media/ooh-hoardings.jpg",
+    image: "/media/ooh-hoardings.webp",
     href: "/services",
     icon: Monitor,
   },
   {
     title: "Indoor\nAdvertising",
-    image: "/media/verticals/vertical-transit.jpg",
+    image: "/media/verticals/vertical-transit.webp",
     href: "/services",
     icon: ShoppingBag,
   },
@@ -37,11 +37,11 @@ const capabilityCards = [
   },
 ];
 
-export default function Page(){return <PageFrame title="About Art Media" intro="A Mumbai media owner and advertising agency, founded by Sunil Sethi in 1997." heroImageSrc="/media/about-banner.jpg" heroTheme="light">
+export default function Page(){return <PageFrame title="About Art Media" intro="A Mumbai media owner and advertising agency, founded by Sunil Sethi in 1997" heroImageSrc="/media/about-banner.webp" heroTheme="light">
   <div className="relative -mt-8 -mb-16 ml-[calc(50%-50vw)] w-screen overflow-hidden bg-white min-[701px]:-mt-12 min-[701px]:-mb-20">
     {/* Single continuous page background */}
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src="/media/founder-bg.jpg" alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right" />
+    <img src="/media/founder-bg.webp" alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right" />
     <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-white" />
 
     <section className="relative z-10 py-12 sm:py-16 lg:py-20">
@@ -53,7 +53,7 @@ export default function Page(){return <PageFrame title="About Art Media" intro="
         </div>
         <h2 className="mt-4 font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-[#081A2E] sm:text-5xl lg:text-[3.5rem]">
           A vision that
-          <span className="block italic text-[#1469b3]">began in 1997.</span>
+          <span className="block italic text-[#1469b3]">began in 1997</span>
         </h2>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-[#102638]/90 sm:text-lg lg:text-[1.15rem]">
           Mr Sunil Sethi is the Founder and Director of Art Media Advertising Pvt Ltd, established in 1997, and has guided the company&apos;s growth in outdoor and digital advertising. Beyond business, he is also a Trustee of PARI Foundation Trust, committed to social welfare and community development.
@@ -67,7 +67,7 @@ export default function Page(){return <PageFrame title="About Art Media" intro="
       <div className="flex justify-center lg:col-span-5 lg:justify-end">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/media/founder.jpeg"
+          src="/media/founder.webp"
           alt="Mr. Sunil Sethi — Founder & Director, Art Media"
           className="aspect-[4/5] w-full max-w-[340px] rounded-2xl border-4 border-white/85 object-cover object-top shadow-xl"
         />

@@ -70,6 +70,10 @@
   }
 }
 
+html[data-preloader="skip"] #art-media-preloader {
+  display: none !important;
+}
+
 .font-display {
   font-family: 'Clash Grotesk', system-ui, sans-serif;
 }

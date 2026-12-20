@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <PageFrame
       title="Awards & Recognition"
-      intro="A curated gallery of trophies, honours, and official outdoor media partner recognitions earned across India and internationally."
+      intro="A curated gallery of trophies, honours, and official outdoor media partner recognitions earned across India and internationally"
       heroImageSrc="/media/awards/background-awards.webp"
     >
       <AwardsGalleryClient />

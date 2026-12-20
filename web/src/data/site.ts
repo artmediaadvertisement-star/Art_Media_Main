@@ -1,6 +1,15 @@
 import { services } from "./catalogue";
 import type { SiteConfig } from "@/types/site";
 
+const solutionPreviewImages: Record<string, string> = {
+  "outdoor-media": "/media/ooh-hoardings.webp",
+  "indoor-media": "/media/ooh-pole-kiosks.webp",
+  "transit-media": "/media/verticals/transit-gantries.webp",
+  "digital-marketing": "/media/service-digital.webp",
+  "events-entertainment": "/media/service-entertainment.webp",
+  "exhibitions-conferences": "/media/verticals/events-activations.webp",
+};
+
 export const siteConfig: SiteConfig = {
   companyName: "Art Media Ads (P) Limited",
   shortName: "Art Media",
@@ -11,8 +20,8 @@ export const siteConfig: SiteConfig = {
   tagline: "Elevate your brand's visibility",
   description:
     "Mumbai-based media-owner company and 360-degree advertising agency established in 1997, executing Outdoor (OOH), Indoor, Digital Marketing, and Events & Entertainment campaigns across India.",
-  logoColorSrc: "/brand/logo-color.png",
-  logoWhiteSrc: "/brand/logo-white.png",
+  logoColorSrc: "/brand/logo-color.webp",
+  logoWhiteSrc: "/brand/logo-white.webp",
   footerBgSrc: "/brand/footer-bg.webp",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "919833391905",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "info@artmediaadvt.com",
@@ -34,8 +43,8 @@ export const siteConfig: SiteConfig = {
   navItems: [
     {label:"Home",href:"/"},{label:"About Us",href:"/about"},
     {label:"Our Solutions",href:"/services",children:[
-      {label:"All services",description:"Browse the complete service directory.",href:"/services",previewSrc:"/media/hero-poster.jpg",previewAlt:"Mumbai media network"},
-      ...services.slice(0,6).map(service=>({label:service.title,description:service.intro,href:"/services/"+service.slug,previewSrc:"/media/"+service.image+".jpg",previewAlt:service.title,previewCaption:service.planning}))
+      {label:"All services",description:"Browse the complete service directory",href:"/services",previewSrc:"/media/hero-poster.webp",previewAlt:"Mumbai media network"},
+      ...services.slice(0,6).map(service=>({label:service.title,description:service.intro,href:"/services/"+service.slug,previewSrc:solutionPreviewImages[service.slug] ?? "/media/"+service.image+".webp",previewAlt:service.title,previewCaption:service.planning}))
     ]},
     {label:"Projects",href:"/portfolio"},{label:"Blogs",href:"/blog"},{label:"Awards",href:"/awards-recognition"},
     {label:"Contact Us",href:"/contact"}

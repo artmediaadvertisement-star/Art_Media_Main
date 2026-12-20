@@ -2,7 +2,7 @@ export const services = [
   {
     "slug": "outdoor-media",
     "title": "Outdoor media",
-    "intro": "Large-format campaigns along the roads people travel every day.",
+    "intro": "Large-format campaigns along the roads people travel every day",
     "formats": "Static hoardings, bridge gantries, digital displays and street-level panels",
     "planning": "Plan a corridor by direction of travel, sight line and how often people pass.",
     "image": "ooh-hoardings",
@@ -11,7 +11,7 @@ export const services = [
   {
     "slug": "indoor-media",
     "title": "Indoor media",
-    "intro": "Reach visitors while they shop, work, dine or wait.",
+    "intro": "Reach visitors while they shop, work, dine or wait",
     "formats": "Mall atriums, corporate spaces, hospitality and cinema foyers",
     "planning": "Choose a venue around audience profile, dwell time and installation rules.",
     "image": "ooh-train-media",
@@ -20,7 +20,7 @@ export const services = [
   {
     "slug": "transit-media",
     "title": "Transit media",
-    "intro": "Follow the daily commute from street to platform.",
+    "intro": "Follow the daily commute from street to platform",
     "formats": "Railway station boards, commuter platforms, bus shelters and transit networks",
     "planning": "Coordinate the approach, waiting area and exit for repeat exposure.",
     "image": "ooh-train-media",
@@ -29,7 +29,7 @@ export const services = [
   {
     "slug": "digital-marketing",
     "title": "Digital marketing",
-    "intro": "Continue the campaign after people leave the street.",
+    "intro": "Continue the campaign after people leave the street",
     "formats": "Search, social media, content production, influencer marketing and strategy",
     "planning": "Match the campaign message to the landing page and agree how responses will be measured.",
     "image": "hero-poster",
@@ -38,7 +38,7 @@ export const services = [
   {
     "slug": "events-entertainment",
     "title": "Events & entertainment",
-    "intro": "Give audiences a reason to gather around a brand.",
+    "intro": "Give audiences a reason to gather around a brand",
     "formats": "Film promotions, launches, podcasts, interviews and brand activations",
     "planning": "Build the programme around the audience, venue and the moments worth sharing.",
     "image": "hero-poster",
@@ -47,7 +47,7 @@ export const services = [
   {
     "slug": "exhibitions-conferences",
     "title": "Exhibitions & conferences",
-    "intro": "Connect buyers, speakers and sponsors in person.",
+    "intro": "Connect buyers, speakers and sponsors in person",
     "formats": "B2B and B2C exhibitions, seminars, corporate meets and sponsor visibility",
     "planning": "Map the visitor journey from registration to the exhibition floor.",
     "image": "ooh-gantries",
@@ -56,7 +56,7 @@ export const services = [
   {
     "slug": "digital-billboards",
     "title": "Digital billboards",
-    "intro": "Change creative across screens as the day and audience change.",
+    "intro": "Change creative across screens as the day and audience change",
     "formats": "LED displays, digital hoardings and daypart scheduling",
     "planning": "Confirm the screen ratio, loop length and play schedule for the selected site.",
     "image": "hero-poster",
@@ -65,7 +65,7 @@ export const services = [
   {
     "slug": "static-billboards",
     "title": "Static billboards",
-    "intro": "Make one clear impression along a busy route.",
+    "intro": "Make one clear impression along a busy route",
     "formats": "Highway hoardings, junction panels and large-format roadside boards",
     "planning": "Choose the viewing distance before finalising the creative and print size.",
     "image": "ooh-hoardings",
@@ -74,7 +74,7 @@ export const services = [
   {
     "slug": "airport-advertising",
     "title": "Airport advertising",
-    "intro": "Reach travellers at key stages of a terminal journey.",
+    "intro": "Reach travellers at key stages of a terminal journey",
     "formats": "Airport approach, arrival and departure placements subject to availability",
     "planning": "Specify the airport, terminal and travel window in your brief.",
     "image": "ooh-train-media",
@@ -83,7 +83,7 @@ export const services = [
   {
     "slug": "street-furniture",
     "title": "Street furniture",
-    "intro": "Bring the campaign to eye level in neighbourhoods.",
+    "intro": "Bring the campaign to eye level in neighbourhoods",
     "formats": "Bus shelters, sequential pole kiosks and street panels",
     "planning": "Plan a sequence that works for pedestrians and passing traffic.",
     "image": "ooh-pole-kiosks",
@@ -92,7 +92,7 @@ export const services = [
   {
     "slug": "event-management",
     "title": "Event management",
-    "intro": "Bring a launch or corporate programme from brief to show day.",
+    "intro": "Bring a launch or corporate programme from brief to show day",
     "formats": "Venue coordination, production planning, on-ground activations and sponsor touchpoints",
     "planning": "Define your audience, event date, guest count and programme priorities.",
     "image": "hero-poster",
@@ -101,7 +101,7 @@ export const services = [
   {
     "slug": "celebrity-management",
     "title": "Celebrity management",
-    "intro": "Bring the right voice to an event or entertainment campaign.",
+    "intro": "Bring the right voice to an event or entertainment campaign",
     "formats": "Talent appearances, interviews, endorsements and launch participation by arrangement",
     "planning": "Align the audience, usage rights, availability and appearance brief.",
     "image": "hero-poster",

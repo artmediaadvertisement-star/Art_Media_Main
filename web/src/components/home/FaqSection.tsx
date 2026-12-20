@@ -32,11 +32,11 @@ const faqVisuals: Record<string, { subtitle: string; imageUrl: string }> = {
 };
 
 const fallbackImages = [
-  "/media/ooh-hoardings.jpg",
-  "/media/ooh-gantries.jpg",
-  "/media/ooh-bus-shelter.jpg",
-  "/media/ooh-pole-kiosks.jpg",
-  "/media/ooh-train-media.jpg",
+  "/media/ooh-hoardings.webp",
+  "/media/ooh-gantries.webp",
+  "/media/ooh-bus-shelter.webp",
+  "/media/ooh-pole-kiosks.webp",
+  "/media/ooh-train-media.webp",
 ];
 
 const faqCards: CardItem[] = faqItems.map((item, index) => {

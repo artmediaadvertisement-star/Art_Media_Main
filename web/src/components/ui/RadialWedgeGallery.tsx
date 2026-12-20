@@ -450,7 +450,7 @@ export function RadialWedgeGallery({
                     aria-label={`${index + 1} of ${count}: ${entry.title}`}
                     aria-pressed={isSelected}
                     tabIndex={index === (selected ?? 0) ? 0 : -1}
-                    className="group absolute inset-0 cursor-grab bg-[#EEF5FC] outline-none active:cursor-grabbing"
+                    className="group absolute inset-0 cursor-pointer bg-[#EEF5FC] outline-none active:cursor-grabbing"
                     style={{ clipPath: wedgePath(start, angle, count) }}
                     onFocus={() => {
                       if (!movingFocus.current) choose(index);
@@ -460,7 +460,11 @@ export function RadialWedgeGallery({
                         suppressClick.current = false;
                         return;
                       }
-                      choose(index);
+                      if (selected === index) {
+                        openImage(true);
+                      } else {
+                        choose(index);
+                      }
                     }}
                     onDoubleClick={() => {
                       if (!suppressClick.current) openImage(true);

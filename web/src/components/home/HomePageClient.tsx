@@ -18,12 +18,12 @@ const serviceSlides = [
   {
     id: "ooh-hoardings",
     title: "OOH & Hoardings",
-    imageUrl: "/media/ooh-hoardings.jpg",
+    imageUrl: "/media/ooh-hoardings.webp",
   },
   {
     id: "transit-gantries",
     title: "Transit & Gantries",
-    imageUrl: "/media/verticals/transit-gantries.jpg",
+    imageUrl: "/media/verticals/transit-gantries.webp",
   },
   {
     id: "digital-marketing",

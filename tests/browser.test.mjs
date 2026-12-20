@@ -19,10 +19,11 @@ test('desktop services, mobile navigation and gallery controls', async () => {
     await desktop.getByRole('link', { name: /All services/ }).first().click();
     await desktop.getByRole('heading', { name: 'Advertising services', exact: true }).waitFor();
     await desktop.goto('http://localhost:3000/portfolio');
-    await desktop.getByRole('button', { name: 'View gallery' }).click();
-    const gallery = desktop.getByRole('dialog', { name: 'Placement gallery' });
-    await gallery.getByRole('button', { name: 'Next', exact: true }).click();
-    assert.match(await gallery.locator('[aria-live]').innerText(), /2\//);
+    await desktop.getByRole('button', { name: /Transit Media.*View Gallery/i }).click();
+    await desktop.getByRole('heading', { name: 'Transit Media', exact: true }).waitFor();
+    await desktop.getByRole('button', { name: /Hero Bus Fleet Branding/ }).click();
+    const gallery = desktop.getByRole('dialog', { name: 'Hero Bus Fleet Branding' });
+    await gallery.getByRole('button', { name: 'Close preview' }).waitFor();
     await desktop.keyboard.press('Escape');
     await gallery.waitFor({ state: 'hidden' });
 
@@ -32,6 +33,7 @@ test('desktop services, mobile navigation and gallery controls', async () => {
     await mobile.getByRole('button', { name: 'Open navigation menu' }).click();
     const nav = mobile.getByRole('navigation', { name: 'Mobile navigation' });
     assert.equal(await nav.getByRole('link', { name: 'Projects', exact: true }).getAttribute('href'), '/portfolio');
+    assert.equal(await nav.getByRole('link', { name: 'Blogs', exact: true }).getAttribute('href'), '/blog');
     await nav.getByRole('link', { name: 'Contact Us', exact: true }).click();
     await mobile.getByRole('heading', { name: 'Plan a campaign', exact: true }).waitFor();
     const booking = mobile.locator('#book');
@@ -89,3 +91,4 @@ test('desktop services, mobile navigation and gallery controls', async () => {
     await browser.close();
   }
 });
+

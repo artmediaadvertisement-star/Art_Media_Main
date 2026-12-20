@@ -12,9 +12,7 @@ export const galleryImages = cache(async (service?: string) => {
     const data = await publicData<{ images: GalleryImage[] }>("/api/gallery" + filter, { revalidate: 60 });
     return (data?.images ?? []).map(({ imagePath, ...image }) => ({
       ...image,
-      imageSrc: /^\/api\/gallery\/[a-z0-9-]+\/image$/.test(imagePath)
-        ? "/api/public-gallery/" + imagePath.split("/")[3]
-        : api + imagePath,
+      imageSrc: api + imagePath,
     }));
   } catch (error) {
     console.error("Gallery images are temporarily unavailable", error);

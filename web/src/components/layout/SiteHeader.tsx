@@ -171,7 +171,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
             }
           }}
           className="flex shrink-0 items-center py-1 focus-visible:rounded-md"
-          aria-label="Art Media Ads (P) Limited — Home"
+          aria-label="Art Media Ads (P) Limited - Home"
         >
           <Image
             src={siteConfig.logoColorSrc}
@@ -198,6 +198,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
                 <Link
                   key={item.label}
                   href={item.href}
+                  prefetch={false}
                   onClick={handleNavClick}
                   className={`relative whitespace-nowrap px-2 py-2 text-[13.5px] font-semibold tracking-[-0.01em] transition-colors xl:px-2.5 xl:text-[15.5px] ${isActive
                     ? activeTextClass

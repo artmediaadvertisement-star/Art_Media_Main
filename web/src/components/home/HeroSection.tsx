@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { heroContent } from "@/data/home";
 import { ArrowFillButton } from "@/components/ui/ArrowFillButton";
 
 export function HeroSection() {
   const video = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
@@ -15,9 +14,9 @@ export function HeroSection() {
       if (motion.matches) player?.pause();
       else if (!connection?.saveData) void player?.play().catch(() => {});
     };
-    sync();
+    const timer = window.setTimeout(sync, 250);
     motion.addEventListener("change", sync);
-    return () => motion.removeEventListener("change", sync);
+    return () => { window.clearTimeout(timer); motion.removeEventListener("change", sync); player?.pause(); };
   }, []);
 
   return (
@@ -29,8 +28,6 @@ export function HeroSection() {
       {/* Looping pure-media AV background (4K-sourced avartmedia.mp4, cropped H.264) */}
       <video
         ref={video}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
         muted
         loop
         playsInline
@@ -42,7 +39,7 @@ export function HeroSection() {
         <source src={heroContent.videoLoopSrc} type="video/mp4" />
       </video>
 
-      {/* Localized bottom-left contrast scrim only — keeps right & upper video 100% clear */}
+      {/* Localized bottom-left contrast scrim only - keeps right & upper video 100% clear */}
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(9,13,22,0.78)_0%,rgba(9,13,22,0.38)_42%,transparent_72%)]"

@@ -20,10 +20,10 @@ export const siteConfig: SiteConfig = {
   websiteUrl: "https://artmediaadvt.com",
   websiteLabel: "www.artmediaadvt.com",
   officeAddressLine1: "D-102, Krishna Nagari, S.V. Road",
-  officeAddressLine2: "Borivali West, Mumbai – 400092",
+  officeAddressLine2: "Borivali West, Mumbai - 400092",
   officeAddressLine3: "Maharashtra, India",
   officeAddress:
-    "D-102, Krishna Nagari, S.V. Road, Borivali West, Mumbai – 400092, Maharashtra, India",
+    "D-102, Krishna Nagari, S.V. Road, Borivali West, Mumbai - 400092, Maharashtra, India",
   socialLinks: {
     linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://www.linkedin.com/company/art-media-advertising",
     instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/artmediaadvertising",
@@ -37,7 +37,7 @@ export const siteConfig: SiteConfig = {
       {label:"All services",description:"Browse the complete service directory.",href:"/services",previewSrc:"/media/hero-poster.jpg",previewAlt:"Mumbai media network"},
       ...services.slice(0,6).map(service=>({label:service.title,description:service.intro,href:"/services/"+service.slug,previewSrc:"/media/"+service.image+".jpg",previewAlt:service.title,previewCaption:service.planning}))
     ]},
-    {label:"Projects",href:"/portfolio"},{label:"Awards",href:"/awards-recognition"},
+    {label:"Projects",href:"/portfolio"},{label:"Blogs",href:"/blog"},{label:"Awards",href:"/awards-recognition"},
     {label:"Contact Us",href:"/contact"}
   ]
 };

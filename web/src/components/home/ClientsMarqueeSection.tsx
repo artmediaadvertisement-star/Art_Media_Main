@@ -1,5 +1,3 @@
-"use client";
-
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 interface ClientLogoItem {

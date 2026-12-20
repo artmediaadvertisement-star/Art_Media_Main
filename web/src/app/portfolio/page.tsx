@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -226,7 +227,7 @@ function isTransitMedia(photo: PortfolioPhoto): boolean {
   );
 }
 
-export default async function ProjectsPage() {
+async function ProjectGalleries() {
   const entries = await portfolioEntries();
   const buckets = new Map<ProjectCategoryName, PortfolioPhoto[]>();
 
@@ -253,6 +254,26 @@ export default async function ProjectsPage() {
   });
 
   return (
+      <div className="page-body w-full px-6 sm:px-10 lg:px-16 xl:px-20">
+        {groupedPhotos.length > 0 ? (
+          <PortfolioGallery groups={groupedPhotos} />
+        ) : (
+          <div className="rounded-2xl border border-[#DCE6EF] bg-[#F8FAFC] p-10 text-center">
+            <p className="text-sm text-[#475569]">
+              Projects are temporarily unavailable.{" "}
+              <Link href="/contact" className="font-semibold text-[#1668B2]">
+                Request relevant work
+              </Link>
+              .
+            </p>
+          </div>
+        )}
+      </div>
+  );
+}
+
+export default function ProjectsPage() {
+  return (
     <main className="editorial font-sans bg-white">
       <link
         rel="preconnect"
@@ -263,7 +284,7 @@ export default async function ProjectsPage() {
         rel="dns-prefetch"
         href="https://api-staging-a0654c4b.up.railway.app"
       />
-      {/* Dark Times Square–Style Curved Billboard Hero */}
+      {/* Dark Times Square-Style Curved Billboard Hero */}
       <header className="relative flex min-h-[460px] w-full items-center overflow-hidden bg-[#080D18] pt-28 pb-16 sm:min-h-[520px] lg:min-h-[580px]">
         <Image
           src="/media/portfolio-hero.webp"
@@ -436,22 +457,9 @@ export default async function ProjectsPage() {
         </div>
       </section>
 
-      {/* Interactive Projects Bento LayoutGrid Sections */}
-      <div className="page-body w-full px-6 sm:px-10 lg:px-16 xl:px-20">
-        {groupedPhotos.length > 0 ? (
-          <PortfolioGallery groups={groupedPhotos} />
-        ) : (
-          <div className="rounded-2xl border border-[#DCE6EF] bg-[#F8FAFC] p-10 text-center">
-            <p className="text-sm text-[#475569]">
-              Projects are temporarily unavailable.{" "}
-              <Link href="/contact" className="font-semibold text-[#1668B2]">
-                Request relevant work
-              </Link>
-              .
-            </p>
-          </div>
-        )}
-      </div>
+      <Suspense fallback={<div className="page-body w-full px-6 sm:px-10 lg:px-16 xl:px-20" aria-busy="true"><div className="h-48 animate-pulse rounded-2xl bg-[#F6F8FB]" /></div>}>
+        <ProjectGalleries />
+      </Suspense>
     </main>
   );
 }

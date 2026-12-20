@@ -205,6 +205,19 @@ export const HoverSliderImage = React.forwardRef<
   const isVideo =
     typeof mediaSrc === "string" && /\.(mp4|webm|ogg)(\?.*)?$/i.test(mediaSrc);
 
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+  React.useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !isVisible) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        void video.play().catch(() => {});
+      } else video.pause();
+    });
+    observer.observe(video);
+    return () => { observer.disconnect(); video.pause(); };
+  }, [isVisible]);
+
   const sharedClassName = cn(
     "block size-full object-contain transition-[clip-path] duration-700 ease-[cubic-bezier(0.33,1,0.68,1)]",
     className,
@@ -222,11 +235,11 @@ export const HoverSliderImage = React.forwardRef<
       <video
         src={mediaSrc}
         aria-label={alt}
-        autoPlay
+        ref={videoRef}
         loop
         muted
         playsInline
-        preload="metadata"
+        preload="none"
         className={sharedClassName}
         style={sharedStyle}
       />
@@ -240,6 +253,8 @@ export const HoverSliderImage = React.forwardRef<
       src={mediaSrc}
       alt={alt}
       draggable={false}
+      loading="lazy"
+      decoding="async"
       className={sharedClassName}
       style={sharedStyle}
       {...props}

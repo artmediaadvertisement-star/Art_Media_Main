@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { Send } from "lucide-react";
 import { HeroSection } from "@/components/home/HeroSection";
@@ -35,7 +33,7 @@ const serviceSlides = [
   {
     id: "events-experiences",
     title: "Events & Activations",
-    imageUrl: "/media/verticals/events-activations.webp",
+    imageUrl: "/media/verticals/events-activations-optimized.webp",
   },
   {
     id: "entertainment-media",

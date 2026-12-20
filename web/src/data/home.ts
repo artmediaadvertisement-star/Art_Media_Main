@@ -17,7 +17,7 @@ export const heroContent: HeroContent = {
     "Over 25 years of trusted media ownership and pan-India execution across Outdoor (OOH), Indoor Media, Digital Marketing, and Events & Entertainment.",
   ctaLabel: "View Our Projects",
   ctaHref: "#media-formats",
-  videoLoopSrc: "/media/hero-loop.mp4",
+  videoLoopSrc: "/media/hero-loop-optimized.mp4",
   posterSrc: "/media/hero-poster.jpg",
 };
 
@@ -34,7 +34,7 @@ export const heritageStats: StatItem[] = [
   },
   {
     value: "4 Verticals",
-    label: "360° Agency Scope",
+    label: "360� Agency Scope",
     detail: "Outdoor, Indoor, Digital Marketing, and Events & Entertainment.",
   },
   {
@@ -207,7 +207,7 @@ export const corporatePillars: CorporatePillarItem[] = [
     title: "Awards & Recognitions",
     description:
       "Our dedicated Awards & Recognitions showcase is structured for verified industry honours and leadership milestones.",
-    statusNote: "Verified honours archive — Phase 8 page",
+    statusNote: "Verified honours archive - Phase 8 page",
     href: "#contact",
     ctaLabel: "Request Credentials Deck",
   },
@@ -217,7 +217,7 @@ export const corporatePillars: CorporatePillarItem[] = [
     title: "Sponsored Events & CSR",
     description:
       "Connecting brands with cultural events alongside Art Media's corporate social responsibility initiatives across communities.",
-    statusNote: "Event sponsorships & CSR — Phase 8 pages",
+    statusNote: "Event sponsorships & CSR - Phase 8 pages",
     href: "#contact",
     ctaLabel: "Discuss Sponsorships",
   },
@@ -227,7 +227,7 @@ export const corporatePillars: CorporatePillarItem[] = [
     title: "Careers & Insights",
     description:
       "Explore opportunities with our Mumbai media teams and read upcoming agency perspectives on OOH and integrated marketing.",
-    statusNote: "Openings & editorial insights — Phase 8 pages",
+    statusNote: "Openings & editorial insights - Phase 8 pages",
     href: "#contact",
     ctaLabel: "Connect With Our Team",
   },
@@ -246,7 +246,7 @@ export const faqItems: FaqItem[] = [
     id: "verticals",
     question: "What advertising verticals does Art Media Ads (P) Limited offer?",
     answer:
-      "Art Media operates across four primary verticals: Outdoor Advertising (OOH), Indoor Advertising, Digital Marketing, and Events & Entertainment—allowing brands to run focused OOH bursts or integrated 360-degree campaigns through a single partner.",
+      "Art Media operates across four primary verticals: Outdoor Advertising (OOH), Indoor Advertising, Digital Marketing, and Events & Entertainment-allowing brands to run focused OOH bursts or integrated 360-degree campaigns through a single partner.",
   },
   {
     id: "pan-india",
@@ -276,6 +276,6 @@ export const faqItems: FaqItem[] = [
     id: "planning",
     question: "How early should we plan and book an advertising campaign?",
     answer:
-      "We recommend initiating planning 2 to 4 weeks ahead of your target launch date—especially for peak festive windows or high-demand arterial hoardings—to lock in prime inventory.",
+      "We recommend initiating planning 2 to 4 weeks ahead of your target launch date-especially for peak festive windows or high-demand arterial hoardings-to lock in prime inventory.",
   },
 ];

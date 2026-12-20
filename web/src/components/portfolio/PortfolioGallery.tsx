@@ -61,6 +61,7 @@ function SmoothCoverImage({
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
         decoding="async"
+        ref={(image) => { if (image?.complete) setLoaded(true); }}
         onLoad={() => setLoaded(true)}
         onError={() => setLoaded(true)}
         className={`h-full w-full object-cover object-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 ${
@@ -95,7 +96,7 @@ export function PortfolioGallery({ groups }: { groups: PortfolioGroup[] }) {
 
   return (
     <div ref={topRef} className="scroll-mt-24">
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         {!activeGroup ? (
           /* LEVEL 1: Categorized Single Cover Cards */
           <motion.div
@@ -116,7 +117,7 @@ export function PortfolioGallery({ groups }: { groups: PortfolioGroup[] }) {
             </div>
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {groups.map((group, idx) => {
+              {groups.map((group) => {
                 const cover = group.photos[0];
                 return (
                   <button
@@ -131,7 +132,6 @@ export function PortfolioGallery({ groups }: { groups: PortfolioGroup[] }) {
                         <SmoothCoverImage
                           src={cover.imageSrc}
                           alt={cover.imageAlt || group.name}
-                          priority={idx < 6}
                         />
                       )}
                       <div

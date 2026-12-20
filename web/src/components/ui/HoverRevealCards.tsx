@@ -28,12 +28,16 @@ export const HoverRevealCards: React.FC<HoverRevealCardsProps> = ({
   cardClassName,
   marqueeThreshold = 4,
 }) => {
+  const [revealed, setRevealed] = React.useState<CardItem["id"] | null>(null);
   const useMarquee = items.length > marqueeThreshold;
 
   const renderCard = (item: CardItem, key: string, ariaHidden = false) => (
     <div
       key={key}
       role="listitem"
+      data-faq-card
+      data-faq-clone={ariaHidden}
+      data-revealed={!ariaHidden && revealed === item.id}
       aria-hidden={ariaHidden || undefined}
       aria-label={ariaHidden ? undefined : `${item.title}, ${item.subtitle}`}
       tabIndex={ariaHidden ? -1 : 0}
@@ -51,7 +55,7 @@ export const HoverRevealCards: React.FC<HoverRevealCardsProps> = ({
       <div className="absolute inset-0 bg-gradient-to-t from-[#080D18]/95 via-[#080D18]/60 to-[#080D18]/20 transition-opacity duration-500 group-hover/card:from-[#080D18]/98 group-hover/card:via-[#080D18]/80" />
 
       {/* Card Content */}
-      <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+      <div className="faq-card-content absolute inset-x-0 bottom-0 p-6 text-white">
         <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#38BDF8]">
           {item.subtitle}
         </p>
@@ -59,11 +63,22 @@ export const HoverRevealCards: React.FC<HoverRevealCardsProps> = ({
           {item.title}
         </h3>
         {item.answer ? (
-          <p className="mt-0 max-h-0 overflow-hidden text-xs leading-relaxed text-slate-200 opacity-0 transition-all duration-500 ease-out group-hover/card:mt-2.5 group-hover/card:max-h-44 group-hover/card:opacity-100 group-focus-visible/card:mt-2.5 group-focus-visible/card:max-h-44 group-focus-visible/card:opacity-100">
+          <p className="faq-card-answer mt-0 max-h-0 overflow-hidden text-xs leading-relaxed text-slate-200 opacity-0 transition-all duration-500 ease-out group-hover/card:mt-2.5 group-hover/card:max-h-44 group-hover/card:opacity-100 group-focus-visible/card:mt-2.5 group-focus-visible/card:max-h-44 group-focus-visible/card:opacity-100">
             {item.answer}
           </p>
         ) : null}
       </div>
+      {!ariaHidden && item.answer && (
+        <button
+          type="button"
+          className="faq-touch-toggle"
+          aria-label={revealed === item.id ? `Hide answer: ${item.title}` : `Show answer: ${item.title}`}
+          aria-expanded={revealed === item.id}
+          onClick={() => setRevealed((previous) => previous === item.id ? null : item.id)}
+        >
+          <span aria-hidden="true">{revealed === item.id ? "−" : "+"}</span>
+        </button>
+      )}
     </div>
   );
 

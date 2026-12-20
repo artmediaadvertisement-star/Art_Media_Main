@@ -116,6 +116,7 @@ export function RadialWedgeGallery({
   const hadExpanded = React.useRef(false);
   const movingFocus = React.useRef(false);
   const drag = React.useRef<{ x: number; y: number; moved: boolean } | null>(null);
+  const touchPointer = React.useRef(false);
   const suppressClick = React.useRef(false);
   const hoverPoint = React.useRef({ x: -1000, y: -1000 });
   const lastWheel = React.useRef(-Infinity);
@@ -264,6 +265,7 @@ export function RadialWedgeGallery({
     const node = root.current;
     if (!node) return;
     const handleWheel = (event: WheelEvent) => {
+      if (window.matchMedia("(max-width: 1023px), (max-width: 1366px) and (pointer: coarse)").matches && Math.abs(event.deltaY) >= Math.abs(event.deltaX)) return;
       const delta =
         Math.abs(event.deltaY) >= Math.abs(event.deltaX)
           ? event.deltaY
@@ -319,6 +321,7 @@ export function RadialWedgeGallery({
       } ${className}`}
       style={{ aspectRatio: "1 / 1", containerType: "size", ...style }}
       onKeyDown={(event) => {
+        touchPointer.current = false;
         onKeyDown?.(event);
         if (event.defaultPrevented) return;
         if (event.key === "Escape") {
@@ -353,6 +356,7 @@ export function RadialWedgeGallery({
           !(event.target as HTMLElement).closest("[data-radial-wheel]")
         )
           return;
+        touchPointer.current = event.pointerType !== "mouse";
         drag.current = { x: event.clientX, y: event.clientY, moved: false };
         suppressClick.current = false;
       }}
@@ -360,6 +364,9 @@ export function RadialWedgeGallery({
         onPointerMove?.(event);
         if (event.defaultPrevented || isExpanded) return;
         if (drag.current) {
+          const dx = event.clientX - drag.current.x;
+          const dy = event.clientY - drag.current.y;
+          if (touchPointer.current && Math.abs(dy) > Math.abs(dx)) return;
           if (
             Math.hypot(
               event.clientX - drag.current.x,
@@ -401,6 +408,7 @@ export function RadialWedgeGallery({
       }}
       onPointerCancel={() => {
         drag.current = null;
+        touchPointer.current = false;
       }}
     >
       <style>{`[data-slot="radial-wedge-gallery"] [data-radial-iris] { transition-property: clip-path; transition-timing-function: cubic-bezier(.22,.8,.2,1); } @media (prefers-reduced-motion: reduce) { [data-slot="radial-wedge-gallery"] [data-radial-iris] { transition-duration: 0ms !important; } }`}</style>
@@ -453,9 +461,10 @@ export function RadialWedgeGallery({
                     className="group absolute inset-0 cursor-pointer bg-[#EEF5FC] outline-none active:cursor-grabbing"
                     style={{ clipPath: wedgePath(start, angle, count) }}
                     onFocus={() => {
-                      if (!movingFocus.current) choose(index);
+                      if (!movingFocus.current && !touchPointer.current) choose(index);
                     }}
                     onClick={() => {
+                      touchPointer.current = false;
                       if (suppressClick.current) {
                         suppressClick.current = false;
                         return;

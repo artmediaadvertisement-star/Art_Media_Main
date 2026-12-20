@@ -35,12 +35,22 @@ test('responsive routes, short-screen menu and touch content', async () => {
             await nav.getByRole('link', {name: 'Contact Us', exact: true}).scrollIntoViewIfNeeded();
             assert.ok(await nav.getByRole('link', {name: 'Contact Us', exact: true}).isVisible());
             await page.getByRole('button', {name: 'Close navigation menu'}).click();
-            const question = page.locator('.responsive-faq summary').first();
-            await question.click();
-            assert.ok(await page.locator('.responsive-faq details[open]').first().isVisible());
+            const radial = page.locator('.responsive-radial');
+            await radial.locator('[data-radial-hub]').tap();
+            await radial.locator('[data-radial-iris][data-open="true"]').waitFor();
+            await radial.getByRole('button', {name: 'Return to circle'}).tap();
+            await radial.locator('[data-radial-iris][data-open="false"]').waitFor();
+            const question = page.locator('#faq .faq-touch-toggle').first();
+            await question.tap();
+            assert.equal(await question.getAttribute('aria-expanded'), 'true');
+            const answer = page.locator('#faq [data-revealed="true"] .faq-card-answer');
+            assert.ok(await answer.isVisible());
+            await question.tap();
+            assert.equal(await question.getAttribute('aria-expanded'), 'false');
           } else {
             await page.getByRole('navigation', {name: 'Main navigation'}).waitFor();
-            assert.equal(await page.locator('.responsive-faq').isVisible(), false);
+            assert.equal(await page.locator('#faq .faq-touch-toggle').first().isVisible(), false);
+            assert.ok(await page.locator('.responsive-radial').isVisible());
           }
           if (process.env.REVIEW_SCREENSHOTS) await page.screenshot({path: join(process.env.REVIEW_SCREENSHOTS, 'responsive-' + width + 'x' + height + '.png')});
         }

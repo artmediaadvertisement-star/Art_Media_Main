@@ -24,14 +24,6 @@
   .responsive-touch-grid p { margin-top: 6px; font-size: .84rem; line-height: 1.5; color: #4b5563; }
   .responsive-touch-grid a:active { background: #eef5fc; }
   .responsive-services-section { min-height: 0; padding-block: 3rem; }
-  .responsive-faq details { border-bottom: 1px solid #cbdce8; background: #fff; }
-  .responsive-faq details:first-child { border-radius: 14px 14px 0 0; }
-  .responsive-faq details:last-child { border-radius: 0 0 14px 14px; border-bottom: 0; }
-  .responsive-faq summary { min-height: 56px; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 18px; font-weight: 650; color: #102638; cursor: pointer; }
-  .responsive-faq summary::-webkit-details-marker { display: none; }
-  .responsive-faq summary::after { content: '+'; color: #1668b2; font-size: 1.5rem; line-height: 1; flex-shrink: 0; }
-  .responsive-faq details[open] summary::after { content: '−'; }
-  .responsive-faq details p { padding: 0 18px 18px; color: #4b5563; line-height: 1.65; }
   .responsive-light-scrim { background: linear-gradient(90deg,rgba(234,243,251,.98),rgba(234,243,251,.86) 68%,rgba(234,243,251,.58)) !important; }
   .responsive-dark-scrim { background: linear-gradient(90deg,rgba(8,13,24,.94),rgba(8,13,24,.79) 68%,rgba(8,13,24,.55)) !important; }
   .responsive-gallery-title { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
@@ -96,4 +88,34 @@
   .responsive-portfolio-panel > button { width: 44px; height: 44px; top: 8px; right: 8px; }
   .responsive-gallery-image { min-height: 0; flex: 0 0 auto; }
   .responsive-gallery-image > img { max-height: 50dvh; }
+}
+
+
+/* Keep the original interactive components; adapt only their touch behavior. */
+.faq-touch-toggle { display: none; }
+@media (max-width: 1023px), (max-width: 1366px) and (pointer: coarse) {
+  .faq-touch-hint, .radial-touch-hint { color: #4b5563; font-size: .85rem; line-height: 1.5; text-align: center; margin: 0 auto .75rem; padding-inline: 1rem; }
+  .radial-touch-hint { margin-top: .5rem; margin-bottom: 0; }
+  #faq .hover-reveal-marquee { overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; touch-action: pan-x pan-y; scrollbar-width: thin; scrollbar-color: #1668b2 #dce6ef; }
+  #faq .hover-reveal-marquee-track { animation: none !important; transform: none !important; gap: 12px; padding: 8px 16px 18px; }
+  #faq [data-faq-clone="true"] { display: none; }
+  #faq [data-faq-card] { width: clamp(236px, 76vw, 320px); height: clamp(320px, 92vw, 384px); scroll-snap-align: center; opacity: 1 !important; transform: none !important; filter: none !important; }
+  #faq [data-faq-card] .faq-card-content { padding: 20px; }
+  #faq [data-faq-card] .faq-card-answer { max-height: 0 !important; opacity: 0 !important; margin-top: 0 !important; font-size: .85rem; line-height: 1.5; }
+  #faq [data-revealed="true"] .faq-card-answer { max-height: 200px !important; opacity: 1 !important; margin-top: 10px !important; }
+  #faq .faq-touch-toggle { display: flex; position: absolute; inset: 0; align-items: flex-start; justify-content: flex-end; padding: 12px; width: 100%; color: white; text-align: right; background: transparent; }
+  #faq .faq-touch-toggle span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(8,13,24,.78); border: 1px solid rgba(255,255,255,.5); font-size: 24px; }
+  #faq .faq-touch-toggle:focus-visible { outline: 3px solid #71bafa; outline-offset: -4px; border-radius: inherit; }
+  .responsive-radial { max-width: min(490px, 100%); }
+  .responsive-radial [data-radial-wheel] { touch-action: pan-y !important; }
+  .responsive-radial [data-radial-hub] { touch-action: manipulation; }
+  .responsive-radial [data-radial-iris] > button:last-child { min-height: 44px; }
+}
+@media (max-width: 479px) {
+  .responsive-radial [data-radial-hub] { width: 45%; padding-inline: 7px; gap: 3px; border-width: 3px; }
+  .responsive-radial [data-radial-hub] > span:first-child { gap: 3px; font-size: 8px; letter-spacing: .06em; }
+  .responsive-radial [data-radial-hub] > span:first-child > span:last-child { width: 6px; }
+  .responsive-radial [data-radial-hub] > span:nth-child(2) { font-size: clamp(12px, 3.4cqw, 16px); }
+  .responsive-radial [data-radial-hub] > span:nth-child(3) { font-size: 9px; line-height: 1.15; }
+  .responsive-radial [data-radial-iris] > div { inset-inline: 8px; bottom: 8px; padding: 10px; gap: 6px; }
 }

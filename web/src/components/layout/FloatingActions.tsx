@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { siteConfig } from "@/data/site";
 import { usePathname } from "next/navigation";
-import { Cookie, Mail, Phone } from "lucide-react";
+import { Calendar, Cookie, Mail, Phone } from "lucide-react";
 import { FloatingButton, FloatingButtonItem } from "@/components/ui/floating-button";
 
 import { ANALYTICS_CONSENT_KEY as COOKIE_STORAGE_KEY, ANALYTICS_CONSENT_EVENT as COOKIE_CHANGE_EVENT } from "@/services/analyticsConsent";
@@ -111,6 +111,13 @@ export function FloatingActions() {
                 label: "WhatsApp",
                 href: `https://wa.me/${(siteConfig.whatsappNumber ?? "").replace(/\D/g, "")}?text=${encodeURIComponent("Hi Art Media team, I would like to inquire about your advertising & media services.")}`,
                 external: true,
+              },
+              {
+                icon: <Calendar className="h-5 w-5" aria-hidden="true" />,
+                bgColor: "bg-[#1469b3] hover:bg-[#10518C]",
+                label: "Schedule a meeting",
+                href: "/contact#book",
+                external: false,
               },
               {
                 icon: <Mail className="h-5 w-5" aria-hidden="true" />,

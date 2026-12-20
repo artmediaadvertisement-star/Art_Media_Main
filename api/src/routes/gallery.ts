@@ -63,11 +63,6 @@ function objectKey(id: string): string {
   return `gallery/${id}.webp`;
 }
 
-gallery.use((_req, res, next) => {
-  res.set('Cache-Control', 'no-store');
-  next();
-});
-
 gallery.get('/', wrap(async (req, res) => {
   const service = clean(req.query.service);
   if (service && !serviceIds.has(service)) {
@@ -79,6 +74,7 @@ gallery.get('/', wrap(async (req, res) => {
       AND ($1 = '' OR $1 = ANY(services)) ORDER BY created_at DESC, id`,
     [service],
   );
+  res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
   res.json({ images: rows.map(toGalleryItem) });
 }));
 
@@ -106,7 +102,19 @@ gallery.get('/:id/image', wrap(async (req, res) => {
     res.sendStatus(404);
     return;
   }
-  res.type('image/webp').set('X-Content-Type-Options', 'nosniff');
+  const contentLength = object.headers.get('content-length');
+  const etag = object.headers.get('etag');
+  if (etag && req.headers['if-none-match'] === etag) {
+    await object.body.cancel();
+    res.status(304).end();
+    return;
+  }
+  res
+    .type('image/webp')
+    .set('X-Content-Type-Options', 'nosniff')
+    .set('Cache-Control', 'public, max-age=31536000, immutable');
+  if (contentLength) res.set('Content-Length', contentLength);
+  if (etag) res.set('ETag', etag);
   await pipeline(Readable.fromWeb(object.body as NodeReadableStream), res);
 }));
 

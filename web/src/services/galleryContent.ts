@@ -9,7 +9,7 @@ export const galleryImages = cache(async (service?: string) => {
 
   try {
     const filter = service ? "?service=" + encodeURIComponent(service) : "";
-    const data = await publicData<{ images: GalleryImage[] }>("/api/gallery" + filter);
+    const data = await publicData<{ images: GalleryImage[] }>("/api/gallery" + filter, { revalidate: 60 });
     return (data?.images ?? []).map(({ imagePath, ...image }) => ({
       ...image,
       imageSrc: api + imagePath,

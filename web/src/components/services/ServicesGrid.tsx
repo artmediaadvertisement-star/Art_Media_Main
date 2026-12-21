@@ -21,7 +21,7 @@ export function ServicesGrid({ items }: { items: ServiceTileItem[] }) {
           key={service.slug}
           initial={{ opacity: 0, y: 30, scale: 0.97 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: "some" }}
           transition={{
             duration: 0.55,
             delay: (index % 3) * 0.09,

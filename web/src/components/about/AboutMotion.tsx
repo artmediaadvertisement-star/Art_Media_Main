@@ -20,7 +20,7 @@ export function Reveal({
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{
         duration: 0.6,
         delay,
@@ -49,7 +49,7 @@ export function CountUpStat({
   delay = 0,
 }: CountUpStatProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.35 });
+  const inView = useInView(ref, { once: true, amount: "some" });
   const [displayValue, setDisplayValue] = useState(0);
 
   useEffect(() => {
@@ -94,19 +94,19 @@ export function CountUpStat({
       ref={ref}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col items-center rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-8 text-center backdrop-blur-sm transition-colors duration-300 hover:border-[#38BDF8]/40 hover:bg-white/[0.07]"
+      className="group relative flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] px-3.5 py-5 text-center backdrop-blur-sm transition-colors duration-300 hover:border-[#38BDF8]/40 hover:bg-white/[0.07] sm:px-6 sm:py-8"
     >
-      <div className="font-display text-5xl font-extrabold leading-none tracking-tight text-white sm:text-6xl">
+      <div className="font-display text-3xl font-extrabold leading-none tracking-tight text-white sm:text-5xl lg:text-6xl">
         <span className="tabular-nums">{displayValue}</span>
         <span className="text-[#38BDF8]">{suffix}</span>
       </div>
-      <div className="mt-3 text-sm font-semibold uppercase tracking-[0.12em] text-white/90 sm:text-[0.82rem]">
+      <div className="mt-2 text-[11px] font-semibold uppercase tracking-[0.09em] text-white/90 sm:mt-3 sm:text-[0.82rem] sm:tracking-[0.12em]">
         {label}
       </div>
       {sublabel ? (
-        <p className="mt-1.5 max-w-[24ch] text-xs leading-relaxed text-white/60">
+        <p className="mt-1 max-w-[24ch] text-[11px] leading-snug text-white/60 sm:mt-1.5 sm:text-xs sm:leading-relaxed">
           {sublabel}
         </p>
       ) : null}

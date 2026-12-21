@@ -53,7 +53,7 @@ export const AnimatedFeatureCard = React.forwardRef<
       ref={ref}
       style={cardStyle}
       className={cx(
-        "relative flex h-[390px] w-full flex-col justify-end overflow-hidden rounded-3xl border border-[#DCE6EF] bg-white p-6 shadow-[0_12px_32px_-24px_rgba(16,38,56,0.18)]",
+        "relative flex h-[245px] w-full flex-col justify-end overflow-hidden rounded-2xl border border-[#DCE6EF] bg-white p-3.5 shadow-[0_12px_32px_-24px_rgba(16,38,56,0.18)] sm:h-[390px] sm:rounded-3xl sm:p-6",
         className
       )}
       whileHover="hover"
@@ -82,13 +82,13 @@ export const AnimatedFeatureCard = React.forwardRef<
       />
 
       {/* Index Number */}
-      <div className="absolute left-6 top-6 z-10 font-mono text-base font-bold tracking-wider text-[#94A3B8]">
+      <div className="absolute left-3.5 top-3.5 z-10 font-mono text-xs font-bold tracking-wider text-[#94A3B8] sm:left-6 sm:top-6 sm:text-base">
         {index}
       </div>
 
       {/* Main Centered 3D Visual */}
       <motion.div
-        className="pointer-events-none absolute inset-x-0 top-8 z-10 flex h-[210px] items-center justify-center"
+        className="pointer-events-none absolute inset-x-0 top-3 z-10 flex h-[115px] items-center justify-center sm:top-8 sm:h-[210px]"
         variants={{
           initial: { scale: 1, y: 0 },
           hover: { scale: 1.22, y: -14 },
@@ -98,14 +98,14 @@ export const AnimatedFeatureCard = React.forwardRef<
         <img
           src={imageSrc}
           alt={heading}
-          className="h-44 w-44 object-contain mix-blend-multiply"
+          className="h-24 w-24 object-contain mix-blend-multiply sm:h-44 sm:w-44"
         />
       </motion.div>
 
       {/* Frosted Content Card */}
-      <div className="relative z-20 rounded-2xl border border-[#E2EAF2] bg-white/85 p-4 backdrop-blur-md">
+      <div className="relative z-20 rounded-xl border border-[#E2EAF2] bg-white/85 p-2.5 backdrop-blur-md sm:rounded-2xl sm:p-4">
         <span
-          className="mb-2 inline-block rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider"
+          className="mb-1 inline-block rounded-full px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider sm:mb-2 sm:px-3 sm:py-1 sm:text-[11px]"
           style={{
             backgroundColor: "var(--feature-color-dark)",
             color: "var(--feature-color)",
@@ -113,10 +113,10 @@ export const AnimatedFeatureCard = React.forwardRef<
         >
           {tag}
         </span>
-        <h3 className="font-display text-base font-bold tracking-tight text-[#0A0A0A]">
+        <h3 className="font-display text-xs font-bold leading-snug tracking-tight text-[#0A0A0A] sm:text-base">
           {heading}
         </h3>
-        <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+        <p className="mt-0.5 line-clamp-2 text-[10px] leading-snug text-[#475569] sm:mt-1 sm:line-clamp-none sm:text-xs sm:leading-relaxed">
           {description}
         </p>
       </div>

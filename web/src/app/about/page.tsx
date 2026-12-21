@@ -1,19 +1,15 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Award,
-  Eye,
-  Handshake,
-  Lightbulb,
   Monitor,
-  ShieldCheck,
   ShoppingBag,
-  Sparkles,
   Star,
-  Target,
   TrendingUp,
 } from "lucide-react";
 import { CountUpStat, Reveal } from "@/components/about/AboutMotion";
+import { TeamSection } from "@/components/about/TeamSection";
+import { VisionMissionSplit } from "@/components/about/VisionMissionSplit";
+import { AnimatedFeatureCard } from "@/components/ui/animated-feature-card";
 
 export const metadata = {
   title: "About Us | Shaping Skylines. Building Brands.",
@@ -51,37 +47,47 @@ const companyStats = [
 
 const coreValues = [
   {
-    number: "01",
-    title: "Integrity",
+    index: "001",
+    tag: "INTEGRITY",
+    heading: "Integrity",
     description:
       "Building lasting relationships through transparency and trust.",
-    icon: ShieldCheck,
+    imageSrc: "/media/value-integrity.webp",
+    color: "blue" as const,
   },
   {
-    number: "02",
-    title: "Innovation",
+    index: "002",
+    tag: "INNOVATION",
+    heading: "Innovation",
     description: "Embracing new technologies and creative possibilities.",
-    icon: Lightbulb,
+    imageSrc: "/media/value-innovation.webp",
+    color: "purple" as const,
   },
   {
-    number: "03",
-    title: "Excellence",
+    index: "003",
+    tag: "EXCELLENCE",
+    heading: "Excellence",
     description: "Maintaining high standards across every campaign.",
-    icon: Award,
+    imageSrc: "/media/career-legacy.webp",
+    color: "orange" as const,
   },
   {
-    number: "04",
-    title: "Client Commitment",
+    index: "004",
+    tag: "COMMITMENT",
+    heading: "Client Commitment",
     description:
       "Putting our partners' objectives at the centre of everything we do.",
-    icon: Handshake,
+    imageSrc: "/media/value-commitment.webp",
+    color: "purple" as const,
   },
   {
-    number: "05",
-    title: "Impact",
+    index: "005",
+    tag: "IMPACT",
+    heading: "Impact",
     description:
       "Creating advertising experiences that leave a lasting impression.",
-    icon: Sparkles,
+    imageSrc: "/media/career-impact.webp",
+    color: "blue" as const,
   },
 ];
 
@@ -129,7 +135,7 @@ export default function AboutPage() {
   return (
     <main className="editorial font-sans bg-white">
       {/* Compact Light Hero Banner */}
-      <header className="relative flex min-h-[380px] w-full items-center overflow-hidden bg-white pt-28 pb-14 sm:min-h-[440px] lg:min-h-[500px]">
+      <header className="relative flex min-h-[300px] w-full items-center overflow-hidden bg-white pt-24 pb-10 sm:min-h-[420px] sm:pt-28 sm:pb-14 lg:min-h-[500px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/media/about-banner.webp"
@@ -138,46 +144,122 @@ export default function AboutPage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/75 via-38% to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 to-white/40 sm:via-white/75 sm:via-38% sm:to-transparent"
         />
         <div className="page-width relative z-10 w-full">
           <div className="max-w-lg lg:max-w-[44%]">
-            <h1 className="font-display text-[clamp(2.1rem,3.9vw,3.35rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#081A2E]">
+            <h1 className="font-display text-[clamp(1.9rem,3.9vw,3.35rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#081A2E]">
               <span className="block">Shaping Skylines.</span>
               <span className="mt-1 block italic text-[#1469b3]">
                 Building Brands.
               </span>
             </h1>
-            <p className="mt-4 max-w-[42ch] text-sm leading-relaxed text-[#36556d] sm:text-base">
+            <p className="mt-3 max-w-[42ch] text-xs leading-relaxed text-[#36556d] sm:mt-4 sm:text-base">
               Transforming everyday spaces into extraordinary brand experiences
               through impactful outdoor media, strategic innovation and creative
               excellence since 1997.
             </p>
             <div
               aria-hidden="true"
-              className="mt-5 h-1 w-14 rounded-full bg-[#1469b3]"
+              className="mt-4 h-1 w-12 rounded-full bg-[#1469b3] sm:mt-5 sm:w-14"
             />
           </div>
         </div>
       </header>
 
       <div className="relative w-full overflow-hidden bg-white">
-        {/* Continuous soft architectural background behind top editorial band */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/media/founder-bg.webp"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[760px] w-full object-cover object-right opacity-90"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-[620px] h-40 bg-gradient-to-b from-transparent to-white"
-        />
+        {/* 03. Company Statistics (Animated Count-Up Band) */}
+        <section className="relative z-10 !mt-0 bg-[#081A2E] py-10 sm:py-16 lg:py-20">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-[#1469b3]/25 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 right-1/4 h-72 w-72 rounded-full bg-[#38BDF8]/15 blur-3xl"
+          />
+
+          <div className="page-width relative z-10">
+            <Reveal className="mb-7 text-center sm:mb-10">
+              <span className="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-[#38BDF8] sm:text-xs">
+                By The Numbers
+              </span>
+              <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-white sm:mt-2.5 sm:text-4xl">
+                Decades of Measurable Presence
+              </h2>
+            </Reveal>
+
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+              {companyStats.map((stat, idx) => (
+                <CountUpStat
+                  key={stat.label}
+                  value={stat.value}
+                  suffix={stat.suffix}
+                  label={stat.label}
+                  sublabel={stat.sublabel}
+                  delay={idx * 0.1}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 04. Our Vision & 05. Our Mission (Interactive Split Showcase) */}
+        <VisionMissionSplit />
+
+        {/* 06. Our Core Values */}
+        <section className="relative z-10 !mt-0 bg-white py-14 sm:py-16 lg:py-20">
+          <div className="page-width">
+            <Reveal className="max-w-2xl">
+              <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#1469b3]">
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-[2px] w-10 shrink-0 rounded-full bg-[#1469b3]"
+                />
+                <span>Our Core Values</span>
+              </div>
+              <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight text-[#081A2E] sm:text-4xl lg:text-[2.65rem]">
+                Principles behind{" "}
+                <span className="italic text-[#1469b3]">every campaign.</span>
+              </h2>
+            </Reveal>
+
+            <div className="mt-7 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-6 lg:grid-cols-3">
+              {coreValues.map((value, idx) => (
+                <Reveal
+                  key={value.index}
+                  delay={(idx % 3) * 0.08}
+                  className={idx === 4 ? "col-span-2 lg:col-span-2" : ""}
+                >
+                  <AnimatedFeatureCard
+                    index={value.index}
+                    tag={value.tag}
+                    heading={value.heading}
+                    description={value.description}
+                    imageSrc={value.imageSrc}
+                    color={value.color}
+                  />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* 02. Who We Are & Founder */}
-        <section className="relative z-10 py-12 sm:py-16 lg:py-20">
-          <div className="page-width grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <section className="relative z-10 !mt-0 overflow-hidden bg-white py-12 sm:py-16 lg:py-20">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/media/founder-bg.webp"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-90"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-white"
+          />
+
+          <div className="page-width relative z-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <Reveal className="lg:col-span-7">
               <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#1469b3]">
                 <span
@@ -257,7 +339,7 @@ export default function AboutPage() {
             </Reveal>
 
             <Reveal delay={0.12} className="lg:col-span-5">
-              <div className="mx-auto max-w-[380px] overflow-hidden rounded-3xl border border-[#DCE6EF] bg-white p-3 shadow-xl">
+              <div className="mx-auto max-w-[300px] overflow-hidden rounded-3xl border border-[#DCE6EF] bg-white p-3 shadow-xl sm:max-w-[380px]">
                 <div className="overflow-hidden rounded-2xl">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -287,148 +369,8 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* 03. Company Statistics (Animated Count-Up Band) */}
-        <section className="relative z-10 !mt-0 bg-[#081A2E] py-14 sm:py-16 lg:py-20">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-[#1469b3]/25 blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 right-1/4 h-72 w-72 rounded-full bg-[#38BDF8]/15 blur-3xl"
-          />
-
-          <div className="page-width relative z-10">
-            <Reveal className="mb-10 text-center">
-              <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#38BDF8]">
-                By The Numbers
-              </span>
-              <h2 className="mt-2.5 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                Decades of Measurable Presence
-              </h2>
-            </Reveal>
-
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {companyStats.map((stat, idx) => (
-                <CountUpStat
-                  key={stat.label}
-                  value={stat.value}
-                  suffix={stat.suffix}
-                  label={stat.label}
-                  sublabel={stat.sublabel}
-                  delay={idx * 0.1}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 04. Our Vision & 05. Our Mission */}
-        <section className="relative z-10 !mt-0 bg-[#F6F8FB] py-14 sm:py-16 lg:py-20">
-          <div className="page-width">
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-              <Reveal>
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#1469b3]/40 hover:shadow-lg sm:p-10">
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#1469b3] to-[#38BDF8]"
-                  />
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF5FC] text-[#1469b3] transition-colors duration-300 group-hover:bg-[#1469b3] group-hover:text-white">
-                    <Eye className="h-6 w-6" aria-hidden="true" />
-                  </div>
-                  <span className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-[#1469b3]">
-                    04 · Purpose Forward
-                  </span>
-                  <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[#081A2E] sm:text-3xl">
-                    Our Vision
-                  </h2>
-                  <p className="mt-4 text-sm leading-relaxed text-[#4B5563] sm:text-base lg:text-[1.05rem]">
-                    To be a leading force in the outdoor media industry,
-                    redefining brand visibility through innovation, technology
-                    and impactful advertising experiences.
-                  </p>
-                </article>
-              </Reveal>
-
-              <Reveal delay={0.1}>
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#1469b3]/40 hover:shadow-lg sm:p-10">
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#081A2E] to-[#1469b3]"
-                  />
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EEF5FC] text-[#1469b3] transition-colors duration-300 group-hover:bg-[#1469b3] group-hover:text-white">
-                    <Target className="h-6 w-6" aria-hidden="true" />
-                  </div>
-                  <span className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-[#1469b3]">
-                    05 · How We Deliver
-                  </span>
-                  <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[#081A2E] sm:text-3xl">
-                    Our Mission
-                  </h2>
-                  <p className="mt-4 text-sm leading-relaxed text-[#4B5563] sm:text-base lg:text-[1.05rem]">
-                    To deliver strategic, creative and reliable advertising
-                    solutions that maximise brand visibility, strengthen
-                    audience engagement and create lasting value for our
-                    partners.
-                  </p>
-                </article>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-
-        {/* 06. Our Core Values */}
-        <section className="relative z-10 !mt-0 bg-white py-14 sm:py-16 lg:py-20">
-          <div className="page-width">
-            <Reveal className="max-w-2xl">
-              <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#1469b3]">
-                <span
-                  aria-hidden="true"
-                  className="inline-block h-[2px] w-10 shrink-0 rounded-full bg-[#1469b3]"
-                />
-                <span>Our Core Values</span>
-              </div>
-              <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight text-[#081A2E] sm:text-4xl lg:text-[2.65rem]">
-                Principles behind{" "}
-                <span className="italic text-[#1469b3]">every campaign.</span>
-              </h2>
-            </Reveal>
-
-            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {coreValues.map((value, idx) => {
-                const Icon = value.icon;
-                return (
-                  <Reveal
-                    key={value.title}
-                    delay={(idx % 3) * 0.08}
-                    className={
-                      idx === 4 ? "sm:col-span-2 lg:col-span-2" : ""
-                    }
-                  >
-                    <article className="group flex h-full flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#1469b3]/45 hover:bg-white hover:shadow-md">
-                      <div>
-                        <div className="flex items-center justify-between">
-                          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#1469b3] shadow-sm ring-1 ring-[#DCE6EF] transition-colors duration-300 group-hover:bg-[#1469b3] group-hover:text-white group-hover:ring-[#1469b3]">
-                            <Icon className="h-5 w-5" aria-hidden="true" />
-                          </span>
-                          <span className="font-mono text-xs font-bold tracking-widest text-[#94A3B8]">
-                            {value.number}
-                          </span>
-                        </div>
-                        <h3 className="mt-5 font-display text-xl font-extrabold tracking-tight text-[#081A2E]">
-                          {value.title}
-                        </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-[#4B5563] sm:text-[0.95rem]">
-                          {value.description}
-                        </p>
-                      </div>
-                    </article>
-                  </Reveal>
-                );
-              })}
-            </div>
-          </div>
-        </section>
+        {/* Team Section */}
+        <TeamSection />
 
         {/* Our Journey + What We Bring Together */}
         <section className="relative z-10 !mt-0 bg-[#F6F8FB] py-14 sm:py-16 lg:py-20">
@@ -487,7 +429,7 @@ export default function AboutPage() {
                 </h2>
               </Reveal>
 
-              <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-5 lg:grid-cols-4">
                 {capabilityCards.map(
                   ({ title, image, href, icon: Icon }, idx) => (
                     <Reveal key={title} delay={idx * 0.08}>

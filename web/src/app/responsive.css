@@ -102,7 +102,7 @@
   #faq [data-faq-card] { width: clamp(236px, 76vw, 320px); height: clamp(320px, 92vw, 384px); scroll-snap-align: center; opacity: 1 !important; transform: none !important; filter: none !important; }
   #faq [data-faq-card] .faq-card-content { padding: 20px; }
   #faq [data-faq-card] .faq-card-answer { max-height: 0 !important; opacity: 0 !important; margin-top: 0 !important; font-size: .85rem; line-height: 1.5; }
-  #faq [data-revealed="true"] .faq-card-answer { max-height: 200px !important; opacity: 1 !important; margin-top: 10px !important; }
+  #faq [data-revealed="true"] .faq-card-answer { max-height: 200px !important; opacity: 1 !important; margin-top: 10px !important; transition: none; }
   #faq .faq-touch-toggle { display: flex; position: absolute; inset: 0; align-items: flex-start; justify-content: flex-end; padding: 12px; width: 100%; color: white; text-align: right; background: transparent; }
   #faq .faq-touch-toggle span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(8,13,24,.78); border: 1px solid rgba(255,255,255,.5); font-size: 24px; }
   #faq .faq-touch-toggle:focus-visible { outline: 3px solid #71bafa; outline-offset: -4px; border-radius: inherit; }

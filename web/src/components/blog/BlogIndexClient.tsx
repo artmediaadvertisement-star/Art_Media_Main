@@ -46,13 +46,13 @@ export function BlogIndexClient({
     const q = query.trim().toLowerCase();
     return posts.filter((post) => {
       const catMatch =
-        activeCategory === "All" || post.category === activeCategory;
+        activeCategory === "All" || !categories.includes(activeCategory) || post.category === activeCategory;
       if (!catMatch) return false;
       if (!q) return true;
       const hay = `${post.title} ${post.excerpt} ${post.category} ${(post.tags ?? []).join(" ")} ${post.authorName}`.toLowerCase();
       return hay.includes(q);
     });
-  }, [posts, query, activeCategory]);
+  }, [posts, query, activeCategory, categories]);
 
   const leadPost = filtered[0] ?? null;
   const gridPosts = leadPost ? filtered.slice(1) : [];
@@ -69,6 +69,7 @@ export function BlogIndexClient({
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
+                aria-pressed={active}
                 className={`cursor-pointer border px-3 py-1.5 text-xs font-bold uppercase tracking-[0.08em] transition-colors ${
                   active
                     ? "border-[#1469b3] bg-[#1469b3] text-white"

@@ -63,7 +63,7 @@ export const HoverRevealCards: React.FC<HoverRevealCardsProps> = ({
           {item.title}
         </h3>
         {item.answer ? (
-          <p className="faq-card-answer mt-0 max-h-0 overflow-hidden text-xs leading-relaxed text-slate-200 opacity-0 transition-all duration-500 ease-out group-hover/card:mt-2.5 group-hover/card:max-h-44 group-hover/card:opacity-100 group-focus-visible/card:mt-2.5 group-focus-visible/card:max-h-44 group-focus-visible/card:opacity-100">
+          <p className="faq-card-answer mt-0 max-h-0 overflow-hidden text-xs leading-relaxed text-slate-200 opacity-0 transition-all duration-500 ease-out motion-reduce:transition-none group-hover/card:mt-2.5 group-hover/card:max-h-44 group-hover/card:opacity-100 group-focus-visible/card:mt-2.5 group-focus-visible/card:max-h-44 group-focus-visible/card:opacity-100">
             {item.answer}
           </p>
         ) : null}

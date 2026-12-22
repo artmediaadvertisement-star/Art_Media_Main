@@ -23,6 +23,13 @@ export function Booking({ links }: { links: BookingOption[] }) {
           Pick a date and time that works for you. You’ll receive a calendar invitation and can reschedule anytime.
         </p>
       </div>
+      <div className="mx-auto mt-5 flex max-w-2xl flex-wrap justify-center gap-2" aria-label="Direct booking options">
+        {options.map(option => (
+          <a key={option.url} href={option.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#D4E3F0] bg-white px-4 py-2 text-sm font-semibold text-[#1668B2] hover:bg-[#EEF5FC]">
+            {option.title}
+          </a>
+        ))}
+      </div>
       <CalScheduler calLink={calendarPath} />
     </section>
   );

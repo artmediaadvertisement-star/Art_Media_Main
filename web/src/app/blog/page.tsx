@@ -32,6 +32,7 @@ export default async function BlogPage({
   });
 
   const todayLabel = new Date().toLocaleDateString("en-IN", {
+    timeZone: "Asia/Kolkata",
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -89,7 +90,7 @@ export default async function BlogPage({
         {posts.length > 0 ? (
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="min-w-0 lg:col-span-8">
-              <BlogIndexClient
+              <BlogIndexClient key={JSON.stringify([params.q ?? "", params.category ?? "All"])}
                 posts={posts}
                 initialQuery={params.q ?? ""}
                 initialCategory={params.category ?? "All"}

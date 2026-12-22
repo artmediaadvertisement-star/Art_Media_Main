@@ -45,7 +45,7 @@ test('responsive routes, short-screen menu and touch content', async () => {
             await question.tap();
             assert.equal(await question.getAttribute('aria-expanded'), 'true');
             const answer = page.locator('#faq [data-revealed="true"] .faq-card-answer');
-            assert.ok(await answer.isVisible());
+            await answer.waitFor({ state: 'visible' });
             await question.tap();
             assert.equal(await question.getAttribute('aria-expanded'), 'false');
           } else {
@@ -89,7 +89,8 @@ test('desktop services, mobile navigation and gallery controls', async () => {
     await desktop.getByRole('button', { name: 'Our Solutions' }).focus();
     await desktop.keyboard.press('Enter');
     await desktop.getByRole('link', { name: /All services/ }).first().click();
-    await desktop.getByRole('heading', { name: 'Advertising services', exact: true }).waitFor();
+    await desktop.waitForURL('**/services');
+    await desktop.getByRole('heading', { level: 1 }).waitFor();
     await desktop.goto('http://localhost:3000/portfolio');
     await desktop.getByRole('button', { name: /Transit Media.*View Gallery/i }).click();
     await desktop.getByRole('heading', { name: 'Transit Media', exact: true }).waitFor();

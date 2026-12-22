@@ -2,12 +2,12 @@ import { services } from "./catalogue";
 import type { SiteConfig } from "@/types/site";
 
 const solutionPreviewImages: Record<string, string> = {
-  "outdoor-media": "/media/ooh-hoardings.webp",
-  "indoor-media": "/media/ooh-pole-kiosks.webp",
-  "transit-media": "/media/verticals/transit-gantries.webp",
-  "digital-marketing": "/media/service-digital.webp",
-  "events-entertainment": "/media/service-entertainment.webp",
-  "exhibitions-conferences": "/media/verticals/events-activations.webp",
+  "outdoor-media": "/media/nav-outdoor-media.webp",
+  "indoor-media": "/media/nav-indoor-media.webp",
+  "transit-media": "/media/nav-transit-media.webp",
+  "digital-marketing": "/media/nav-digital-marketing.webp",
+  "events-entertainment": "/media/nav-events-entertainment.webp",
+  "exhibitions-conferences": "/media/nav-exhibitions-conferences.webp",
 };
 
 export const siteConfig: SiteConfig = {
@@ -43,7 +43,7 @@ export const siteConfig: SiteConfig = {
   navItems: [
     {label:"Home",href:"/"},{label:"About Us",href:"/about"},
     {label:"Our Solutions",href:"/services",children:[
-      {label:"All services",description:"Browse the complete service directory",href:"/services",previewSrc:"/media/hero-poster.webp",previewAlt:"Mumbai media network"},
+      {label:"All services",description:"Browse the complete service directory",href:"/services",previewSrc:"/media/nav-all-services.webp",previewAlt:"Integrated OOH, transit, and digital media network"},
       ...services.slice(0,6).map(service=>({label:service.title,description:service.intro,href:"/services/"+service.slug,previewSrc:solutionPreviewImages[service.slug] ?? "/media/"+service.image+".webp",previewAlt:service.title,previewCaption:service.planning}))
     ]},
     {label:"Projects",href:"/portfolio"},{label:"Blogs",href:"/blog"},{label:"Awards",href:"/awards-recognition"},

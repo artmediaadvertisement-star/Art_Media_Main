@@ -292,7 +292,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
                                     }
                                     setOpenDropdown(null);
                                   }}
-                                  className={`group flex items-start rounded-xl border p-3 transition-colors ${
+                                  className={`group flex items-start rounded-xl border p-2.5 transition-colors ${
                                     isHovered
                                       ? "border-[#1668B2]/25 bg-[#EEF5FC]"
                                       : "border-transparent hover:bg-[#EEF5FC]/70"
@@ -336,7 +336,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
                               }}
                               className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#1668B2]/15 bg-gradient-to-b from-[#F6F8FB] to-[#EEF5FC]/70 p-2.5 shadow-sm transition-all duration-300 hover:border-[#1668B2]/35 hover:shadow-md"
                             >
-                              <div className="relative min-h-[280px] w-full flex-1 overflow-hidden rounded-lg bg-[#090D16]">
+                              <div className="relative min-h-[240px] w-full flex-1 overflow-hidden rounded-lg bg-[#090D16]">
                                 {item.children.map((previewItem, idx) =>
                                   previewItem.previewSrc ? (
                                     <Image
@@ -344,8 +344,8 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
                                       src={previewItem.previewSrc}
                                       alt={previewItem.previewAlt ?? previewItem.label}
                                       fill
-                                      sizes="320px"
-                                      className={`object-cover transition-all duration-500 ${
+                                      sizes="360px"
+                                      className={`object-cover object-center transition-all duration-500 ${
                                         hoveredSolutionIdx === idx
                                           ? "scale-100 opacity-100 group-hover:scale-[1.03]"
                                           : "scale-105 opacity-0"

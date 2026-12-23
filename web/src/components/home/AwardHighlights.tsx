@@ -19,7 +19,7 @@ export function AwardHighlights() {
         if (Math.abs(distance) > 45) move(distance > 0 ? -1 : 1);
       }}>
       <div aria-live="polite">
-        <small>{award.year} · {award.issuer}</small>
+        <small>{award.year} — {award.issuer}</small>
         <h2>{award.title}</h2>
       </div>
       <div className="link-row">

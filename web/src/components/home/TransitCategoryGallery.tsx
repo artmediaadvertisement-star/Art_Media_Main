@@ -134,7 +134,7 @@ export function TransitCategoryGallery({
                   {activeCategory.title}
                 </h3>
                 <p className="text-xs text-[#36556d] sm:text-sm">
-                  {currentPhoto.title} · {activeIndex + 1} /{" "}
+                  {currentPhoto.title} — {activeIndex + 1} /{" "}
                   {activeCategory.photos.length}
                 </p>
               </div>

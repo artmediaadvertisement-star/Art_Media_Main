@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Send } from "lucide-react";
 import { HeroSection } from "@/components/home/HeroSection";
 import { HeritageStatsSection } from "@/components/home/HeritageStatsSection";
 import { AboutPreviewSection } from "@/components/home/AboutPreviewSection";
@@ -11,8 +10,11 @@ import {
 } from "@/components/ui/AnimatedSlideshow";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ClientsMarqueeSection } from "@/components/home/ClientsMarqueeSection";
+import { CoreStrengthsSection } from "@/components/home/CoreStrengthsSection";
 import { AwardsPreviewSection } from "@/components/home/AwardsPreviewSection";
+import { AnimatedTestimonials } from "@/components/home/AnimatedTestimonials";
 import { FaqSection } from "@/components/home/FaqSection";
+import { LetsTalkSection } from "@/components/home/LetsTalkSection";
 
 const serviceSlides = [
   {
@@ -105,47 +107,12 @@ export function HomePageClient() {
             </div>
           </div>
         </section>
+        <CoreStrengthsSection />
         <ClientsMarqueeSection />
         <AwardsPreviewSection />
+        <AnimatedTestimonials />
         <FaqSection />
-        <section
-          id="contact"
-          className="bg-white py-14 sm:py-16 lg:py-20"
-          aria-labelledby="lets-talk-heading"
-        >
-          <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-            <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#1668B2] sm:text-sm">
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-[#1668B2]"
-              />
-              Let&apos;s Talk
-            </p>
-            <h2
-              id="lets-talk-heading"
-              className="font-display mt-4 text-4xl font-extrabold tracking-tight text-[#0A0A0A] sm:text-5xl lg:text-6xl"
-            >
-              Have a{" "}
-              <span className="font-serif-accent font-normal italic text-[#1668B2]">
-                campaign
-              </span>{" "}
-              in mind?
-            </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[#4B5563] sm:text-xl">
-              Tell us what you want to achieve. We&apos;ll help you make your
-              brand stand out.
-            </p>
-            <div className="mt-10">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-3 rounded-full bg-[#1668B2] px-9 py-4 text-base font-semibold text-white shadow-sm transition-all hover:bg-[#10518C] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1668B2] focus-visible:ring-offset-2"
-              >
-                <span>Plan Your Campaign</span>
-                <Send className="h-5 w-5" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-        </section>
+        <LetsTalkSection />
       </main>
     </div>
   );

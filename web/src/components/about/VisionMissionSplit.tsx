@@ -9,7 +9,7 @@ export function VisionMissionSplit() {
 
   return (
     <section className="relative z-10 !mt-0 bg-[#F6F8FB] py-10 sm:py-16 lg:py-20">
-      <div className="page-width">
+      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
         <motion.div
           initial={{ opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -63,7 +63,7 @@ export function VisionMissionSplit() {
               <p className="mt-4 text-sm leading-relaxed text-white/85 sm:mt-5 sm:text-lg">
                 To be a leading force in the outdoor media industry, redefining
                 brand visibility through innovation, technology and impactful
-                advertising experiences.
+                advertising experiences
               </p>
             </div>
           </motion.article>
@@ -113,7 +113,7 @@ export function VisionMissionSplit() {
               <p className="mt-4 text-sm leading-relaxed text-white/90 sm:mt-5 sm:text-lg">
                 To deliver strategic, creative and reliable advertising
                 solutions that maximise brand visibility, strengthen audience
-                engagement and create lasting value for our partners.
+                engagement and create lasting value for our partners
               </p>
             </div>
           </motion.article>

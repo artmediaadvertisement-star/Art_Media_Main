@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowUpRight, Clock, Eye, Search, X } from "lucide-react";
+import { ArrowUpRight, Clock, Eye } from "lucide-react";
 import type { BlogPost } from "@/services/publicContent";
 
 function safeUrl(value?: string) {
@@ -46,21 +46,21 @@ export function BlogIndexClient({
     const q = query.trim().toLowerCase();
     return posts.filter((post) => {
       const catMatch =
-        activeCategory === "All" || !categories.includes(activeCategory) || post.category === activeCategory;
+        activeCategory === "All" || post.category === activeCategory;
       if (!catMatch) return false;
       if (!q) return true;
       const hay = `${post.title} ${post.excerpt} ${post.category} ${(post.tags ?? []).join(" ")} ${post.authorName}`.toLowerCase();
       return hay.includes(q);
     });
-  }, [posts, query, activeCategory, categories]);
+  }, [posts, query, activeCategory]);
 
   const leadPost = filtered[0] ?? null;
   const gridPosts = leadPost ? filtered.slice(1) : [];
 
   return (
     <div className="space-y-8">
-      {/* Filter & Search Bar */}
-      <div className="flex flex-col gap-4 border-b border-[#E2E8F0] pb-5">
+      {/* Clean Single-Row Filter & Count Bar */}
+      <div className="flex flex-col gap-4 border-b border-[#E2E8F0] pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           {categories.map((cat) => {
             const active = activeCategory === cat;
@@ -69,11 +69,10 @@ export function BlogIndexClient({
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                aria-pressed={active}
-                className={`cursor-pointer border px-3 py-1.5 text-xs font-bold uppercase tracking-[0.08em] transition-colors ${
+                className={`cursor-pointer rounded-full border px-4 py-1.5 text-xs font-bold uppercase tracking-[0.08em] transition-colors ${
                   active
                     ? "border-[#1469b3] bg-[#1469b3] text-white"
-                    : "border-[#CBD5E1] bg-white text-[#1E293B] hover:border-[#1469b3] hover:text-[#1469b3]"
+                    : "border-[#DCE6EF] bg-white text-[#1E293B] hover:border-[#1469b3] hover:text-[#1469b3]"
                 }`}
               >
                 {cat}
@@ -82,36 +81,9 @@ export function BlogIndexClient({
           })}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="relative w-full max-w-sm">
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter articles by keyword or tag..."
-              aria-label="Filter articles"
-              className="w-full border border-[#CBD5E1] bg-[#F8FAFC] py-2 pl-9 pr-8 text-sm text-[#0A0A0A] placeholder:text-[#64748B] focus:border-[#1469b3] focus:outline-none"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery("")}
-                aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer text-[#64748B] hover:text-[#0A0A0A]"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            )}
-          </div>
-
-          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#64748B]">
-            Showing {filtered.length} {filtered.length === 1 ? "article" : "articles"}
-          </p>
-        </div>
+        <p className="shrink-0 text-xs font-semibold uppercase tracking-[0.12em] text-[#64748B]">
+          {filtered.length} {filtered.length === 1 ? "article" : "articles"}
+        </p>
       </div>
 
       {/* Empty State */}

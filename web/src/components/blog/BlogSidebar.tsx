@@ -165,7 +165,7 @@ export function BlogSidebar({
                       <span>{post.category}</span>
                       {post.views > 0 && (
                         <>
-                          <span aria-hidden="true">·</span>
+                          <span aria-hidden="true">|</span>
                           <span className="inline-flex items-center gap-1">
                             <Eye className="h-3 w-3" aria-hidden="true" />
                             {post.views.toLocaleString("en-IN")}

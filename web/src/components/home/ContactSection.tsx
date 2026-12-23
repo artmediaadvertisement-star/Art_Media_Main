@@ -107,7 +107,7 @@ export function ContactSection({
                     {siteConfig.companyName}
                   </h3>
                   <p className="mt-0.5 text-xs text-[#4B5563]">
-                    Established {siteConfig.establishedYear} · Founder: {siteConfig.founder}
+                    Established {siteConfig.establishedYear}, Founder: {siteConfig.founder}
                   </p>
                 </div>
               </div>
@@ -131,7 +131,7 @@ export function ContactSection({
                       {siteConfig.contactPhone}
                     </a>
                     <span className="text-slate-300" aria-hidden="true">
-                      ·
+                      |
                     </span>
                     <a
                       href={`mailto:${siteConfig.contactEmail}`}
@@ -304,7 +304,6 @@ export function ContactSection({
                       >
                         <option value="standard">Standard Media Plan</option>
                         <option value="package-deal">Customized Package Deal</option>
-                        <option value="barter-deal">Barter Deal</option>
                       </select>
                     </div>
 

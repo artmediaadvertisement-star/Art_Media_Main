@@ -91,7 +91,7 @@ export function AboutPreviewSection() {
               hubSubtitle="Hover to explore verticals"
               className="responsive-radial mx-auto max-w-[490px]"
             />
-            <p className="responsive-touch-only radial-touch-hint">Swipe sideways to rotate · Tap a section to explore</p>
+            <p className="responsive-touch-only radial-touch-hint">Swipe sideways to rotate, tap a section to explore</p>
           </div>
         </div>
       </div>

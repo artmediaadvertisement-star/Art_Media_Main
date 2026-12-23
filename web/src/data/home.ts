@@ -188,13 +188,13 @@ export const dealModels: DealModelItem[] = [
     ],
   },
   {
-    title: "Barter Deals",
-    subtitle: "Strategic Value-Exchange Partnerships",
+    title: "Strategic Media Partnerships",
+    subtitle: "Tailored Corporate Collaborations",
     description:
-      "Structured corporate barter arrangements enabling brands to unlock high-impact outdoor media inventory through mutually beneficial commercial terms.",
+      "Long-term media partnerships enabling brands to unlock prime outdoor inventory through dedicated planning and transparent commercial terms",
     points: [
-      "Preserve cash flow while scaling OOH presence",
-      "Structured corporate agreements backed by 25+ years of trust",
+      "Priority access to high-demand landmark sites",
+      "Structured annual agreements backed by 25+ years of trust",
       "Dedicated account oversight from planning to execution",
     ],
   },
@@ -256,9 +256,9 @@ export const faqItems: FaqItem[] = [
   },
   {
     id: "deals",
-    question: "How do Customized Package Deals and Barter Deals work?",
+    question: "How do Customized Package Deals work?",
     answer:
-      "We structure cost-effective Customized Package Deals tailored to your target cities, formats, and campaign duration, as well as Barter Deals for eligible corporate partners seeking media inventory through structured value exchange.",
+      "We structure Customized Package Deals tailored to your target cities, formats, and campaign duration—combining outdoor, transit, indoor, and digital touchpoints under one coordinated plan",
   },
   {
     id: "proposal",

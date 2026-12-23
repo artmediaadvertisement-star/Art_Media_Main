@@ -132,7 +132,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
                       {site.contactPhone}
                     </a>
                     <span className="text-[#CBDCE8]" aria-hidden="true">
-                      ·
+                      |
                     </span>
                     <a
                       href="tel:02228619595"
@@ -170,7 +170,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
                     Working Hours
                   </div>
                   <p className="mt-0.5 text-sm text-[#0A0A0A]">
-                    Mon – Sat · 10:00 AM – 7:00 PM IST
+                    Mon – Sat, 10:00 AM – 7:00 PM IST
                   </p>
                 </div>
               </div>

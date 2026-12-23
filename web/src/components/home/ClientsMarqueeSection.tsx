@@ -55,9 +55,9 @@ function MarqueeRow({
   direction: "left" | "right";
 }) {
   return (
-    <div className="clients-marquee group flex w-full overflow-hidden py-1.5">
+    <div className="clients-marquee group flex w-full overflow-hidden py-1">
       <div
-        className={`flex w-max items-center gap-4 px-2 ${
+        className={`flex w-max items-center gap-6 px-3 sm:gap-8 sm:px-4 ${
           direction === "left"
             ? "clients-marquee-left"
             : "clients-marquee-right"
@@ -67,14 +67,14 @@ function MarqueeRow({
           <div
             key={`${client.id}-${index}`}
             aria-hidden={index >= clients.length || undefined}
-            className="flex h-16 shrink-0 items-center justify-center px-5 sm:px-7"
+            className="flex h-16 w-[150px] shrink-0 items-center justify-center px-3 sm:w-[175px]"
           >
             <img
               src={client.src}
               alt={client.name}
               loading="lazy"
               draggable={false}
-              className="max-h-12 w-auto max-w-[140px] object-contain mix-blend-multiply select-none"
+              className="max-h-11 w-auto max-w-[130px] object-contain mix-blend-multiply select-none sm:max-h-12 sm:max-w-[145px]"
             />
           </div>
         ))}
@@ -88,7 +88,7 @@ export function ClientsMarqueeSection() {
     <section
       id="clients"
       aria-labelledby="clients-heading"
-      className="relative overflow-hidden bg-white py-8 sm:py-10 lg:py-12"
+      className="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
     >
       <style>{`
         @keyframes clientsMarqueeLeft {
@@ -123,11 +123,11 @@ export function ClientsMarqueeSection() {
           eyebrow="Our Esteemed Clients"
           title="Trusted by Leading"
           accentWord="Brands"
-          description="A diverse portfolio across retail, real estate, lifestyle, entertainment and more."
+          description="A diverse portfolio across retail, real estate, lifestyle, entertainment and more"
         />
       </div>
 
-      <div className="mt-10 space-y-4">
+      <div className="mt-12 space-y-6 sm:space-y-8">
         <MarqueeRow clients={rowOneClients} direction="left" />
         <MarqueeRow clients={rowTwoClients} direction="right" />
         <MarqueeRow clients={rowThreeClients} direction="left" />

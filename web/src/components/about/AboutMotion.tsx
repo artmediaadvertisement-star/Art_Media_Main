@@ -96,17 +96,17 @@ export function CountUpStat({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] px-3.5 py-5 text-center backdrop-blur-sm transition-colors duration-300 hover:border-[#38BDF8]/40 hover:bg-white/[0.07] sm:px-6 sm:py-8"
+      className="group relative flex flex-col items-center justify-center rounded-2xl border border-white bg-white px-3.5 py-5 text-center shadow-[0_14px_34px_-16px_rgba(8,26,46,0.35)] transition-transform duration-300 hover:-translate-y-1 sm:px-6 sm:py-8"
     >
-      <div className="font-display text-3xl font-extrabold leading-none tracking-tight text-white sm:text-5xl lg:text-6xl">
+      <div className="font-display text-3xl font-extrabold leading-none tracking-tight text-[#081A2E] sm:text-5xl lg:text-6xl">
         <span className="tabular-nums">{displayValue}</span>
-        <span className="text-[#38BDF8]">{suffix}</span>
+        <span className="text-[#1469b3]">{suffix}</span>
       </div>
-      <div className="mt-2 text-[11px] font-semibold uppercase tracking-[0.09em] text-white/90 sm:mt-3 sm:text-[0.82rem] sm:tracking-[0.12em]">
+      <div className="mt-2 text-[11px] font-bold uppercase tracking-[0.09em] text-[#081A2E] sm:mt-3 sm:text-[0.82rem] sm:tracking-[0.12em]">
         {label}
       </div>
       {sublabel ? (
-        <p className="mt-1 max-w-[24ch] text-[11px] leading-snug text-white/60 sm:mt-1.5 sm:text-xs sm:leading-relaxed">
+        <p className="mt-1 max-w-[24ch] text-[11px] leading-snug text-[#475569] sm:mt-1.5 sm:text-xs sm:leading-relaxed">
           {sublabel}
         </p>
       ) : null}

@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Projects",
   description:
-    "Explore a collection of impactful campaigns, landmark outdoor displays and creative brand experiences from Art Media Ads.",
+    "Explore a collection of impactful campaigns, landmark outdoor displays and creative brand experiences from Art Media Ads",
   alternates: { canonical: "/portfolio" },
 };
 
@@ -148,7 +148,7 @@ const TRANSIT_MEDIA_PHOTOS: PortfolioPhoto[] = [
   {
     id: "transit-hero-bus-wrap",
     title: "Hero Bus Fleet Branding",
-    summary: "Full-side and rear bus wrap campaign across Mumbai commuter routes.",
+    summary: "Full-side and rear bus wrap campaign across Mumbai commuter routes",
     category: "transit",
     categoryLabel: "Transit Media",
     imageSrc: "/media/transit/hero-bus-wrap.webp",
@@ -159,7 +159,7 @@ const TRANSIT_MEDIA_PHOTOS: PortfolioPhoto[] = [
   {
     id: "transit-tvs-bus-wrap",
     title: "TVS Scooty Bus Branding",
-    summary: "High-visibility bus wrap campaign reaching daily city commuters.",
+    summary: "High-visibility bus wrap campaign reaching daily city commuters",
     category: "transit",
     categoryLabel: "Transit Media",
     imageSrc: "/media/transit/tvs-bus-wrap.webp",
@@ -170,7 +170,7 @@ const TRANSIT_MEDIA_PHOTOS: PortfolioPhoto[] = [
   {
     id: "transit-tata-ac-bus-wrap",
     title: "Tata AC Bus Wrap",
-    summary: "Full exterior transit wrap on Mumbai AC commuter buses.",
+    summary: "Full exterior transit wrap on Mumbai AC commuter buses",
     category: "transit",
     categoryLabel: "Transit Media",
     imageSrc: "/media/transit/tata-ac-bus-wrap.webp",
@@ -181,7 +181,7 @@ const TRANSIT_MEDIA_PHOTOS: PortfolioPhoto[] = [
   {
     id: "transit-godrej-vijay-sales-shelter",
     title: "Godrej & Vijay Sales Bus Shelter",
-    summary: "Illuminated street-level bus shelter branding in a high-footfall corridor.",
+    summary: "Illuminated street-level bus shelter branding in a high-footfall corridor",
     category: "transit",
     categoryLabel: "Transit Media",
     imageSrc: "/media/transit/godrej-vijay-sales-bus-shelter.webp",
@@ -192,7 +192,7 @@ const TRANSIT_MEDIA_PHOTOS: PortfolioPhoto[] = [
   {
     id: "transit-toll-plaza-day-night",
     title: "Art Media Toll Plaza Panels",
-    summary: "Day and night toll plaza lane displays across major highway corridors.",
+    summary: "Day and night toll plaza lane displays across major highway corridors",
     category: "transit",
     categoryLabel: "Transit Media",
     imageSrc: "/media/transit/toll-plaza-day-night.webp",
@@ -203,7 +203,7 @@ const TRANSIT_MEDIA_PHOTOS: PortfolioPhoto[] = [
   {
     id: "transit-tata-motors-toll-plaza",
     title: "Tata Motors Toll Plaza Campaign",
-    summary: "Multi-lane highway toll plaza branding with high commuter dwell time.",
+    summary: "Multi-lane highway toll plaza branding with high commuter dwell time",
     category: "transit",
     categoryLabel: "Transit Media",
     imageSrc: "/media/transit/tata-motors-toll-plaza.webp",
@@ -306,10 +306,10 @@ export default function ProjectsPage() {
         <div className="relative z-10 w-full px-6 py-8 sm:px-10 lg:px-16 xl:px-20">
           <h1 className="font-display max-w-xl text-[clamp(2.15rem,4.2vw,3.75rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white lg:max-w-[46%]">
             <span className="block">Bringing Brands</span>
-            <span className="block">to Life.</span>
+            <span className="block">to Life</span>
             <span className="mt-2 block">Making Every</span>
             <span className="font-serif-accent block font-normal italic text-[#1469b3]">
-              Impression Count.
+              Impression Count
             </span>
           </h1>
         </div>
@@ -436,7 +436,7 @@ export default function ProjectsPage() {
               <h2 className="font-display mt-3 text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0A0A0A]">
                 Making Brands Visible.{" "}
                 <span className="font-serif-accent font-normal italic text-[#1668B2]">
-                  Shaping India&apos;s Landscape.
+                  Shaping India&apos;s Landscape
                 </span>
               </h2>
             </div>
@@ -450,7 +450,7 @@ export default function ProjectsPage() {
                 From iconic outdoor hoardings and digital displays to indoor
                 campaigns and large-scale events, explore the work we&apos;ve
                 brought to life. Every project reflects our focus on strategic
-                placement, creative execution and impactful brand visibility.
+                placement, creative execution and impactful brand visibility
               </p>
             </div>
           </div>

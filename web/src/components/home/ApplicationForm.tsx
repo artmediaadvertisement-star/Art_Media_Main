@@ -449,7 +449,7 @@ export function ApplicationForm({
               ) : (
                 <IllosUploadDropzone
                   title="Drag & drop your resume here"
-                  description="PDF only · Max 3 MB · Auto-fills your name, email, phone & qualification."
+                  description="PDF only, Max 3 MB — Auto-fills your name, email, phone & qualification"
                   buttonLabel="Browse files"
                   accept="application/pdf,.pdf"
                   multiple={false}

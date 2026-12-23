@@ -1,6 +1,4 @@
-import Link from "next/link";
 import { publicData, type BlogPost } from "@/services/publicContent";
-import { BlogTicker } from "@/components/blog/BlogTicker";
 import { BlogIndexClient } from "@/components/blog/BlogIndexClient";
 import { BlogSidebar } from "@/components/blog/BlogSidebar";
 import { BackToTop } from "@/components/blog/BackToTop";
@@ -9,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Blog & Insights | Art Media Journal",
   description:
-    "Editorial insights, campaign strategy, and industry perspectives on Outdoor (OOH), DOOH, Transit Media, Indoor Advertising, and Events from Art Media Ads.",
+    "Editorial insights, campaign strategy, and industry perspectives on Outdoor (OOH), DOOH, Transit Media, Indoor Advertising, and Events from Art Media Ads",
   alternates: { canonical: "/blog" },
 };
 
@@ -33,64 +31,66 @@ export default async function BlogPage({
 
   const todayLabel = new Date().toLocaleDateString("en-IN", {
     timeZone: "Asia/Kolkata",
-    weekday: "long",
     day: "numeric",
     month: "long",
     year: "numeric",
   });
 
   return (
-    <main className="min-h-screen bg-white pt-[74px] text-[#0A0A0A]">
-      {/* Editorial Publication Masthead */}
-      <header className="border-b-2 border-[#0A0A0A] bg-[#F8FAFC]">
-        <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-xs font-medium text-[#64748B]"
-          >
-            <Link href="/" className="!text-[#475569] !no-underline hover:!text-[#1469b3]">
-              Home
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="font-semibold text-[#0A0A0A]">Blog &amp; Insights</span>
-          </nav>
+    <main className="min-h-screen bg-white text-[#0A0A0A]">
+      {/* Full-Bleed Editorial Hero Banner */}
+      <header className="relative flex min-h-[340px] w-full items-end overflow-hidden bg-[#081A2E] pt-28 pb-12 sm:min-h-[420px] sm:pb-14 lg:min-h-[460px]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/media/portfolio-hero.webp"
+          alt="Mumbai outdoor advertising skyline"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#081A2E]/92 via-[#081A2E]/72 to-[#1469b3]/35"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#081A2E]/85 to-transparent"
+        />
 
-          <div className="mt-4 flex flex-col gap-3 border-t border-[#E2E8F0] pt-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#1469b3]">
-                Art Media Editorial
-              </p>
-              <h1 className="mt-1 font-display text-3xl font-extrabold leading-none tracking-[-0.03em] text-[#0A0A0A] sm:text-4xl lg:text-5xl">
-                Blog &amp; Insights
+        <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#BAE6FD]">
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-[2px] w-10 rounded-full bg-[#38BDF8]"
+                />
+                <span>Art Media Editorial</span>
+              </div>
+              <h1 className="mt-3 font-display text-[clamp(2.25rem,5vw,4.25rem)] font-extrabold leading-[1.03] tracking-[-0.03em] text-white">
+                Blog &amp;{" "}
+                <span className="font-serif-accent font-normal italic text-[#BAE6FD]">
+                  Insights
+                </span>
               </h1>
-              <p className="mt-2.5 max-w-[62ch] text-sm leading-relaxed text-[#475569] sm:text-base">
+              <p className="mt-3 max-w-[54ch] text-sm leading-relaxed text-white/85 sm:text-base lg:text-lg">
                 Industry perspectives, OOH planning guides, and campaign
                 breakdowns across India&apos;s outdoor, digital, transit, and
-                experiential media landscape.
+                experiential media landscape
               </p>
             </div>
-            <p className="shrink-0 text-xs font-semibold uppercase tracking-[0.1em] text-[#64748B]">
+            <p className="shrink-0 text-xs font-semibold uppercase tracking-[0.16em] text-white/75">
               {todayLabel}
             </p>
           </div>
         </div>
       </header>
 
-      {/* Latest Insights Scrolling Ticker */}
-      <BlogTicker
-        items={posts.slice(0, 6).map((p) => ({
-          slug: p.slug,
-          title: p.title,
-          category: p.category,
-        }))}
-      />
-
-      {/* Two-Column Publication Body (~70% Main / ~30% Sidebar) */}
-      <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+      {/* Two-Column Publication Body */}
+      <div className="w-full px-5 py-10 sm:px-8 lg:px-12 lg:py-14 xl:px-16">
         {posts.length > 0 ? (
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="min-w-0 lg:col-span-8">
-              <BlogIndexClient key={JSON.stringify([params.q ?? "", params.category ?? "All"])}
+              <BlogIndexClient
+                key={JSON.stringify([params.q ?? "", params.category ?? "All"])}
                 posts={posts}
                 initialQuery={params.q ?? ""}
                 initialCategory={params.category ?? "All"}
@@ -102,15 +102,15 @@ export default async function BlogPage({
             </div>
           </div>
         ) : (
-          <div className="border border-[#E2E8F0] bg-[#F8FAFC] px-6 py-16 text-center">
+          <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-6 py-16 text-center">
             <h2 className="font-display text-xl font-bold text-[#0A0A0A]">
               {data
-                ? "There are no published articles yet."
-                : "Articles are temporarily unavailable."}
+                ? "There are no published articles yet"
+                : "Articles are temporarily unavailable"}
             </h2>
             <p className="mt-2 text-sm text-[#475569]">
               Please check back shortly for fresh insights from the Art Media
-              planning team.
+              planning team
             </p>
           </div>
         )}

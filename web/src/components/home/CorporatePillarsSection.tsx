@@ -109,7 +109,7 @@ export function CorporatePillarsSection() {
                   &ldquo;{item.quote}&rdquo;
                 </p>
                 <footer className="mt-4 text-sm font-semibold text-[#1668B2]">
-                  {item.author} · {item.role}, {item.company}
+                  {item.author} — {item.role}, {item.company}
                 </footer>
               </blockquote>
             ))}

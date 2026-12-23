@@ -1,6 +1,6 @@
 "use client";
 
-import { Globe } from "lucide-react";
+import { Mail } from "lucide-react";
 import { motion } from "framer-motion";
 
 const LinkedinIcon = ({ size = 16 }: { size?: number }) => (
@@ -29,60 +29,105 @@ const LinkedinIcon = ({ size = 16 }: { size?: number }) => (
 export interface TeamMember {
   name: string;
   role: string;
+  email: string;
+  linkedin?: string;
   image: string;
-  socials: {
-    website: string;
-    linkedin: string;
-  };
 }
+
+const existingImages = [
+  "https://cdn.21st.dev/assets/localized/a15173e6535b3403cf75d3a251b152b66cb158540ae6fe0cef584477d25c296d.png",
+  "https://cdn.21st.dev/assets/localized/642c6a86e5fbd3b161614c1493159ed72ba9f28fd64bbd3dac1aaf902841acbb.png",
+  "https://cdn.21st.dev/assets/localized/16f617e9aa4511f685dd437418d90bcb53817ed5031cd822d60db98848ad536f.png",
+  "https://cdn.21st.dev/assets/localized/90f8eb479a4a56a4da83ebf6be45a9ff73515b0af2cff481f665ea40189a8137.png",
+];
 
 const teamData: TeamMember[] = [
   {
-    name: "Logan Dang",
-    role: "WordPress Developer",
-    image:
-      "https://cdn.21st.dev/assets/localized/a15173e6535b3403cf75d3a251b152b66cb158540ae6fe0cef584477d25c296d.png",
-    socials: {
-      website: "#",
-      linkedin: "#",
-    },
+    name: "Dr Manoj Mishra",
+    role: "Operation Manager",
+    email: "manoj@artmediaadvt.com",
+    linkedin: "https://www.linkedin.com/in/dr-manoj-k-mishra-993424192/",
+    image: existingImages[0],
   },
   {
-    name: "Ana Belić",
-    role: "Social Media Specialist",
-    image:
-      "https://cdn.21st.dev/assets/localized/642c6a86e5fbd3b161614c1493159ed72ba9f28fd64bbd3dac1aaf902841acbb.png",
-    socials: {
-      website: "#",
-      linkedin: "#",
-    },
+    name: "Santosh Damankar",
+    role: "Sales Head",
+    email: "santosh@artmediaadvt.com",
+    linkedin: "https://www.linkedin.com/in/santosh-damankar-921567175/",
+    image: existingImages[2],
   },
   {
-    name: "Brian Hanley",
-    role: "Product Designer",
-    image:
-      "https://cdn.21st.dev/assets/localized/16f617e9aa4511f685dd437418d90bcb53817ed5031cd822d60db98848ad536f.png",
-    socials: {
-      website: "#",
-      linkedin: "#",
-    },
+    name: "Vaishali Dhanesha",
+    role: "Business Manager",
+    email: "vaishalidhanesha07@gmail.com",
+    linkedin: "https://www.linkedin.com/in/vaishali-dhanesha-985321171/",
+    image: existingImages[1],
   },
   {
-    name: "Darko Stanković",
-    role: "UI Designer",
-    image:
-      "https://cdn.21st.dev/assets/localized/90f8eb479a4a56a4da83ebf6be45a9ff73515b0af2cff481f665ea40189a8137.png",
-    socials: {
-      website: "#",
-      linkedin: "#",
-    },
+    name: "Nisha Sharma",
+    role: "Business Manager",
+    email: "nisha@artmediaadvt.com",
+    linkedin: "https://www.linkedin.com/in/nisha-sharma-505b8436/",
+    image: existingImages[1],
+  },
+  {
+    name: "Purinder Jha",
+    role: "Business Manager",
+    email: "purinder@artmediaadvt.com",
+    image: existingImages[3],
+  },
+  {
+    name: "Tushar Darji",
+    role: "Sr Accountant",
+    email: "artmediaads@gmail.com",
+    image: existingImages[0],
+  },
+  {
+    name: "Mamta Tiwari",
+    role: "Sr Accountant",
+    email: "artmediaads@gmail.com",
+    image: existingImages[1],
+  },
+  {
+    name: "Bhumi Biramane",
+    role: "Marketing Executive",
+    email: "bhumi@artmediaadvt.com",
+    linkedin: "https://www.linkedin.com/in/bhumi-biramane-073b89259/",
+    image: existingImages[1],
+  },
+  {
+    name: "Purvi Thakkar",
+    role: "HOD – Accounts, HR & Administration",
+    email: "purvi@artmediaadvt.com",
+    linkedin: "https://www.linkedin.com/in/purvi-thakkar-953522240/",
+    image: existingImages[1],
+  },
+  {
+    name: "Srinivas Bhuma",
+    role: "Operation Leader",
+    email: "srinivas@artmediaadvt.com",
+    image: existingImages[2],
+  },
+  {
+    name: "Vishal Joshi",
+    role: "Brand & Social Media Associate",
+    email: "vishaljoshi@artmediaadvt.com",
+    linkedin: "https://www.linkedin.com/in/vishaljoshi5388/",
+    image: existingImages[3],
+  },
+  {
+    name: "Daksh Sethi",
+    role: "Marketing Executive",
+    email: "dakshsethi@artmediaadvt.com",
+    linkedin: "https://www.linkedin.com/in/dakshsethi6/",
+    image: existingImages[0],
   },
 ];
 
 export function TeamSection() {
   return (
     <section className="relative z-10 !mt-0 bg-white py-10 sm:py-16 lg:py-20">
-      <div className="page-width flex flex-col items-center justify-center gap-8 md:gap-14">
+      <div className="flex w-full flex-col items-center justify-center gap-8 px-5 sm:px-8 md:gap-14 lg:px-12 xl:px-16">
         <motion.div
           initial={{ y: -32, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
@@ -102,24 +147,24 @@ export function TeamSection() {
           </h2>
         </motion.div>
 
-        <div className="grid w-full grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+        <div className="grid w-full grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-6 lg:gap-5">
           {teamData.map((member, index) => (
             <motion.div
               key={member.name}
-              initial={{ y: 36, opacity: 0 }}
+              initial={{ y: 28, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
               viewport={{ once: true, amount: "some" }}
               transition={{
-                duration: 0.75,
-                delay: index * 0.1,
+                duration: 0.6,
+                delay: (index % 6) * 0.06,
                 ease: [0.21, 0.47, 0.32, 0.98],
               }}
-              className="group flex flex-col items-center justify-center gap-3 sm:gap-5"
+              className="group flex flex-col items-center justify-start gap-2.5 sm:gap-3"
             >
-              <div className="aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#F6F8FB] sm:rounded-2xl">
+              <div className="aspect-square w-full overflow-hidden rounded-xl bg-[#F6F8FB] sm:rounded-2xl">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  className="h-full w-full object-cover object-top transition-all duration-300 group-hover:grayscale"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
                   src={member.image}
                   alt={member.name}
                   loading="lazy"
@@ -127,35 +172,36 @@ export function TeamSection() {
                 />
               </div>
 
-              <div className="flex w-full flex-col items-center justify-center gap-2 text-center sm:gap-3">
-                <div className="flex flex-col items-center justify-center gap-0.5 sm:gap-1">
-                  <h3 className="font-display text-base font-bold text-[#081A2E] sm:text-xl">
+              <div className="flex w-full flex-col items-center justify-center gap-1 text-center">
+                <div className="flex flex-col items-center justify-center gap-0.5">
+                  <h3 className="font-display text-sm font-bold leading-snug text-[#081A2E] sm:text-base">
                     {member.name}
                   </h3>
-                  <p className="text-xs font-normal text-[#4B5563] sm:text-sm">
+                  <p className="text-[11px] font-normal leading-snug text-[#4B5563] sm:text-xs">
                     {member.role}
                   </p>
                 </div>
 
-                <div className="flex gap-2">
+                <div className="flex items-center gap-1.5">
                   <a
-                    href={member.socials.website}
-                    aria-label={`${member.name} website`}
+                    href={`mailto:${member.email}`}
+                    aria-label={`Email ${member.name}`}
+                    title={member.email}
                     className="rounded-full p-2 text-[#475569] transition-colors hover:bg-[#EEF5FC] hover:text-[#1469b3]"
-                    target="_blank"
-                    rel="noopener noreferrer"
                   >
-                    <Globe size={16} />
+                    <Mail size={16} />
                   </a>
-                  <a
-                    href={member.socials.linkedin}
-                    aria-label={`${member.name} LinkedIn`}
-                    className="rounded-full p-2 text-[#475569] transition-colors hover:bg-[#EEF5FC] hover:text-[#1469b3]"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <LinkedinIcon size={16} />
-                  </a>
+                  {member.linkedin ? (
+                    <a
+                      href={member.linkedin}
+                      aria-label={`${member.name} LinkedIn`}
+                      className="rounded-full p-2 text-[#475569] transition-colors hover:bg-[#EEF5FC] hover:text-[#1469b3]"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <LinkedinIcon size={16} />
+                    </a>
+                  ) : null}
                 </div>
               </div>
             </motion.div>

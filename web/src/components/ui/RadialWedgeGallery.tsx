@@ -544,7 +544,7 @@ export function RadialWedgeGallery({
               <span className="line-clamp-2 max-w-[90%] text-[clamp(9px,1.5cqw,12px)] font-medium leading-snug text-[#4B5563]">
                 {item
                   ? (item.description ??
-                    [item.discipline, item.year].filter(Boolean).join(" · "))
+                    [item.discipline, item.year].filter(Boolean).join(" — "))
                   : hubSubtitle}
               </span>
             </button>
@@ -593,7 +593,7 @@ export function RadialWedgeGallery({
                 </p>
                 <p className="mt-0.5 text-xs text-[#4B5563]">
                   {item.description ??
-                    [item.discipline, item.year].filter(Boolean).join(" · ")}
+                    [item.discipline, item.year].filter(Boolean).join(" — ")}
                 </p>
               </div>
               <span className="shrink-0 font-mono text-xs font-semibold text-[#1668B2]">

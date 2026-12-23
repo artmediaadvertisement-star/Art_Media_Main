@@ -392,9 +392,9 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
       >
         <div className="space-y-4 text-sm leading-relaxed text-[#4B5563]">
           <p>
-            All outdoor media site availabilities, package configurations, and barter
-            proposals are subject to formal booking confirmation and terms executed
-            with {siteConfig.companyName}.
+            All outdoor media site availabilities and package configurations
+            are subject to formal booking confirmation and terms executed
+            with {siteConfig.companyName}
           </p>
         </div>
       </Modal>

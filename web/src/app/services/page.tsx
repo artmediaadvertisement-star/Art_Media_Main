@@ -10,7 +10,7 @@ import { services } from "@/data/catalogue";
 export const metadata = {
   title: "Advertising Services & 360° Solutions",
   description:
-    "From iconic outdoor spaces to digital platforms and immersive brand experiences, we deliver integrated advertising solutions across India.",
+    "From iconic outdoor spaces to digital platforms and immersive brand experiences, we deliver integrated advertising solutions across India",
   alternates: { canonical: "/services" },
 };
 
@@ -67,16 +67,16 @@ export default function ServicesPage() {
         <div className="relative z-10 w-full px-6 py-8 sm:px-10 lg:px-16 xl:px-20">
           <div className="max-w-2xl">
             <h1 className="font-display text-[clamp(2.2rem,4.5vw,3.9rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
-              <span className="block">Your Brand.</span>
+              <span className="block">Your Brand</span>
               <span className="font-serif-accent mt-1 block font-normal italic text-[#1469b3] drop-shadow-[0_2px_12px_rgba(20,105,179,0.35)]">
-                Everywhere That Matters.
+                Everywhere That Matters
               </span>
             </h1>
 
             <p className="mt-5 max-w-[54ch] text-sm leading-relaxed text-white/85 sm:text-base lg:text-lg">
               From iconic outdoor spaces to digital platforms and immersive
               brand experiences, we deliver integrated advertising solutions
-              that maximize visibility and create lasting impact.
+              that maximize visibility and create lasting impact
             </p>
           </div>
         </div>
@@ -99,7 +99,7 @@ export default function ServicesPage() {
               <h2 className="font-display mt-3 text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0A0A0A]">
                 One Vision. Multiple Touchpoints.{" "}
                 <span className="font-serif-accent block font-normal italic text-[#1469b3] sm:inline">
-                  Limitless Impact.
+                  Limitless Impact
                 </span>
               </h2>
             </div>
@@ -109,14 +109,14 @@ export default function ServicesPage() {
               <p className="max-w-[62ch] text-sm leading-relaxed text-[#1E293B] font-medium sm:text-base">
                 At Art Media, we bring together media ownership, strategic
                 planning, creative expertise and seamless execution to deliver
-                impactful 360° advertising campaigns.
+                impactful 360° advertising campaigns
               </p>
               <p className="max-w-[62ch] text-sm leading-relaxed text-[#4B5563] sm:text-base">
                 With over 25 years of industry experience, our expertise spans
                 Outdoor &amp; Digital Out-of-Home Advertising, Indoor Media,
                 Digital Marketing, Events and Entertainment. From concept to
                 execution, we connect brands with the right audiences, at the
-                right places, across India.
+                right places, across India
               </p>
             </div>
           </div>
@@ -135,7 +135,7 @@ export default function ServicesPage() {
             </h3>
             <p className="mt-1.5 text-sm text-[#4B5563] sm:text-base">
               Share your target cities, audience, and timeline — our planning
-              team will tailor the right media mix.
+              team will tailor the right media mix
             </p>
           </div>
           <Link

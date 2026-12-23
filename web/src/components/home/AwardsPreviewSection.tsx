@@ -5,21 +5,21 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 const awards = [
   {
     id: "iifa-2027",
-    badge: "International · 2027",
+    badge: "International, 2027",
     title: "IIFA 2027",
     subtitle: "Official Outdoor Media Partner",
     imageSrc: "/media/awards/official-outdoor-media-partner-for-iifa-2027.webp",
   },
   {
     id: "panache-runway-2025",
-    badge: "Fashion · 2025",
+    badge: "Fashion, 2025",
     title: "Face of Panache Runway",
     subtitle: "Season 8 Recognition",
     imageSrc: "/media/awards/face-of-panache-runway-2025-season-8-2025.webp",
   },
   {
     id: "iifa-silver-jubilee-2025",
-    badge: "Silver Jubilee · 2025",
+    badge: "Silver Jubilee, 2025",
     title: "25th IIFA Weekend & Awards",
     subtitle: "Honored for Official Support",
     imageSrc:
@@ -27,7 +27,7 @@ const awards = [
   },
   {
     id: "world-record-england-2025",
-    badge: "Global · 2025",
+    badge: "Global, 2025",
     title: "World Record of Excellence",
     subtitle: "England 2025 Recognition",
     imageSrc: "/media/awards/world-record-of-excellence-england-2025.webp",

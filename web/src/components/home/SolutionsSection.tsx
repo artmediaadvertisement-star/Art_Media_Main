@@ -222,7 +222,7 @@ export function SolutionsSection({
                     </p>
                   </div>
                   <div className="border-t border-white/10 pt-4 text-xs text-slate-400">
-                    Art Media Ads (P) Limited · Integrated Planning Desk
+                    Art Media Ads (P) Limited — Integrated Planning Desk
                   </div>
                 </div>
               )}

@@ -111,9 +111,6 @@ export function PortfolioGallery({ groups }: { groups: PortfolioGroup[] }) {
               <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B]">
                 Select an industry to explore campaigns
               </p>
-              <span className="text-xs font-bold text-[#1668B2]">
-                1 to {groups.length} of {groups.length} Galleries
-              </span>
             </div>
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

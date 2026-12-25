@@ -96,7 +96,7 @@ export function CountUpStat({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col items-center justify-center rounded-2xl border border-white bg-white px-3.5 py-5 text-center shadow-[0_14px_34px_-16px_rgba(8,26,46,0.35)] transition-transform duration-300 hover:-translate-y-1 sm:px-6 sm:py-8"
+      className="group relative flex flex-col items-center justify-start rounded-2xl border border-white bg-white px-3.5 py-5 text-center shadow-[0_14px_34px_-16px_rgba(8,26,46,0.35)] transition-transform duration-300 hover:-translate-y-1 sm:px-6 sm:py-8"
     >
       <div className="font-display text-3xl font-extrabold leading-none tracking-tight text-[#081A2E] sm:text-5xl lg:text-6xl">
         <span className="tabular-nums">{displayValue}</span>

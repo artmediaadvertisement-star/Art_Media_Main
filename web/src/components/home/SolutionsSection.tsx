@@ -232,7 +232,7 @@ export function SolutionsSection({
         {examples.length > 0 && (
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             {examples.map(photo => (
-              <Link key={photo.id} href={"/portfolio/" + photo.id}
+              <Link key={photo.id} href={"/projects/" + photo.id}
                 className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
                 <img loading="lazy" className="aspect-[16/10] w-full object-cover"
                   width={640} height={400} src={photo.imageSrc} alt={photo.imageAlt} />

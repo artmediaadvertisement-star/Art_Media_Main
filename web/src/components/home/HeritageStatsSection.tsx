@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import { Award, Flag, Layers, MapPin, MonitorPlay } from "lucide-react";
 
 interface Milestone {
@@ -63,7 +64,7 @@ const MILESTONES: readonly Milestone[] = [
   },
   {
     id: "excellence",
-    title: "25+ Years",
+    title: "30+ Years",
     subtitle: "Of Excellence",
     description:
       "A nationally recognized OOH leader, honoured with prestigious industry awards and the trust of top brands across sectors",
@@ -308,10 +309,21 @@ export function HeritageStatsSection() {
 
         {/* Mobile & Tablet Vertical Connected Timeline */}
         <ol className="relative mt-9 space-y-6 before:absolute before:bottom-3 before:left-[23px] before:top-3 before:w-[2.5px] before:rounded-full before:bg-gradient-to-b before:from-[#38BDF8] before:via-[#1668B2] before:to-[#0E4D8A] lg:hidden">
-          {MILESTONES.map((item) => {
+          {MILESTONES.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <li key={item.id} className="relative flex items-start gap-4">
+              <motion.li
+                key={item.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{
+                  duration: 0.45,
+                  delay: idx * 0.06,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="relative flex items-start gap-4"
+              >
                 <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-[#1668B2] bg-white text-[#10518C] shadow-sm">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
@@ -336,7 +348,7 @@ export function HeritageStatsSection() {
                     )}
                   </p>
                 </div>
-              </li>
+              </motion.li>
             );
           })}
         </ol>

@@ -61,15 +61,15 @@ export function AboutPreviewSection() {
             </h2>
 
             <p className="max-w-xl text-base leading-relaxed text-[#4B5563] sm:text-[1.0625rem]">
-              A Mumbai-based, media-owner advertising agency combining owned
-              media, digital marketing, and live events to deliver consistent
-              brand visibility.
+              A leading media-owner advertising agency combining owned media,
+              digital marketing, and live events to deliver consistent brand
+              visibility across India
             </p>
 
             <div className="pt-2">
               <ArrowFillButton
                 btnText="Our Projects"
-                href="/portfolio"
+                href="/projects"
                 bgColor="#EEF5FC"
                 borderColor="#1668B2"
                 textColor="#10518C"

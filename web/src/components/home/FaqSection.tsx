@@ -12,10 +12,10 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="bg-white py-16 sm:py-20 lg:py-24"
+      className="bg-white py-10 sm:py-14 lg:py-24"
       aria-labelledby="faq-heading"
     >
-      <div className="grid w-full gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-start lg:gap-16 lg:px-12 xl:px-16">
+      <div className="grid w-full gap-6 px-4 sm:gap-8 sm:px-8 lg:grid-cols-12 lg:items-start lg:gap-16 lg:px-12 xl:px-16">
         {/* Left header column */}
         <div className="space-y-4 lg:sticky lg:top-28 lg:col-span-5">
           <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#1469b3]">
@@ -61,7 +61,7 @@ export function FaqSection() {
                   aria-expanded={isOpen}
                   aria-controls={`faq-panel-${item.id}`}
                   onClick={() => setOpenId(isOpen ? null : item.id)}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[#F6F8FB] sm:px-6 sm:py-5"
+                  className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[#F6F8FB] sm:gap-4 sm:px-6 sm:py-5"
                 >
                   <span className="font-display text-[15px] font-bold leading-6 text-[#081A2E] sm:text-base">
                     {item.question}
@@ -84,7 +84,7 @@ export function FaqSection() {
                       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="px-5 pb-5 text-sm leading-relaxed text-[#475569] sm:px-6 sm:text-[0.95rem]">
+                      <p className="px-4 pb-4 text-xs leading-relaxed text-[#475569] sm:px-6 sm:pb-5 sm:text-[0.95rem]">
                         {item.answer}
                       </p>
                     </motion.div>

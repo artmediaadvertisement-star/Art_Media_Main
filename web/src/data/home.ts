@@ -14,7 +14,7 @@ export const heroContent: HeroContent = {
   headlinePrimary: "Elevate Your Brand's",
   headlineAccent: "Visibility",
   subheadline:
-    "Over 25 years of trusted media ownership and pan-India execution across Outdoor (OOH), Indoor Media, Digital Marketing, and Events & Entertainment.",
+    "Over 30 years of trusted media ownership and pan-India execution across Outdoor (OOH), Indoor Media, Digital Marketing, and Events & Entertainment.",
   ctaLabel: "View Our Projects",
   ctaHref: "#media-formats",
   videoLoopSrc: "/media/hero-loop-optimized.mp4",

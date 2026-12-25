@@ -43,6 +43,13 @@
   .editorial .lightbox { max-height: 95dvh; overflow-y: auto; }
   .responsive-footer { min-height: 0; }
   .responsive-footer-body { padding-bottom: 125px; }
+  .cal-inline-container,
+  .cal-inline-container cal-inline,
+  .cal-inline-container iframe.cal-embed {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
 }
 @media (max-width: 639px) {
   .responsive-header-row { height: 68px; padding-inline: 12px; }

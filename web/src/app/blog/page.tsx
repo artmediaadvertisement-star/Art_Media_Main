@@ -42,13 +42,13 @@ export default async function BlogPage({
       <header className="relative flex min-h-[340px] w-full items-end overflow-hidden bg-[#081A2E] pt-28 pb-12 sm:min-h-[420px] sm:pb-14 lg:min-h-[460px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/media/portfolio-hero.webp"
-          alt="Mumbai outdoor advertising skyline"
+          src="/media/blog-hero.webp"
+          alt="Art Media editorial desk and media planning journal"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#081A2E]/92 via-[#081A2E]/72 to-[#1469b3]/35"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#081A2E]/90 via-[#081A2E]/55 to-[#1469b3]/15"
         />
         <div
           aria-hidden="true"

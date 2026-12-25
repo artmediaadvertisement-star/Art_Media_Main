@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { Modal } from "@/components/ui/Modal";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import type { SocialLinks, SolutionVerticalId } from "@/types/site";
 
 type FooterModalType = "terms" | "social" | null;
@@ -104,8 +105,9 @@ const quickLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Our Services", href: "/services" },
-  { label: "Projects", href: "/portfolio" },
-  { label: "Awards & CSR", href: "/awards-recognition" },
+  { label: "Projects", href: "/projects" },
+  { label: "Awards", href: "/awards-recognition" },
+  { label: "CSR", href: "/csr" },
   { label: "Careers", href: "/careers" },
   { label: "Contact Us", href: "/contact" },
 ];
@@ -121,12 +123,12 @@ const socialChannels: { key: keyof SocialLinks; label: string }[] = [
 export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
   const [modalType, setModalType] = useState<FooterModalType>(null);
   const [selectedSocialName, setSelectedSocialName] = useState<string>("");
-  const currentYear = new Date().getFullYear();
+  const currentYear = 2027;
 
   return (
     <footer
       id="footer"
-      className="responsive-footer relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-white text-[#0A0A0A]"
+      className="responsive-footer relative flex min-h-0 flex-col justify-between overflow-hidden bg-white text-[#0A0A0A] lg:min-h-[100svh]"
     >
       {/* Bottom-anchored Mumbai skyline & Bandra-Worli Sea Link preserving full width */}
       <div
@@ -144,19 +146,19 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
       </div>
 
       {/* Main 5-column footer grid centered above the skyline */}
-      <div className="responsive-footer-body relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-6 pb-40 pt-10 sm:px-8 sm:pb-48 lg:px-14 lg:pb-56 lg:pt-12">
+      <ScrollReveal className="responsive-footer-body relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-5 pb-24 pt-10 sm:px-8 sm:pb-32 lg:px-14 lg:pb-56 lg:pt-12">
         <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.2fr_1fr_0.8fr_1.15fr_0.9fr] lg:gap-8">
           {/* Column 1: Brand Identity */}
-          <div className="space-y-4">
-            <div className="flex flex-col items-start sm:items-center sm:text-center lg:items-center">
+          <div className="space-y-4 text-center sm:text-left">
+            <div className="flex flex-col items-center sm:items-start">
               <Image
                 src={siteConfig.logoColorSrc}
                 alt={siteConfig.companyName}
-                width={220}
-                height={114}
-                className="h-16 w-auto object-contain sm:h-[72px]"
+                width={260}
+                height={135}
+                className="h-20 w-auto max-w-[220px] object-contain object-center sm:h-[92px] sm:object-left"
               />
-              <div className="mt-2.5 flex w-full max-w-[230px] items-center gap-2.5 text-[11px] font-semibold tracking-wider text-[#4B5563]">
+              <div className="mt-2.5 flex w-full max-w-[220px] items-center gap-2.5 text-[11px] font-semibold tracking-wider text-[#4B5563]">
                 <span className="h-px flex-1 bg-slate-300" aria-hidden="true" />
                 <span>Since {siteConfig.establishedYear}</span>
                 <span className="h-px flex-1 bg-slate-300" aria-hidden="true" />
@@ -164,9 +166,13 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
             </div>
 
             <p className="text-[13.5px] leading-relaxed text-[#4B5563]">
-              A 360° advertising agency, delivering high-impact brand visibility
-              through Out-of-Home, Indoor, Digital and Events &amp;
-              Entertainment.
+              Art Media Advertising is a leading Pan-India media and
+              communication company, delivering impactful Outdoor and Indoor
+              advertising solutions. Established in 1997, we bring over two
+              decades of industry expertise, creativity, and innovation to help
+              brands connect with their audiences. With a passionate team and a
+              commitment to excellence, we create strategic, end-to-end media
+              solutions that build visibility and lasting brand impact.
             </p>
           </div>
 
@@ -245,9 +251,9 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
                 </span>
               </li>
 
-              <li className="flex items-center gap-2.5">
+              <li className="flex items-start gap-2.5">
                 <Phone
-                  className="h-4 w-4 shrink-0 text-[#1668B2]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#1668B2]"
                   aria-hidden="true"
                 />
                 <a
@@ -255,6 +261,36 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
                   className="font-medium text-[#0A0A0A] transition-colors hover:text-[#1668B2]"
                 >
                   {siteConfig.contactPhone}
+                </a>
+              </li>
+
+              <li className="flex items-center gap-2.5">
+                <span
+                  className="flex h-4 w-4 shrink-0 items-center justify-center text-[13px] leading-none text-[#1668B2]"
+                  aria-hidden="true"
+                >
+                  ☎
+                </span>
+                <a
+                  href="tel:02228065555"
+                  className="font-medium text-[#0A0A0A] transition-colors hover:text-[#1668B2]"
+                >
+                  022 2806 5555
+                </a>
+              </li>
+
+              <li className="flex items-center gap-2.5">
+                <span
+                  className="flex h-4 w-4 shrink-0 items-center justify-center text-[13px] leading-none text-[#1668B2]"
+                  aria-hidden="true"
+                >
+                  ☎
+                </span>
+                <a
+                  href="tel:02228619595"
+                  className="font-medium text-[#0A0A0A] transition-colors hover:text-[#1668B2]"
+                >
+                  022-28619595
                 </a>
               </li>
 
@@ -351,7 +387,7 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
             </div>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
 
       {/* Crisp blue rule & bottom legal bar */}
       <div className="relative z-10 border-t-2 border-[#1668B2] bg-white/95 backdrop-blur-xs">

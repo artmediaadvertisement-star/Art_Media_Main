@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 const cx = (...c: (string | false | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -18,15 +18,30 @@ export type LayoutGridCard = {
 
 export const LayoutGrid = ({ cards }: { cards: LayoutGridCard[] }) => {
   const [selected, setSelected] = useState<LayoutGridCard | null>(null);
+  const selectedIndex = selected
+    ? cards.findIndex((card) => card.id === selected.id)
+    : -1;
+
+  const showPrev = () => {
+    if (selectedIndex < 0 || cards.length <= 1) return;
+    setSelected(cards[(selectedIndex - 1 + cards.length) % cards.length]!);
+  };
+
+  const showNext = () => {
+    if (selectedIndex < 0 || cards.length <= 1) return;
+    setSelected(cards[(selectedIndex + 1) % cards.length]!);
+  };
 
   useEffect(() => {
     if (!selected) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setSelected(null);
+      if (e.key === "ArrowLeft") showPrev();
+      if (e.key === "ArrowRight") showNext();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selected]);
+  }, [selected, selectedIndex, cards]);
 
   return (
     <>
@@ -112,6 +127,33 @@ export const LayoutGrid = ({ cards }: { cards: LayoutGridCard[] }) => {
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
+
+              {cards.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Previous project"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      showPrev();
+                    }}
+                    className="absolute left-3 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#080D18]/65 text-white backdrop-blur-md transition-colors hover:bg-[#1668B2] sm:left-4 sm:h-11 sm:w-11"
+                  >
+                    <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next project"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      showNext();
+                    }}
+                    className="absolute right-3 top-1/2 z-30 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#080D18]/65 text-white backdrop-blur-md transition-colors hover:bg-[#1668B2] sm:right-4 sm:h-11 sm:w-11"
+                  >
+                    <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                  </button>
+                </>
+              )}
 
               <motion.div
                 initial={{ opacity: 0 }}

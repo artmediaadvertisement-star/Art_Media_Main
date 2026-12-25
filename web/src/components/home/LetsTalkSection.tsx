@@ -9,7 +9,7 @@ export function LetsTalkSection() {
     <section
       id="contact"
       aria-labelledby="lets-talk-heading"
-      className="relative flex min-h-[78svh] w-full flex-col justify-between overflow-hidden bg-[#081A2E] text-white"
+      className="relative flex min-h-[54svh] w-full flex-col justify-between overflow-hidden bg-[#081A2E] text-white sm:min-h-[62svh] lg:min-h-[78svh]"
     >
       {/* Background image + rich brand blue duotone */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -47,7 +47,7 @@ export function LetsTalkSection() {
       </div>
 
       {/* Main Centered CTA */}
-      <div className="relative z-10 flex w-full flex-1 flex-col items-center justify-center px-5 py-20 text-center sm:px-8 lg:px-12 xl:px-16">
+      <div className="relative z-10 flex w-full flex-1 flex-col items-center justify-center px-4 py-12 text-center sm:px-8 sm:py-16 lg:px-12 lg:py-20 xl:px-16">
         <motion.p
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}

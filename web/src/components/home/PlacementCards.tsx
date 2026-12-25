@@ -12,7 +12,7 @@ export function PlacementCards({ photos }: { photos: Placement[] }) {
   return (
     <div className="content-grid">
       {photos.map(photo => (
-        <Link href={"/portfolio/" + photo.id} className="content-card" key={photo.id}>
+        <Link href={"/projects/" + photo.id} className="content-card" key={photo.id}>
           <img loading="lazy" width="640" height="400" src={photo.imageSrc} alt={photo.imageAlt} />
           <small>{photo.categoryLabel}</small>
           <h3>{photo.title}</h3>

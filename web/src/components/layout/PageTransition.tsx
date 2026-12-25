@@ -12,6 +12,7 @@ function pickTransition(pathname: string): TransitionMode {
     return "clip-radial";
   }
   if (
+    pathname.startsWith("/projects") ||
     pathname.startsWith("/portfolio") ||
     pathname.startsWith("/blog")
   ) {
@@ -215,10 +216,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
       )}
 
       {/* Incoming Page Clip-Reveal Wrapper */}
-      <div
-        key={`reveal-${active?.key ?? "stable"}`}
-        className={revealClass}
-      >
+      <div className={revealClass}>
         {children}
       </div>
     </>

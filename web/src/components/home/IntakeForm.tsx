@@ -514,7 +514,7 @@ function MultiStepCampaignForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-[#DCE6EF] bg-white p-6 shadow-[0_24px_60px_-28px_rgba(16,38,56,0.18)] sm:p-8"
+      className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-[#DCE6EF] bg-white p-4 shadow-[0_24px_60px_-28px_rgba(16,38,56,0.18)] sm:p-8"
     >
       {/* Subtle top brand progress line */}
       <div
@@ -528,7 +528,7 @@ function MultiStepCampaignForm({
       </div>
 
       {/* Clean Balanced Stepper Header */}
-      <nav aria-label="Form progress" className="mb-8 pt-1">
+      <nav aria-label="Form progress" className="mb-6 pt-1 sm:mb-8">
         <ol className="relative grid grid-cols-3">
           {/* Background track centered behind circles */}
           <div
@@ -599,17 +599,17 @@ function MultiStepCampaignForm({
         {/* Step 1: Visual Multi-Choice Service Tiles */}
         {step === 1 && (
           <div className="flex flex-1 flex-col gap-5">
-            <div>
-              <h3 className="font-display text-xl font-bold tracking-tight text-[#0A0A0A]">
+            <div className="text-center sm:text-left">
+              <h3 className="font-display text-lg font-bold tracking-tight text-[#0A0A0A] sm:text-xl">
                 Which services do you{" "}
-                <span className="font-serif-accent text-2xl font-normal italic text-[#1668B2]">
+                <span className="font-serif-accent text-xl font-normal italic text-[#1668B2] sm:text-2xl">
                   need?
                 </span>
               </h3>
             </div>
 
             <div
-              className="grid flex-1 gap-4 sm:grid-cols-2"
+              className="grid flex-1 grid-cols-2 gap-2.5 sm:gap-4"
               role="group"
               aria-label="Advertising services"
             >
@@ -621,7 +621,7 @@ function MultiStepCampaignForm({
                     type="button"
                     aria-pressed={active}
                     onClick={() => toggleService(tile.title)}
-                    className={`group relative flex h-full flex-col items-start justify-center gap-4 overflow-hidden rounded-2xl border p-6 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] ${
+                    className={`group relative flex h-full flex-col items-start justify-start gap-2.5 overflow-hidden rounded-2xl border p-3 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.985] sm:justify-center sm:gap-4 sm:p-6 ${
                       active
                         ? "border-[#1668B2] shadow-[0_14px_30px_-14px_rgba(22,104,178,0.5)] ring-2 ring-[#1668B2]/25"
                         : "border-[#DCE6EF] hover:-translate-y-0.5 hover:border-[#9CC0E0] hover:shadow-[0_14px_28px_-16px_rgba(16,38,56,0.28)]"
@@ -649,12 +649,11 @@ function MultiStepCampaignForm({
                     />
 
                     <span
-                      className={`relative z-10 ml-auto -mt-1 -mr-1 flex h-5 w-5 items-center justify-center rounded-full border transition-all duration-200 ${
+                      className={`absolute right-2.5 top-2.5 z-10 flex h-5 w-5 items-center justify-center rounded-full border transition-all duration-200 sm:right-4 sm:top-4 ${
                         active
                           ? "border-[#1668B2] bg-[#1668B2] text-white shadow-sm"
                           : "border-[#CBDCE8] bg-white/95 group-hover:border-[#9CC0E0]"
                       }`}
-                      style={{ position: "absolute", right: 16, top: 16, margin: 0 }}
                       aria-hidden="true"
                     >
                       {active && (
@@ -663,20 +662,20 @@ function MultiStepCampaignForm({
                     </span>
 
                     <span
-                      className={`relative z-10 flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-sm transition-all duration-200 ${
+                      className={`relative z-10 flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-sm transition-all duration-200 sm:h-11 sm:w-11 ${
                         active
                           ? "scale-105 border-[#1668B2]/35 bg-white/95 text-[#1668B2] shadow-sm"
                           : "border-[#DCE6EF] bg-white/90 text-[#1668B2]/90 group-hover:border-[#B6D1E9] group-hover:bg-white group-hover:text-[#1668B2]"
                       }`}
                     >
-                      <ServiceIcon icon={tile.icon} className="h-5 w-5" />
+                      <ServiceIcon icon={tile.icon} className="h-4 w-4 sm:h-5 sm:w-5" />
                     </span>
 
-                    <div className="relative z-10 pr-5">
-                      <div className="text-sm font-bold tracking-tight text-[#0A0A0A]">
+                    <div className="relative z-10 pr-1 sm:pr-5">
+                      <div className="text-xs font-bold leading-tight tracking-tight text-[#0A0A0A] sm:text-sm">
                         {tile.title}
                       </div>
-                      <p className="mt-1 text-xs leading-relaxed text-[#334155]">
+                      <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-[#334155] sm:line-clamp-none sm:text-xs sm:leading-relaxed">
                         {tile.description}
                       </p>
                     </div>

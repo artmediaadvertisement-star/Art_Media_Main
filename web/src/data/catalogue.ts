@@ -54,15 +54,6 @@ export const services = [
     "group": "Events"
   },
   {
-    "slug": "digital-billboards",
-    "title": "Digital billboards",
-    "intro": "Change creative across screens as the day and audience change",
-    "formats": "LED displays, digital hoardings and daypart scheduling",
-    "planning": "Confirm the screen ratio, loop length and play schedule for the selected site.",
-    "image": "hero-poster",
-    "group": "Outdoor"
-  },
-  {
     "slug": "static-billboards",
     "title": "Static billboards",
     "intro": "Make one clear impression along a busy route",

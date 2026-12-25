@@ -15,7 +15,7 @@ export interface ServiceTileItem {
 
 export function ServicesGrid({ items }: { items: ServiceTileItem[] }) {
   return (
-    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-7">
       {items.map((service, index) => (
         <motion.div
           key={service.slug}
@@ -30,7 +30,7 @@ export function ServicesGrid({ items }: { items: ServiceTileItem[] }) {
         >
           <Link
             href={`/services/${service.slug}`}
-            className="group relative flex aspect-[4/3] w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-[#E2E8F0]/80 bg-[#080D18] p-6 text-center shadow-sm !no-underline transition-all duration-500 hover:-translate-y-1 hover:border-[#1469b3]/70 hover:shadow-[0_22px_44px_-16px_rgba(20,105,179,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1469b3]"
+            className="group relative flex aspect-[4/3] w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-[#E2E8F0]/80 bg-[#080D18] p-3 text-center shadow-sm !no-underline transition-all duration-500 hover:-translate-y-1 hover:border-[#1469b3]/70 hover:shadow-[0_22px_44px_-16px_rgba(20,105,179,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1469b3] sm:p-5 lg:p-6"
           >
             {/* Background photo: blurred at rest, sharp on hover */}
             <Image
@@ -59,11 +59,7 @@ export function ServicesGrid({ items }: { items: ServiceTileItem[] }) {
 
             {/* Centered bold uppercase title + hover reveal description */}
             <div className="relative z-10 flex max-w-[30ch] flex-col items-center">
-              <span className="mb-2 inline-block rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/90 backdrop-blur-sm transition-all duration-300 group-hover:border-[#1469b3]/60 group-hover:bg-[#1469b3]/85">
-                {service.group}
-              </span>
-
-              <h3 className="font-display text-xl font-extrabold uppercase leading-tight tracking-[0.04em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] transition-transform duration-300 ease-out group-hover:-translate-y-1 sm:text-2xl">
+              <h3 className="font-display text-sm font-extrabold uppercase leading-tight tracking-[0.03em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] transition-transform duration-300 ease-out group-hover:-translate-y-1 sm:text-xl sm:tracking-[0.04em] lg:text-2xl">
                 {service.title}
               </h3>
 

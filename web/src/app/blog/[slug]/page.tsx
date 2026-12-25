@@ -163,41 +163,6 @@ export default async function BlogArticlePage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
       />
 
-      {/* Breadcrumb Bar */}
-      <div className="border-b border-[#E2E8F0] bg-[#F8FAFC] print:hidden">
-        <div className="mx-auto max-w-[1280px] px-4 py-3 sm:px-6 lg:px-8">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-1.5 text-xs text-[#64748B]"
-          >
-            <Link
-              href="/"
-              className="!text-[#475569] !no-underline hover:!text-[#1469b3]"
-            >
-              Home
-            </Link>
-            <span aria-hidden="true">/</span>
-            <Link
-              href="/blog"
-              className="!text-[#475569] !no-underline hover:!text-[#1469b3]"
-            >
-              Blog
-            </Link>
-            <span aria-hidden="true">/</span>
-            <Link
-              href={`/blog?category=${encodeURIComponent(post.category)}`}
-              className="!text-[#475569] !no-underline hover:!text-[#1469b3]"
-            >
-              {post.category}
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="truncate font-semibold text-[#0A0A0A]">
-              {post.title}
-            </span>
-          </nav>
-        </div>
-      </div>
-
       {/* Main Two-Column Article Layout (~70% Article / ~30% Sidebar) */}
       <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">

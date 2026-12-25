@@ -10,10 +10,10 @@ import {
   MapPin,
   Megaphone,
   Monitor,
+  Presentation,
   ShieldCheck,
-  ShoppingBag,
   Star,
-  TrendingUp,
+  Tv,
 } from "lucide-react";
 import { CountUpStat, Reveal } from "@/components/about/AboutMotion";
 import { TeamSection } from "@/components/about/TeamSection";
@@ -28,7 +28,7 @@ export const metadata = {
 
 const companyStats = [
   {
-    value: 29,
+    value: 30,
     suffix: "+",
     label: "Years of Industry Experience",
     sublabel: "Serving brands across India since 1997",
@@ -40,16 +40,16 @@ const companyStats = [
     sublabel: "Across real estate, BFSI, FMCG, telecom & more",
   },
   {
-    value: 500,
+    value: 1500,
     suffix: "+",
     label: "Campaigns Executed",
     sublabel: "Outdoor, digital, transit & live activations",
   },
   {
-    value: 60,
+    value: 300,
     suffix: "+",
     label: "Advertising Locations",
-    sublabel: "40+ outdoor & 20+ indoor spaces across Mumbai",
+    sublabel: "Prime outdoor & indoor spaces across Mumbai & India",
   },
 ];
 
@@ -96,28 +96,28 @@ const coreValues = [
 
 const capabilityCards = [
   {
-    title: "Outdoor\nAdvertising\n(OOH)",
-    image: "/media/ooh-hoardings.webp",
+    title: "OOH",
+    image: "/media/nav-v2-outdoor-media.webp",
     href: "/services/outdoor-media",
     icon: Monitor,
   },
   {
-    title: "Indoor\nAdvertising",
-    image: "/media/service-indoor-media.webp",
-    href: "/services/indoor-media",
-    icon: ShoppingBag,
-  },
-  {
-    title: "Digital\nMarketing",
-    image: "/media/verticals/vertical-digital.webp",
-    href: "/services/digital-marketing",
-    icon: TrendingUp,
+    title: "DOOH",
+    image: "/media/services-hero.webp",
+    href: "/services/outdoor-media",
+    icon: Tv,
   },
   {
     title: "Events &\nEntertainment",
-    image: "/media/service-entertainment.webp",
+    image: "/media/nav-v2-events-entertainment.webp",
     href: "/services/events-entertainment",
     icon: Star,
+  },
+  {
+    title: "Exhibitions &\nConferences",
+    image: "/media/service-exhibitions.webp",
+    href: "/services/exhibitions-conferences",
+    icon: Presentation,
   },
 ];
 
@@ -287,12 +287,22 @@ export default function AboutPage() {
                 </span>
               </h2>
 
-              <p className="mt-5 max-w-[56ch] text-base leading-relaxed text-[#36556d] sm:text-lg">
-                Established in 1997 by Mr Sunil Sethi, Art Media Advertising
-                Pvt Ltd combines strategic media planning, prime locations, and
-                seamless execution to deliver memorable Out-of-Home, digital,
-                and live brand experiences across India
-              </p>
+              <div className="mt-5 max-w-[60ch] space-y-3.5 text-sm leading-relaxed text-[#36556d] sm:text-base lg:text-[1.02rem]">
+                <p>
+                  Sunil Sethi, the Founder of Art Media Advertising Pvt Ltd,
+                  established the company in 1997 with a vision to create
+                  impactful opportunities in the Out-of-Home (OOH) advertising
+                  industry — driven by entrepreneurial vision, deep industry
+                  understanding, and a commitment to innovation
+                </p>
+                <p>
+                  Under his leadership, Art Media Advertising has grown into a
+                  recognised name in outdoor media, expanding its network and
+                  diversifying into Outdoor Media, Events and Entertainment to
+                  build lasting partnerships and meaningful brand visibility
+                  across audiences and markets
+                </p>
+              </div>
 
               {/* Editorial Pull Quote */}
               <blockquote className="mt-7 max-w-[52ch] border-l-[3px] border-[#1469b3] pl-5 text-[0.95rem] font-medium italic leading-relaxed text-[#081A2E] sm:text-lg">
@@ -449,19 +459,19 @@ export default function AboutPage() {
                 your brand where people actually look
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-8 flex flex-nowrap items-center gap-2 sm:flex-wrap sm:gap-3.5">
                 <Link
                   href="/contact"
-                  className="inline-flex shrink-0 items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-[#081A2E] shadow-lg transition-transform duration-300 hover:-translate-y-0.5 hover:bg-[#EEF5FC] !no-underline"
+                  className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wide text-[#081A2E] shadow-lg transition-transform duration-300 hover:-translate-y-0.5 hover:bg-[#EEF5FC] !no-underline sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-sm sm:tracking-wider"
                 >
                   Let&apos;s Talk
-                  <ArrowRight className="h-4 w-4 text-[#1469b3]" aria-hidden="true" />
+                  <ArrowRight className="h-3.5 w-3.5 text-[#1469b3] sm:h-4 sm:w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/contact#book"
-                  className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-white/35 bg-white/10 px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-white backdrop-blur-sm transition-colors hover:bg-white/20 !text-white !no-underline"
+                  className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/35 bg-white/10 px-4 py-2.5 text-[11px] font-bold uppercase tracking-wide text-white backdrop-blur-sm transition-colors hover:bg-white/20 !text-white !no-underline sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-sm sm:tracking-wider"
                 >
-                  <Calendar className="h-4 w-4" aria-hidden="true" />
+                  <Calendar className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                   Schedule a Call
                 </Link>
               </div>
@@ -508,7 +518,7 @@ export default function AboutPage() {
 
           {/* Bottom Format Strip */}
           <div className="relative z-10 border-t border-white/15 bg-[#081A2E]/60 px-5 py-4 backdrop-blur-sm sm:px-8 lg:px-12 xl:px-16">
-            <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-[11px] font-bold uppercase tracking-[0.22em] text-white/70">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-center text-[10px] font-bold uppercase tracking-[0.16em] text-white/75 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-8 sm:text-[11px] sm:tracking-[0.22em]">
               <span>Billboards</span>
               <span>Digital OOH</span>
               <span>Metro &amp; Bus Transit</span>

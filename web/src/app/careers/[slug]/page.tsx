@@ -28,20 +28,9 @@ export default async function Job({ params }: Props) {
   const job = await read((await params).slug);
   return (
     <main className="editorial font-sans">
-      <header className="w-full border-b border-[#CDDFED] bg-gradient-to-br from-[#EAF3FB] via-[#F2F8FD] to-white pt-32 pb-14">
-        <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
-          <nav
-            aria-label="Breadcrumb"
-            className="font-sans text-xs font-medium text-[#385369]"
-          >
-            <Link href="/">Home</Link>
-            <span> / </span>
-            <Link href="/careers">Careers</Link>
-            <span> / </span>
-            {job.title}
-          </nav>
-
-          <div className="mt-5 flex flex-wrap items-center gap-2">
+      <header className="w-full border-b border-[#CDDFED] bg-gradient-to-br from-[#EAF3FB] via-[#F2F8FD] to-white pt-24 pb-10 sm:pt-32 sm:pb-14">
+        <div className="w-full px-4 sm:px-10 lg:px-16 xl:px-20">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center rounded-full border border-[#D4E3F0] bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#1668B2]">
               {job.department}
             </span>
@@ -71,7 +60,7 @@ export default async function Job({ params }: Props) {
         </div>
       </header>
 
-      <div className="page-body w-full space-y-14 px-6 sm:px-10 lg:px-16 xl:px-20">
+      <div className="page-body w-full space-y-10 px-4 sm:space-y-14 sm:px-10 lg:px-16 xl:px-20">
         <section className="rounded-3xl border border-[#DCE6EF] bg-[#F8FAFC] p-6 sm:p-8 lg:p-10">
           <h2 className="font-display font-bold tracking-tight text-[#0A0A0A]">
             About the{" "}

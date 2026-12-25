@@ -306,7 +306,7 @@ export function ApplicationForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="relative overflow-hidden rounded-3xl border border-[#DCE6EF] bg-white p-6 shadow-[0_24px_60px_-28px_rgba(16,38,56,0.18)] sm:p-8"
+      className="relative overflow-hidden rounded-3xl border border-[#DCE6EF] bg-white p-4 shadow-[0_24px_60px_-28px_rgba(16,38,56,0.18)] sm:p-8"
     >
       {/* Top Progress Bar */}
       <div
@@ -320,7 +320,7 @@ export function ApplicationForm({
       </div>
 
       {/* Visual Stepper Header */}
-      <nav aria-label="Application progress" className="mb-8 pt-1">
+      <nav aria-label="Application progress" className="mb-6 pt-1 sm:mb-8">
         <ol className="relative grid grid-cols-3">
           <div
             className="pointer-events-none absolute left-[16.66%] right-[16.66%] top-[18px] h-[2px] rounded-full bg-[#E5ECF2]"

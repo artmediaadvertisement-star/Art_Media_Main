@@ -35,7 +35,7 @@ export function CoreStrengthsSection() {
     <section
       id="core-strengths"
       aria-labelledby="core-strengths-heading"
-      className="w-full overflow-hidden bg-white pt-14 sm:pt-16 lg:pt-20"
+      className="w-full overflow-hidden bg-white pt-10 sm:pt-14 lg:pt-20"
     >
       {/* Section Heading */}
       <motion.div
@@ -43,7 +43,7 @@ export function CoreStrengthsSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: "some" }}
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className="mb-8 flex w-full flex-col items-center px-5 text-center sm:mb-10 sm:px-8 lg:px-12 xl:px-16"
+        className="mb-6 flex w-full flex-col items-center px-4 text-center sm:mb-8 sm:px-8 lg:mb-10 lg:px-12 xl:px-16"
       >
         <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#1469b3]">
           <span
@@ -58,7 +58,7 @@ export function CoreStrengthsSection() {
         </div>
         <h2
           id="core-strengths-heading"
-          className="font-display mt-3 text-3xl font-extrabold leading-tight tracking-tight text-[#081A2E] sm:text-4xl lg:text-[2.85rem]"
+          className="font-display mt-2 text-2xl font-extrabold leading-tight tracking-tight text-[#081A2E] sm:mt-3 sm:text-4xl lg:text-[2.85rem]"
         >
           Our Core <span className="italic text-[#1469b3]">Strengths</span>
         </h2>
@@ -77,7 +77,7 @@ export function CoreStrengthsSection() {
               delay: idx * 0.1,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className={`group relative flex min-h-[290px] flex-col items-center justify-center overflow-hidden px-7 py-12 text-center text-white sm:min-h-[330px] sm:px-10 sm:py-14 lg:min-h-[360px] lg:px-12 ${bgClass}`}
+            className={`group relative flex min-h-0 flex-col items-center justify-center overflow-hidden px-5 py-7 text-center text-white sm:px-8 sm:py-10 md:min-h-[300px] lg:min-h-[360px] lg:px-12 lg:py-14 ${bgClass}`}
           >
             {/* Giant subtle index watermark */}
             <span
@@ -88,20 +88,20 @@ export function CoreStrengthsSection() {
             </span>
 
             {/* Crisp Icon Badge */}
-            <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/25 bg-white/10 text-white backdrop-blur-sm transition-all duration-300 group-hover:scale-110 group-hover:bg-white group-hover:text-[#1469b3]">
-              <Icon className="h-7 w-7" aria-hidden="true" />
+            <div className="relative z-10 flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-white/10 text-white backdrop-blur-sm transition-all duration-300 group-hover:scale-110 group-hover:bg-white group-hover:text-[#1469b3] sm:h-14 sm:w-14 sm:rounded-2xl">
+              <Icon className="h-5 w-5 sm:h-7 sm:w-7" aria-hidden="true" />
             </div>
 
-            <h3 className="relative z-10 mt-6 font-display text-lg font-extrabold uppercase tracking-[0.14em] text-white sm:text-xl">
+            <h3 className="relative z-10 mt-3.5 font-display text-base font-extrabold uppercase tracking-[0.12em] text-white sm:mt-6 sm:text-xl sm:tracking-[0.14em]">
               {title}
             </h3>
 
             <div
               aria-hidden="true"
-              className="relative z-10 mt-3 h-[2px] w-10 rounded-full bg-[#BAE6FD] transition-all duration-300 group-hover:w-20"
+              className="relative z-10 mt-2 h-[2px] w-8 rounded-full bg-[#BAE6FD] transition-all duration-300 group-hover:w-20 sm:mt-3 sm:w-10"
             />
 
-            <p className="relative z-10 mt-4 max-w-[38ch] text-sm leading-relaxed text-white/88 sm:text-[0.95rem]">
+            <p className="relative z-10 mt-2.5 max-w-[38ch] text-xs leading-relaxed text-white/88 sm:mt-4 sm:text-[0.95rem]">
               {description}
             </p>
           </motion.article>

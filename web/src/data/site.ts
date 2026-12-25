@@ -46,7 +46,7 @@ export const siteConfig: SiteConfig = {
       {label:"All services",description:"Browse the complete service directory",href:"/services",previewSrc:"/media/nav-v2-all-services.webp",previewAlt:"Integrated OOH, transit, and digital media network"},
       ...services.slice(0,6).map(service=>({label:service.title,description:service.intro,href:"/services/"+service.slug,previewSrc:solutionPreviewImages[service.slug] ?? "/media/"+service.image+".webp",previewAlt:service.title,previewCaption:service.planning}))
     ]},
-    {label:"Projects",href:"/portfolio"},{label:"Blogs",href:"/blog"},{label:"Awards",href:"/awards-recognition"},
+    {label:"Projects",href:"/projects"},{label:"Blogs",href:"/blog"},{label:"Awards",href:"/awards-recognition"},
     {label:"Contact Us",href:"/contact"}
   ]
 };

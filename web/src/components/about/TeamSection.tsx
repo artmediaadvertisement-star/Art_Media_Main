@@ -147,7 +147,7 @@ export function TeamSection() {
           </h2>
         </motion.div>
 
-        <div className="grid w-full grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-6 lg:gap-5">
+        <div className="grid w-full grid-cols-3 gap-2.5 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-6 lg:gap-5">
           {teamData.map((member, index) => (
             <motion.div
               key={member.name}
@@ -159,9 +159,9 @@ export function TeamSection() {
                 delay: (index % 6) * 0.06,
                 ease: [0.21, 0.47, 0.32, 0.98],
               }}
-              className="group flex flex-col items-center justify-start gap-2.5 sm:gap-3"
+              className="group flex flex-col items-center justify-start gap-1.5 sm:gap-3"
             >
-              <div className="aspect-square w-full overflow-hidden rounded-xl bg-[#F6F8FB] sm:rounded-2xl">
+              <div className="aspect-square w-full overflow-hidden rounded-lg bg-[#F6F8FB] sm:rounded-2xl">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
@@ -172,34 +172,34 @@ export function TeamSection() {
                 />
               </div>
 
-              <div className="flex w-full flex-col items-center justify-center gap-1 text-center">
+              <div className="flex w-full flex-col items-center justify-center gap-0.5 text-center sm:gap-1">
                 <div className="flex flex-col items-center justify-center gap-0.5">
-                  <h3 className="font-display text-sm font-bold leading-snug text-[#081A2E] sm:text-base">
+                  <h3 className="font-display text-[11px] font-bold leading-tight text-[#081A2E] sm:text-base sm:leading-snug">
                     {member.name}
                   </h3>
-                  <p className="text-[11px] font-normal leading-snug text-[#4B5563] sm:text-xs">
+                  <p className="text-[9px] font-normal leading-tight text-[#4B5563] sm:text-xs sm:leading-snug">
                     {member.role}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-0.5 sm:gap-1.5">
                   <a
                     href={`mailto:${member.email}`}
                     aria-label={`Email ${member.name}`}
                     title={member.email}
-                    className="rounded-full p-2 text-[#475569] transition-colors hover:bg-[#EEF5FC] hover:text-[#1469b3]"
+                    className="rounded-full p-1 text-[#475569] transition-colors hover:bg-[#EEF5FC] hover:text-[#1469b3] sm:p-2"
                   >
-                    <Mail size={16} />
+                    <Mail size={14} className="sm:h-4 sm:w-4" />
                   </a>
                   {member.linkedin ? (
                     <a
                       href={member.linkedin}
                       aria-label={`${member.name} LinkedIn`}
-                      className="rounded-full p-2 text-[#475569] transition-colors hover:bg-[#EEF5FC] hover:text-[#1469b3]"
+                      className="rounded-full p-1 text-[#475569] transition-colors hover:bg-[#EEF5FC] hover:text-[#1469b3] sm:p-2"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      <LinkedinIcon size={16} />
+                      <LinkedinIcon size={14} />
                     </a>
                   ) : null}
                 </div>

@@ -55,9 +55,9 @@ function MarqueeRow({
   direction: "left" | "right";
 }) {
   return (
-    <div className="clients-marquee group flex w-full overflow-hidden py-1">
+    <div className="clients-marquee group flex w-full overflow-hidden py-0.5 sm:py-1">
       <div
-        className={`flex w-max items-center gap-6 px-3 sm:gap-8 sm:px-4 ${
+        className={`flex w-max items-center gap-3 px-2 sm:gap-6 sm:px-3 lg:gap-8 lg:px-4 ${
           direction === "left"
             ? "clients-marquee-left"
             : "clients-marquee-right"
@@ -67,14 +67,14 @@ function MarqueeRow({
           <div
             key={`${client.id}-${index}`}
             aria-hidden={index >= clients.length || undefined}
-            className="flex h-16 w-[150px] shrink-0 items-center justify-center px-3 sm:w-[175px]"
+            className="flex h-12 w-[112px] shrink-0 items-center justify-center px-2 sm:h-14 sm:w-[150px] sm:px-3 lg:h-16 lg:w-[175px]"
           >
             <img
               src={client.src}
               alt={client.name}
               loading="lazy"
               draggable={false}
-              className="max-h-11 w-auto max-w-[130px] object-contain mix-blend-multiply select-none sm:max-h-12 sm:max-w-[145px]"
+              className="max-h-9 w-auto max-w-[96px] object-contain mix-blend-multiply select-none sm:max-h-11 sm:max-w-[130px] lg:max-h-12 lg:max-w-[145px]"
             />
           </div>
         ))}
@@ -88,7 +88,7 @@ export function ClientsMarqueeSection() {
     <section
       id="clients"
       aria-labelledby="clients-heading"
-      className="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
+      className="relative overflow-hidden bg-white py-10 sm:py-14 lg:py-24"
     >
       <style>{`
         @keyframes clientsMarqueeLeft {
@@ -127,7 +127,7 @@ export function ClientsMarqueeSection() {
         />
       </div>
 
-      <div className="mt-12 space-y-6 sm:space-y-8">
+      <div className="mt-7 space-y-3 sm:mt-10 sm:space-y-6 lg:mt-12 lg:space-y-8">
         <MarqueeRow clients={rowOneClients} direction="left" />
         <MarqueeRow clients={rowTwoClients} direction="right" />
         <MarqueeRow clients={rowThreeClients} direction="left" />

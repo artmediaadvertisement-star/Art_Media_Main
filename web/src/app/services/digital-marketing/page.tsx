@@ -31,7 +31,7 @@ const pillars = [
     description:
       "Strengthen search visibility with targeted keyword strategy so high-intent customers discover your brand at the top of search results",
     icon: Search,
-    accent: "bg-[#081A2E] text-[#BAE6FD]",
+    accent: "bg-[#EEF5FC] text-[#1469b3]",
     ring: "border-[#DCE6EF] hover:border-[#1469b3]/45",
   },
   {
@@ -40,7 +40,7 @@ const pillars = [
     description:
       "Map your ideal audience through precise market segmentation across age, location, interests, behavior, and buying intent",
     icon: Users,
-    accent: "bg-[#1469b3] text-white",
+    accent: "bg-[#EEF5FC] text-[#1469b3]",
     ring: "border-[#DCE6EF] hover:border-[#1469b3]/45",
   },
   {
@@ -225,34 +225,34 @@ export default function DigitalMarketingPage() {
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-5">
           {pillars.map(({ number, title, description, icon: Icon, accent, ring }) => (
             <article
               key={number}
-              className={`group relative overflow-hidden rounded-3xl border bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:p-8 ${ring}`}
+              className={`group relative overflow-hidden rounded-2xl border bg-white p-3.5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md sm:rounded-3xl sm:p-6 lg:p-8 ${ring}`}
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none select-none absolute -bottom-4 right-5 font-display text-[5.5rem] font-black leading-none tracking-tighter text-[#081A2E]/[0.04] transition-transform duration-500 group-hover:-translate-y-1 sm:text-[6.5rem]"
+                className="pointer-events-none select-none absolute -bottom-3 right-3 font-display text-[3.5rem] font-black leading-none tracking-tighter text-[#081A2E]/[0.04] transition-transform duration-500 group-hover:-translate-y-1 sm:-bottom-4 sm:right-5 sm:text-[6.5rem]"
               >
                 {number}
               </span>
 
-              <div className="relative z-10 flex items-center justify-between gap-4">
+              <div className="relative z-10 flex items-center justify-between gap-2 sm:gap-4">
                 <div
-                  className={`flex h-12 w-12 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-105 ${accent}`}
+                  className={`flex h-9 w-9 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12 sm:rounded-2xl ${accent}`}
                 >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
+                  <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                 </div>
-                <span className="font-display text-lg font-extrabold tabular-nums text-[#1469b3]">
+                <span className="font-display text-sm font-extrabold tabular-nums text-[#1469b3] sm:text-lg">
                   {number}
                 </span>
               </div>
 
-              <h3 className="relative z-10 mt-5 font-display text-xl font-extrabold tracking-tight text-[#081A2E] sm:text-2xl">
+              <h3 className="relative z-10 mt-3 font-display text-sm font-extrabold leading-snug tracking-tight text-[#081A2E] sm:mt-5 sm:text-xl lg:text-2xl">
                 {title}
               </h3>
-              <p className="relative z-10 mt-2.5 max-w-[48ch] text-sm leading-relaxed text-[#475569] sm:text-[0.95rem]">
+              <p className="relative z-10 mt-1.5 max-w-[48ch] text-[11px] leading-snug text-[#475569] sm:mt-2.5 sm:text-sm sm:leading-relaxed lg:text-[0.95rem]">
                 {description}
               </p>
             </article>
@@ -276,7 +276,7 @@ export default function DigitalMarketingPage() {
           </p>
         </div>
 
-        <ol className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6 lg:gap-0">
+        <ol className="mt-8 grid grid-cols-3 gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-6 lg:gap-0">
           {workflowSteps.map((step, idx) => {
             const isBlue = step.tone === "blue";
             return (

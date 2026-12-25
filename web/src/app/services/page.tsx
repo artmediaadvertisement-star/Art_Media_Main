@@ -15,10 +15,11 @@ export const metadata = {
 };
 
 const HIDDEN_ON_SERVICES_PAGE = new Set([
-  "digital-billboards",
   "static-billboards",
   "airport-advertising",
   "street-furniture",
+  "event-management",
+  "celebrity-management",
 ]);
 
 const SERVICE_IMAGES: Record<string, string> = {

@@ -29,29 +29,47 @@ export interface AnimatedTestimonialsProps {
 const defaultTestimonials: Testimonial[] = [
   {
     id: 1,
-    name: "Rajesh Kulkarni",
-    role: "Marketing Head",
-    company: "Leading Real Estate Developer",
+    name: "Ananya Kalia",
+    role: "Google Review",
+    company: "Verified Client",
     content:
-      "Art Media helped us dominate key Mumbai arterial corridors during our flagship launch — their site selection and turnaround speed delivered remarkable walk-in momentum",
+      "Had a wonderful experience with Art Media Advertising! Their digital hoardings and outdoor advertising placements provided excellent visibility and great marketing exposure. Really appreciate their support, professionalism, and contribution — their team made the entire campaign effortless from planning to execution. Highly recommended!",
     rating: 5,
   },
   {
     id: 2,
-    name: "Meera Nair",
-    role: "Brand Director",
-    company: "National Retail Chain",
+    name: "Snehaal Vishwakarma",
+    role: "Google Review",
+    company: "Verified Client",
     content:
-      "From transit wraps and bus shelters to mall activations, their team executed every detail on schedule and kept reporting crystal clear across the entire campaign",
+      "We worked with them for hoardings and corporate event branding — execution was quick and high-quality. The team stayed responsive at every step, coordinated site logistics smoothly, and delivered strong brand visibility right on schedule.",
     rating: 5,
   },
   {
     id: 3,
-    name: "Vikram Deshmukh",
-    role: "VP Growth & Partnerships",
-    company: "BFSI Brand",
+    name: "Pallavi Patil",
+    role: "Google Review",
+    company: "Verified Client",
     content:
-      "Working with a partner that understands both prime outdoor visibility and modern digital extensions made our multi-city campaign cohesive and genuinely measurable",
+      "Reliable, transparent and extremely efficient. Highly recommended for outdoor advertising. Their strategic site recommendations and timely campaign updates gave us complete confidence throughout the booking.",
+    rating: 5,
+  },
+  {
+    id: 4,
+    name: "Arya Raverkar",
+    role: "Google Review",
+    company: "Verified Client",
+    content:
+      "We partnered with them for our hoardings and corporate event branding, and they delivered top-notch quality on a fast turnaround. From creative adaptation to final installation, everything looked sharp and made a real impact.",
+    rating: 5,
+  },
+  {
+    id: 5,
+    name: "Ayush Sinha",
+    role: "Google Review",
+    company: "Verified Client",
+    content:
+      "Had a really good experience with Art Media Advertising! The team is friendly, supportive and great at what they do. Smooth coordination, thoughtful planning, and consistent quality work throughout — would definitely recommend them!",
     rating: 5,
   },
 ];
@@ -120,14 +138,14 @@ export function AnimatedTestimonials({
     <section
       ref={sectionRef}
       id="testimonials"
-      className={`overflow-hidden bg-[#F6F8FB] py-16 sm:py-20 lg:py-24 ${className}`}
+      className={`overflow-hidden bg-[#F6F8FB] py-10 sm:py-14 lg:py-24 ${className}`}
     >
       <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
         <motion.div
           initial="hidden"
           animate={controls}
           variants={containerVariants}
-          className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16 xl:gap-20"
+          className="grid w-full grid-cols-1 items-center gap-7 sm:gap-10 lg:grid-cols-12 lg:gap-16 xl:gap-20"
         >
           {/* Left side: Heading and navigation */}
           <motion.div variants={itemVariants} className="flex flex-col justify-center lg:col-span-5">
@@ -215,18 +233,18 @@ export function AnimatedTestimonials({
           {/* Right side: Testimonial cards */}
           <motion.div
             variants={itemVariants}
-            className="relative min-h-[300px] sm:min-h-[330px] md:min-h-[360px] lg:col-span-7"
+            className="relative grid lg:col-span-7"
           >
             {testimonials.map((testimonial, index) => {
               return (
                 <motion.div
                   key={testimonial.id}
-                  className="absolute inset-0"
-                  initial={{ opacity: 0, x: 60 }}
+                  className="col-start-1 row-start-1"
+                  initial={{ opacity: 0, x: 40 }}
                   animate={{
                     opacity: activeIndex === index ? 1 : 0,
-                    x: activeIndex === index ? 0 : 60,
-                    scale: activeIndex === index ? 1 : 0.94,
+                    x: activeIndex === index ? 0 : 40,
+                    scale: activeIndex === index ? 1 : 0.96,
                   }}
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   style={{
@@ -234,8 +252,8 @@ export function AnimatedTestimonials({
                     pointerEvents: activeIndex === index ? "auto" : "none",
                   }}
                 >
-                  <div className="relative flex h-full flex-col rounded-2xl border border-[#DCE6EF] bg-white p-6 shadow-[0_20px_50px_-24px_rgba(8,26,46,0.22)] sm:p-8">
-                    <div className="mb-5 flex gap-1.5">
+                  <div className="relative flex h-full flex-col rounded-2xl border border-[#DCE6EF] bg-white p-5 shadow-[0_20px_50px_-24px_rgba(8,26,46,0.22)] sm:p-8">
+                    <div className="mb-4 flex gap-1.5 sm:mb-5">
                       {Array(testimonial.rating)
                         .fill(0)
                         .map((_, i) => (
@@ -246,12 +264,12 @@ export function AnimatedTestimonials({
                         ))}
                     </div>
 
-                    <div className="relative mb-6 flex-1">
+                    <div className="relative mb-4 flex-1 sm:mb-6">
                       <Quote
-                        className="absolute -left-2 -top-2 h-8 w-8 rotate-180 text-[#1469b3]/15"
+                        className="absolute -left-2 -top-2 h-7 w-7 rotate-180 text-[#1469b3]/15 sm:h-8 sm:w-8"
                         aria-hidden="true"
                       />
-                      <p className="relative z-10 text-base font-medium leading-relaxed text-[#081A2E] sm:text-lg">
+                      <p className="relative z-10 text-sm font-medium leading-relaxed text-[#081A2E] sm:text-base lg:text-lg">
                         &ldquo;{testimonial.content}&rdquo;
                       </p>
                     </div>
@@ -263,7 +281,9 @@ export function AnimatedTestimonials({
                         {testimonial.name}
                       </h3>
                       <p className="text-xs text-[#64748B] sm:text-sm">
-                        {testimonial.role}, {testimonial.company}
+                        {testimonial.company
+                          ? `${testimonial.role}, ${testimonial.company}`
+                          : testimonial.role}
                       </p>
                     </div>
                   </div>

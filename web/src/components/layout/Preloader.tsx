@@ -3,10 +3,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const STORAGE_KEY = "artmedia_preloader_seen";
-const TOTAL_DURATION_MS = 6400;
-const HOLD_AT_END_MS = 650;
+const TOTAL_DURATION_MS = 7600;
+const HOLD_AT_END_MS = 700;
 const CURTAIN_DURATION_MS = 650;
 const MAX_HYDRATION_DELAY_MS = 10000;
+
+interface QuadrantItem {
+  src: string;
+  alt: string;
+  label: string;
+}
 
 type ReelBeat =
   | {
@@ -19,14 +25,14 @@ type ReelBeat =
       accentWord?: string;
     }
   | {
-      kind: "media";
+      kind: "circle";
       idx: string;
       cat: string;
       beatBg: "normal";
       endPct: number;
-      src: string;
-      alt: string;
-      label: string;
+      title: string;
+      subtitle?: string;
+      items: readonly [QuadrantItem, QuadrantItem, QuadrantItem, QuadrantItem];
     }
   | {
       kind: "logo";
@@ -39,106 +45,160 @@ type ReelBeat =
 const REEL_BEATS: readonly ReelBeat[] = [
   {
     kind: "word",
-    idx: "01 / 12",
+    idx: "01 / 09",
     cat: "KINETIC INTRO",
     beatBg: "normal",
-    endPct: 7,
+    endPct: 8,
     text: "MAKE",
   },
   {
-    kind: "media",
-    idx: "02 / 12",
+    kind: "circle",
+    idx: "02 / 09",
     cat: "OUTDOOR ADVERTISING",
     beatBg: "normal",
-    endPct: 17,
-    src: "/media/ooh-hoardings.webp",
-    alt: "ART MEDIA Highway Billboard",
-    label: "Highway Billboards",
-  },
-  {
-    kind: "media",
-    idx: "03 / 12",
-    cat: "DIGITAL OOH",
-    beatBg: "normal",
-    endPct: 27,
-    src: "/media/services-hero.webp",
-    alt: "ART MEDIA Digital Street Board",
-    label: "Digital & Street Boards",
+    endPct: 24,
+    title: "Outdoor",
+    subtitle: "Advertising",
+    items: [
+      {
+        src: "/media/preloader/outdoor-1.webp",
+        alt: "Sunlit highway unipole billboard",
+        label: "Billboards",
+      },
+      {
+        src: "/media/preloader/outdoor-2.webp",
+        alt: "Curved digital LED outdoor screen",
+        label: "Digital LED",
+      },
+      {
+        src: "/media/preloader/outdoor-3.webp",
+        alt: "Skyscraper outdoor building wrap",
+        label: "Building Wraps",
+      },
+      {
+        src: "/media/preloader/outdoor-4.webp",
+        alt: "Modern glass bus queue shelter",
+        label: "Bus Shelters",
+      },
+    ],
   },
   {
     kind: "word",
-    idx: "04 / 12",
+    idx: "03 / 09",
     cat: "KINETIC INTRO",
     beatBg: "normal",
-    endPct: 34,
+    endPct: 32,
     text: "YOUR",
   },
   {
-    kind: "media",
-    idx: "05 / 12",
+    kind: "circle",
+    idx: "04 / 09",
     cat: "TRANSIT MEDIA",
     beatBg: "normal",
-    endPct: 44,
-    src: "/media/transit/hero-bus-wrap.webp",
-    alt: "ART MEDIA Branded Bus Wrap Transit Media",
-    label: "Bus & Fleet Branding",
-  },
-  {
-    kind: "media",
-    idx: "06 / 12",
-    cat: "STREET FURNITURE",
-    beatBg: "normal",
-    endPct: 54,
-    src: "/media/transit/godrej-vijay-sales-bus-shelter.webp",
-    alt: "ART MEDIA Bus Shelter Advertising",
-    label: "Bus Shelters & Street Furniture",
+    endPct: 48,
+    title: "Transit",
+    subtitle: "Media",
+    items: [
+      {
+        src: "/media/preloader/transit-bus.webp",
+        alt: "Full-wrapped city electric bus",
+        label: "Bus",
+      },
+      {
+        src: "/media/preloader/transit-airport.webp",
+        alt: "Sunlit airport terminal digital totem",
+        label: "Airport",
+      },
+      {
+        src: "/media/preloader/transit-train.webp",
+        alt: "Elevated metro train wrap",
+        label: "Train",
+      },
+      {
+        src: "/media/preloader/transit-cab.webp",
+        alt: "Branded city taxi cab wrap",
+        label: "Cab",
+      },
+    ],
   },
   {
     kind: "word",
-    idx: "07 / 12",
+    idx: "05 / 09",
     cat: "BRAND IMPACT",
     beatBg: "blue",
-    endPct: 61,
+    endPct: 56,
     text: "BRAND",
   },
   {
-    kind: "media",
-    idx: "08 / 12",
+    kind: "circle",
+    idx: "06 / 09",
     cat: "INDOOR MEDIA",
     beatBg: "normal",
-    endPct: 71,
-    src: "/media/service-indoor-media.webp",
-    alt: "ART MEDIA Indoor & Mall Media",
-    label: "Indoor & Mall Media",
-  },
-  {
-    kind: "media",
-    idx: "09 / 12",
-    cat: "EXPERIENTIAL",
-    beatBg: "normal",
-    endPct: 81,
-    src: "/media/service-events.webp",
-    alt: "ART MEDIA Events & Brand Activations",
-    label: "Events & Activations",
+    endPct: 72,
+    title: "Indoor",
+    subtitle: "Media",
+    items: [
+      {
+        src: "/media/preloader/indoor-1.webp",
+        alt: "Luxury shopping mall atrium LED banners",
+        label: "Malls",
+      },
+      {
+        src: "/media/preloader/indoor-2.webp",
+        alt: "Multiplex cinema foyer digital wall",
+        label: "Cinema",
+      },
+      {
+        src: "/media/preloader/indoor-3.webp",
+        alt: "Corporate lobby digital standee totem",
+        label: "Corporate",
+      },
+      {
+        src: "/media/preloader/indoor-4.webp",
+        alt: "Upscale indoor food court digital screens",
+        label: "Food Courts",
+      },
+    ],
   },
   {
     kind: "word",
-    idx: "10 / 12",
+    idx: "07 / 09",
     cat: "SIGNATURE STATEMENT",
     beatBg: "normal",
-    endPct: 88,
+    endPct: 80,
     text: "STAND",
     accentWord: "OUT",
   },
   {
-    kind: "media",
-    idx: "11 / 12",
-    cat: "EXHIBITIONS",
+    kind: "circle",
+    idx: "08 / 09",
+    cat: "EVENTS & ENTERTAINMENT",
     beatBg: "normal",
-    endPct: 95,
-    src: "/media/service-exhibitions.webp",
-    alt: "ART MEDIA Exhibitions & Conferences",
-    label: "Exhibitions & Conferences",
+    endPct: 93,
+    title: "Events &",
+    subtitle: "Entertainment",
+    items: [
+      {
+        src: "/media/preloader/events-1.webp",
+        alt: "Golden-hour luxury brand launch stage",
+        label: "Launches",
+      },
+      {
+        src: "/media/preloader/events-2.webp",
+        alt: "Modern exhibition pavilion showcase",
+        label: "Exhibitions",
+      },
+      {
+        src: "/media/preloader/events-3.webp",
+        alt: "Vibrant live entertainment stage show",
+        label: "Live Shows",
+      },
+      {
+        src: "/media/preloader/events-4.webp",
+        alt: "Red carpet premiere backdrop",
+        label: "Premieres",
+      },
+    ],
   },
   {
     kind: "logo",
@@ -149,9 +209,23 @@ const REEL_BEATS: readonly ReelBeat[] = [
   },
 ];
 
+const QUADRANT_RADIUS = [
+  "rounded-tl-[100%] rounded-tr-[22px] rounded-bl-[22px] rounded-br-[12px]",
+  "rounded-tr-[100%] rounded-tl-[22px] rounded-br-[22px] rounded-bl-[12px]",
+  "rounded-bl-[100%] rounded-tl-[22px] rounded-br-[22px] rounded-tr-[12px]",
+  "rounded-br-[100%] rounded-tr-[22px] rounded-bl-[22px] rounded-tl-[12px]",
+] as const;
+
+const QUADRANT_LABEL_POS = [
+  "right-3 top-3 sm:right-4 sm:top-4",
+  "left-3 top-3 sm:left-4 sm:top-4",
+  "right-3 bottom-3 sm:right-4 sm:bottom-4",
+  "left-3 bottom-3 sm:left-4 sm:bottom-4",
+] as const;
+
 type Phase = "playing" | "hiding" | "done";
 
-export function Preloader() {
+export function Preloader({ forceReplay = false }: { forceReplay?: boolean } = {}) {
   const [phase, setPhase] = useState<Phase>("playing");
   const [progress, setProgress] = useState(0);
   const [started, setStarted] = useState(false);
@@ -196,17 +270,19 @@ export function Preloader() {
   }, [clearTimers]);
 
   useEffect(() => {
-    try {
-      if (
-        document.documentElement.dataset.preloader === "skip" ||
-        window.sessionStorage.getItem(STORAGE_KEY) === "1"
-      ) {
-        document.documentElement.dataset.preloader = "skip";
-        setPhase("done");
-        return;
+    if (!forceReplay) {
+      try {
+        if (
+          document.documentElement.dataset.preloader === "skip" ||
+          window.sessionStorage.getItem(STORAGE_KEY) === "1"
+        ) {
+          document.documentElement.dataset.preloader = "skip";
+          setPhase("done");
+          return;
+        }
+      } catch {
+        // Continue if sessionStorage is unavailable
       }
-    } catch {
-      // Continue if sessionStorage is unavailable
     }
 
     const connection = (
@@ -215,11 +291,12 @@ export function Preloader() {
       }
     ).connection;
     if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      connection?.saveData ||
-      connection?.effectiveType === "2g" ||
-      connection?.effectiveType === "slow-2g" ||
-      performance.now() > MAX_HYDRATION_DELAY_MS
+      !forceReplay &&
+      (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        connection?.saveData ||
+        connection?.effectiveType === "2g" ||
+        connection?.effectiveType === "slow-2g" ||
+        performance.now() > MAX_HYDRATION_DELAY_MS)
     ) {
       try {
         window.sessionStorage.setItem(STORAGE_KEY, "1");
@@ -290,7 +367,7 @@ export function Preloader() {
   const isBlueBeat = phase === "playing" && currentMeta.beatBg === "blue";
   const isHidden = phase === "hiding";
   const activeDotIdx =
-    activeBeat <= 2 ? 0 : activeBeat <= 5 ? 1 : activeBeat <= 8 ? 2 : 3;
+    activeBeat <= 1 ? 0 : activeBeat <= 3 ? 1 : activeBeat <= 5 ? 2 : 3;
   const formattedPct = progress < 10 ? `0${progress}` : String(progress);
 
   const frameClassName = (idx: number) => {
@@ -311,7 +388,7 @@ export function Preloader() {
       role="status"
       aria-live="polite"
       aria-label="ART MEDIA website loading"
-      className="fixed inset-0 z-[9999] flex flex-col items-center justify-between overflow-hidden px-6 pt-[26px] pb-[30px] font-sans"
+      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden p-3 font-sans sm:p-6"
       style={{
         backgroundColor: isBlueBeat ? "#1469b3" : "#FFFFFF",
         color: isBlueBeat ? "#FFFFFF" : "#0A0A0A",
@@ -340,25 +417,52 @@ export function Preloader() {
               </div>
             )}
 
-            {beat.kind === "media" && (
-              <>
-                <div className="relative aspect-[16/9] w-[min(88vw,720px)] overflow-hidden rounded-[18px] border border-black/[0.08] bg-[#0A0A0A] shadow-[0_28px_64px_-22px_rgba(10,10,10,0.32)]">
-                  <img
-                    src={started ? beat.src : undefined}
-                    loading="eager"
-                    decoding="async"
-                    fetchPriority="high"
-                    alt={beat.alt}
-                    className="h-full w-full object-cover transition-transform duration-[2000ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
-                    style={{
-                      transform: activeBeat === idx ? "scale(1)" : "scale(1.04)",
-                    }}
-                  />
+            {beat.kind === "circle" && (
+              <div className="relative aspect-square w-[min(95vw,78svh,660px)] sm:w-[min(90vw,80svh,760px)] lg:w-[min(86vw,82svh,820px)]">
+                {/* 4 Circular Quarter-Petal Bright Visual Quadrants */}
+                <div className="grid h-full w-full grid-cols-2 grid-rows-2 gap-2 sm:gap-3 lg:gap-4">
+                  {beat.items.map((item, qIdx) => (
+                    <div
+                      key={item.src}
+                      className={`relative h-full w-full overflow-hidden border border-[#DCE6EF] bg-[#EEF5FC] shadow-[0_22px_50px_-20px_rgba(8,26,46,0.3)] ${QUADRANT_RADIUS[qIdx]}`}
+                    >
+                      <img
+                        src={started ? item.src : undefined}
+                        loading="eager"
+                        decoding="async"
+                        fetchPriority="high"
+                        alt={item.alt}
+                        className="h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+                        style={{
+                          transform:
+                            activeBeat === idx ? "scale(1)" : "scale(1.07)",
+                        }}
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#081A2E]/25 via-transparent to-transparent"
+                      />
+                      <span
+                        className={`absolute z-10 rounded-full bg-white/92 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#081A2E] shadow-sm backdrop-blur-xs sm:px-3.5 sm:py-1.5 sm:text-xs ${QUADRANT_LABEL_POS[qIdx]}`}
+                      >
+                        {item.label}
+                      </span>
+                    </div>
+                  ))}
                 </div>
-                <div className="mt-4 text-[11px] font-bold uppercase tracking-[0.26em] text-[#1469b3]">
-                  {beat.label}
+
+                {/* Centered Overlapping Hub Badge */}
+                <div className="absolute left-1/2 top-1/2 z-20 flex h-[36%] w-[36%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#1469b3]/20 bg-white p-3 text-center shadow-[0_24px_60px_-14px_rgba(20,105,179,0.45)] ring-[6px] ring-white sm:p-5 sm:ring-[10px] lg:ring-[12px]">
+                  <div className="flex flex-col items-center justify-center font-display text-[clamp(0.95rem,3.4vw,1.95rem)] font-extrabold leading-[1.08] tracking-tight text-[#081A2E]">
+                    <span>{beat.title}</span>
+                    {beat.subtitle ? (
+                      <span className="font-serif-accent font-normal italic text-[#1469b3]">
+                        {beat.subtitle}
+                      </span>
+                    ) : null}
+                  </div>
                 </div>
-              </>
+              </div>
             )}
 
             {beat.kind === "logo" && (
@@ -375,61 +479,6 @@ export function Preloader() {
             )}
           </div>
         ))}
-      </div>
-
-      {/* Bottom Cinema Timecode & Precision Progress Bar */}
-      <div className="z-10 flex w-full max-w-5xl flex-col gap-3">
-        <div className="flex items-center justify-between gap-4 text-[11px] font-semibold uppercase tracking-[0.2em]">
-          <div className="flex min-w-0 items-center gap-3">
-            <span className="shrink-0 font-bold tabular-nums text-[#1469b3]" style={{ color: isBlueBeat ? "#FFFFFF" : "#1469b3" }}>
-              {currentMeta.idx}
-            </span>
-            <span className="truncate opacity-70">{currentMeta.cat}</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5" aria-hidden="true">
-              {[0, 1, 2, 3].map((dotIdx) => (
-                <span
-                  key={dotIdx}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    dotIdx === activeDotIdx
-                      ? "w-6"
-                      : dotIdx < activeDotIdx
-                        ? "w-1.5 opacity-55"
-                        : "w-1.5 opacity-25"
-                  }`}
-                  style={{
-                    backgroundColor:
-                      dotIdx <= activeDotIdx
-                        ? isBlueBeat
-                          ? "#FFFFFF"
-                          : "#1469b3"
-                        : "currentColor",
-                  }}
-                />
-              ))}
-            </div>
-            <span className="w-10 text-right font-bold tabular-nums">
-              {formattedPct}%
-            </span>
-          </div>
-        </div>
-        <div
-          className="h-[3px] w-full overflow-hidden rounded-full"
-          style={{
-            backgroundColor: isBlueBeat
-              ? "rgba(255,255,255,0.28)"
-              : "rgba(10,10,10,0.1)",
-          }}
-        >
-          <div
-            className="h-full rounded-full transition-[width] duration-100 ease-linear"
-            style={{
-              width: `${progress}%`,
-              backgroundColor: isBlueBeat ? "#FFFFFF" : "#1469b3",
-            }}
-          />
-        </div>
       </div>
     </div>
   );

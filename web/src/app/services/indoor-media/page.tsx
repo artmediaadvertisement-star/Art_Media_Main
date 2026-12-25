@@ -1,3 +1,4 @@
+import { managedGalleries, managedCategory } from "@/services/galleryContent";
 import { PageFrame } from "@/components/layout/PageFrame";
 import { ArrowFillButton } from "@/components/ui/ArrowFillButton";
 import {
@@ -14,21 +15,21 @@ const indoorCategories: TransitCategory[] = [
     title: "Elevator & Lift Lobby Screens",
     subtitle: "High-dwell digital screens positioned beside residential and commercial lifts",
     coverSrc: "/media/indoor/indoor-lift-bodyshop.webp",
-    coverAlt: "Digital lift lobby screen — The Body Shop",
+    coverAlt: "Digital lift lobby screen - The Body Shop",
     photos: [
       {
         id: "indoor-lift-bodyshop",
-        title: "Passenger Lift Screen — The Body Shop",
+        title: "Passenger Lift Screen - The Body Shop",
         imageSrc: "/media/indoor/indoor-lift-bodyshop.webp",
         imageAlt: "The Body Shop digital advertising display beside passenger lift",
-        caption: "Lift Lobby Digital Screen — The Body Shop promotional campaign",
+        caption: "Lift Lobby Digital Screen - The Body Shop promotional campaign",
       },
       {
         id: "indoor-lift-benecare",
-        title: "Lift Lobby Screen — Benecare Hospital",
+        title: "Lift Lobby Screen - Benecare Hospital",
         imageSrc: "/media/indoor/indoor-lift-benecare.webp",
         imageAlt: "Benecare Hospital digital screen installed beside residential elevator",
-        caption: "Elevator Lobby Digital Screen — Benecare Hospital campaign",
+        caption: "Elevator Lobby Digital Screen - Benecare Hospital campaign",
       },
     ],
   },
@@ -37,21 +38,21 @@ const indoorCategories: TransitCategory[] = [
     title: "Digital Lobby Standees",
     subtitle: "Freestanding eye-level digital totems inside residential, retail, and corporate lobbies",
     coverSrc: "/media/indoor/indoor-standee-franklin.webp",
-    coverAlt: "Digital standee — Franklin Templeton Mutual Fund",
+    coverAlt: "Digital standee - Franklin Templeton Mutual Fund",
     photos: [
       {
         id: "indoor-standee-franklin",
-        title: "Digital Standee — Franklin Templeton Mutual Fund",
+        title: "Digital Standee - Franklin Templeton Mutual Fund",
         imageSrc: "/media/indoor/indoor-standee-franklin.webp",
         imageAlt: "Franklin Templeton Mutual Fund digital standee display in marble lobby",
-        caption: "Digital Lobby Standee — Franklin Templeton #BeNonStop SIP campaign",
+        caption: "Digital Lobby Standee - Franklin Templeton #BeNonStop SIP campaign",
       },
       {
         id: "indoor-corporate-lobby",
         title: "Corporate Tower Lobby Totem",
         imageSrc: "/media/indoor/indoor-corporate-lobby.webp",
         imageAlt: "Freestanding LED advertising totem in modern corporate office lobby",
-        caption: "Corporate Lobby Media — High-visibility digital totems near elevator bays",
+        caption: "Corporate Lobby Media - High-visibility digital totems near elevator bays",
       },
     ],
   },
@@ -67,7 +68,7 @@ const indoorCategories: TransitCategory[] = [
         title: "Atrium Hanging LED Banners",
         imageSrc: "/media/indoor/indoor-mall-atrium.webp",
         imageAlt: "Contemporary mall atrium showcasing vertical cobalt-blue LED banners",
-        caption: "Shopping Mall Atriums — Multi-level suspended digital banners with high footfall visibility",
+        caption: "Shopping Mall Atriums - Multi-level suspended digital banners with high footfall visibility",
       },
     ],
   },
@@ -83,7 +84,7 @@ const indoorCategories: TransitCategory[] = [
         title: "Cinema Lobby Digital Wall & Totems",
         imageSrc: "/media/indoor/indoor-cinema-foyer.webp",
         imageAlt: "Modern cinema foyer with backlit digital poster totems and curved LED screen",
-        caption: "Multiplex & Cinema Foyers — High-attention branding during peak pre-show dwell time",
+        caption: "Multiplex & Cinema Foyers - High-attention branding during peak pre-show dwell time",
       },
     ],
   },
@@ -99,7 +100,7 @@ const indoorCategories: TransitCategory[] = [
         title: "Dining Concourse Digital Displays",
         imageSrc: "/media/indoor/indoor-food-court.webp",
         imageAlt: "Modern mall food court featuring pillar-mounted screens and backlit totems",
-        caption: "Food Courts & Retail Concourses — Sustained brand visibility where shoppers dine and relax",
+        caption: "Food Courts & Retail Concourses - Sustained brand visibility where shoppers dine and relax",
       },
     ],
   },
@@ -111,7 +112,9 @@ export const metadata = {
   alternates: { canonical: "/services/indoor-media" },
 };
 
-export default function IndoorMediaPage() {
+export default async function IndoorMediaPage() {
+  const managed = await managedGalleries("indoor-media");
+  const visibleCategories = indoorCategories.map(category => managedCategory(category, managed?.find(section => section.id === "indoor-media:" + category.id))).filter(category => category.photos.length);
   return (
     <PageFrame
       title={indoorItem.title}
@@ -139,7 +142,7 @@ export default function IndoorMediaPage() {
         <div className="lg:col-span-6">
           <p className="text-base leading-relaxed text-[#36556d] sm:text-[1.05rem]">
             From residential elevator screens and lobby digital standees to
-            shopping mall atriums, multiplex foyers, and dining concourses — our
+            shopping mall atriums, multiplex foyers, and dining concourses - our
             indoor media network puts your brand in front of captive audiences
             with sustained dwell time
           </p>
@@ -168,7 +171,7 @@ export default function IndoorMediaPage() {
         <p className="mt-2.5 text-sm text-[#36556d] sm:text-base">
           Select any category card below to open its full campaign gallery
         </p>
-        <TransitCategoryGallery categories={indoorCategories} />
+        <TransitCategoryGallery categories={visibleCategories} />
       </section>
     </PageFrame>
   );

@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { makeResumePdf } from './resume-fixture.mjs';
@@ -219,4 +220,40 @@ test('campaign gallery protects changes and validates WebP uploads', async () =>
   assert.equal((await call('/admin/gallery', 'POST', {
     ...metadata, dataUrl: 'data:image/webp;base64,AA==',
   }, token)).status, 400);
+});
+
+test('managed gallery sections, newest first, covers, deduplication and archive', async()=>{
+  const get=async()=>{const r=await call('/gallery/sections');assert.equal(r.status,200);return (await r.json()).sections;};
+  const all=await get();assert.equal(all.length,39);
+  assert.ok(all.find(s=>s.id==='transit-media:bqs').images.length>0);
+  assert.ok(all.find(s=>s.id.startsWith('awards:')).images.length>0);
+  const session=await call('/auth/login','POST',{email:process.env.BOOTSTRAP_ADMIN_EMAIL,password:process.env.BOOTSTRAP_ADMIN_PASSWORD});
+  assert.equal(session.status,200);const {token}=await session.json();
+  const section='outdoor-media:static', second='projects:real-estate';
+  const metadata={title:'QA image one',imageAlt:'QA placement',summary:'isolated gallery test',category:'roadside',categoryLabel:'Roadside',industry:'Real Estate',services:['outdoor-media'],sections:[section,second]};
+  const bytes=await readFile(new URL('../web/public/media/about-banner.webp',import.meta.url));
+  const bytes2=await readFile(new URL('../web/public/media/contact-hero.webp',import.meta.url));
+  const upload=(b,overrides={})=>call('/admin/gallery','POST',{...metadata,...overrides,dataUrl:'data:image/webp;base64,'+b.toString('base64')},token);
+  const r1=await upload(bytes);assert.equal(r1.status,201);const a=(await r1.json()).image;
+  const r2=await upload(bytes2,{title:'QA image two'});assert.equal(r2.status,201);const b=(await r2.json()).image;
+  const getSection=async id=>(await get()).find(s=>s.id===id);
+  const patch=(id,body)=>call('/admin/gallery/'+id,'PATCH',body,token);
+  assert.deepEqual((await getSection(section)).images.slice(0,2).map(p=>p.id),[b.id,a.id]);
+  assert.equal((await patch(a.id,{action:'cover',section})).status,200);
+  let gallery=await getSection(section);assert.equal(gallery.coverId,a.id);assert.equal(gallery.images[0].id,b.id);
+  const duplicate=await upload(bytes,{sections:['indoor-media:mall-atriums']});assert.equal(duplicate.status,200);
+  assert.equal((await duplicate.json()).image.id,a.id);
+  assert.equal((await getSection('indoor-media:mall-atriums')).images[0].id,a.id);
+  assert.equal((await patch(a.id,{action:'move-top',section})).status,200);
+  assert.equal((await getSection(section)).images[0].id,a.id);
+  assert.equal((await patch(a.id,{action:'unassign',section})).status,200);
+  assert.equal((await getSection(section)).coverId,b.id);
+  assert.ok((await getSection(second)).images.some(p=>p.id===a.id));
+  assert.equal((await call('/admin/gallery/'+b.id,'DELETE',undefined,token)).status,204);
+  assert.ok(!(await getSection(section)).images.some(p=>p.id===b.id));
+  assert.equal((await patch(b.id,{action:'restore'})).status,200);
+  assert.ok((await getSection(section)).images.some(p=>p.id===b.id));
+  assert.equal((await call('/gallery/'+a.id+'/image')).status,200);
+  assert.equal((await call('/admin/gallery/'+a.id,'DELETE',undefined,token)).status,204);
+  assert.equal((await call('/admin/gallery/'+b.id,'DELETE',undefined,token)).status,204);
 });

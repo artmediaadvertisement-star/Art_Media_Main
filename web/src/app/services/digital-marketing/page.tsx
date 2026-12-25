@@ -1,3 +1,4 @@
+import { managedGalleries, managedCategory } from "@/services/galleryContent";
 import {
   ArrowRight,
   MousePointerClick,
@@ -76,7 +77,7 @@ const digitalCategories: TransitCategory[] = [
         title: "Social Media & Interactive Content",
         imageSrc: "/media/digital/dm-social.webp",
         imageAlt: "Creative agency team crafting interactive social media campaigns",
-        caption: "Social Media & Content — Campaign planning, reels, and interactive creative direction",
+        caption: "Social Media & Content - Campaign planning, reels, and interactive creative direction",
       },
     ],
   },
@@ -92,7 +93,7 @@ const digitalCategories: TransitCategory[] = [
         title: "SEO & Search Visibility",
         imageSrc: "/media/digital/dm-seo.webp",
         imageAlt: "Laptop showing upward search growth analytics",
-        caption: "SEO & Search Campaigns — Technical optimization and keyword ranking growth",
+        caption: "SEO & Search Campaigns - Technical optimization and keyword ranking growth",
       },
     ],
   },
@@ -108,7 +109,7 @@ const digitalCategories: TransitCategory[] = [
         title: "Targeted Paid & Display Advertising",
         imageSrc: "/media/digital/dm-ads.webp",
         imageAlt: "Digital strategist workspace with geographic ad targeting maps",
-        caption: "Performance & Display Ads — Precision targeting across cities and audience segments",
+        caption: "Performance & Display Ads - Precision targeting across cities and audience segments",
       },
     ],
   },
@@ -124,7 +125,7 @@ const digitalCategories: TransitCategory[] = [
         title: "Mobile-First Brand Experiences",
         imageSrc: "/media/digital/dm-mobile.webp",
         imageAlt: "Smartphone displaying crisp modern mobile website experience",
-        caption: "Mobile & Web Experiences — Responsive landing pages built for effortless engagement",
+        caption: "Mobile & Web Experiences - Responsive landing pages built for effortless engagement",
       },
     ],
   },
@@ -140,7 +141,7 @@ const digitalCategories: TransitCategory[] = [
         title: "Campaign Measurement & Reporting",
         imageSrc: "/media/digital/dm-analytics.webp",
         imageAlt: "Professionals reviewing widescreen campaign analytics dashboard",
-        caption: "Analytics & Strategy — Transparent performance reviews and campaign iteration",
+        caption: "Analytics & Strategy - Transparent performance reviews and campaign iteration",
       },
     ],
   },
@@ -152,7 +153,9 @@ export const metadata = {
   alternates: { canonical: "/services/digital-marketing" },
 };
 
-export default function DigitalMarketingPage() {
+export default async function DigitalMarketingPage() {
+  const managed = await managedGalleries("digital-marketing");
+  const visibleCategories = digitalCategories.map(category => managedCategory(category, managed?.find(section => section.id === "digital-marketing:" + category.id))).filter(category => category.photos.length);
   return (
     <PageFrame
       title={digitalItem.title}
@@ -182,7 +185,7 @@ export default function DigitalMarketingPage() {
           <p className="text-base leading-relaxed text-[#36556d] sm:text-[1.05rem]">
             From social media, email, and web-based advertising to SEO and
             mobile-first landing experiences, our digital marketing team extends
-            your campaign beyond the street — turning visibility into measurable
+            your campaign beyond the street - turning visibility into measurable
             engagement and growth
           </p>
           <div className="mt-7 [&_a]:!no-underline">
@@ -323,7 +326,7 @@ export default function DigitalMarketingPage() {
         <p className="mt-2.5 text-sm text-[#36556d] sm:text-base">
           Select any category card below to inspect our digital capabilities
         </p>
-        <TransitCategoryGallery categories={digitalCategories} />
+        <TransitCategoryGallery categories={visibleCategories} />
       </section>
     </PageFrame>
   );

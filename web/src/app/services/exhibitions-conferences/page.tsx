@@ -1,3 +1,4 @@
+import { managedGalleries, managedEvent } from "@/services/galleryContent";
 import { PageFrame } from "@/components/layout/PageFrame";
 import { ArrowFillButton } from "@/components/ui/ArrowFillButton";
 import {
@@ -18,7 +19,7 @@ const exhibitionPhotos: EventPhotoItem[] = Array.from(
       id: `expo-${num}`,
       src: `/media/exhibitions/expo-${num}.webp`,
       alt: `Exhibition pavilion and trade showcase branding moment ${i + 1}`,
-      caption: "NESCO Annapoorna 2026 — Exhibition & Trade Showcase",
+      caption: "NESCO Annapoorna 2026 - Exhibition & Trade Showcase",
     };
   },
 );
@@ -30,7 +31,7 @@ const conferencePhotos: EventPhotoItem[] = [
       id: `etgbs-${num}`,
       src: `/media/exhibitions/etgbs-${num}.webp`,
       alt: `ET GBS Conference in Delhi photo ${i + 1}`,
-      caption: "ET GBS Conference in Delhi — Brand Presence & Summit Highlights",
+      caption: "ET GBS Conference in Delhi - Brand Presence & Summit Highlights",
     };
   }),
   ...Array.from({ length: 12 }, (_, i) => {
@@ -39,7 +40,7 @@ const conferencePhotos: EventPhotoItem[] = [
       id: `bhoomi-${num}`,
       src: `/media/exhibitions/bhoomi-${num}.webp`,
       alt: `Bhoomi Trivedi press conference photo ${i + 1}`,
-      caption: "Bhoomi Trivedi Press Conference — Stage & Media Highlights",
+      caption: "Bhoomi Trivedi Press Conference - Stage & Media Highlights",
     };
   }),
 ];
@@ -50,7 +51,10 @@ export const metadata = {
   alternates: { canonical: "/services/exhibitions-conferences" },
 };
 
-export default function ExhibitionsConferencesPage() {
+export default async function ExhibitionsConferencesPage() {
+  const sections=await managedGalleries("exhibitions-conferences");
+  const exhibition=sections?.find(s=>s.id.endsWith(":exhibitions"));
+  const conference=sections?.find(s=>s.id.endsWith(":conferences"));
   return (
     <PageFrame
       title={exhItem.title}
@@ -79,7 +83,7 @@ export default function ExhibitionsConferencesPage() {
         <div className="lg:col-span-6">
           <p className="text-base leading-relaxed text-[#36556d] sm:text-[1.05rem]">
             From flagship trade exhibitions and custom brand pavilions to
-            national leadership summits and press conferences — we design,
+            national leadership summits and press conferences - we design,
             brand, and execute cohesive environments where buyers, speakers, and
             sponsors connect in person
           </p>
@@ -123,7 +127,7 @@ export default function ExhibitionsConferencesPage() {
           </p>
         </div>
 
-        <EventsPhotoGrid photos={exhibitionPhotos} />
+        <EventsPhotoGrid photos={managedEvent(exhibition,exhibitionPhotos)} coverId={exhibition?.coverId} />
       </section>
 
       {/* Section 2: Conferences (matching Transit Media category cards) */}
@@ -151,7 +155,7 @@ export default function ExhibitionsConferencesPage() {
           </p>
         </div>
 
-        <EventsPhotoGrid photos={conferencePhotos} />
+        <EventsPhotoGrid photos={managedEvent(conference,conferencePhotos)} coverId={conference?.coverId} />
       </section>
     </PageFrame>
   );

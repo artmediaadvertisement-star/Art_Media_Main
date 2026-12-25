@@ -40,6 +40,12 @@ jobs:
       - name: Start isolated API
         env:
           OBJECT_STORAGE_PROVIDER: railway
+          MEDIA_S3_BUCKET: media-test
+          MEDIA_S3_ENDPOINT: https://storage.invalid
+          MEDIA_S3_ACCESS_KEY_ID: isolated-test
+          MEDIA_S3_SECRET_ACCESS_KEY: isolated-test
+          MEDIA_S3_REGION: auto
+          MEDIA_S3_URL_STYLE: virtual-host
           CV_S3_BUCKET: cv-test
           CV_S3_ENDPOINT: https://storage.invalid
           CV_S3_ACCESS_KEY_ID: isolated-test

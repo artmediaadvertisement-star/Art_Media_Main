@@ -21,6 +21,7 @@ export interface PortfolioGroup {
   name: string;
   subtitle?: string;
   photos: PortfolioPhoto[];
+  coverId?:string|null;
 }
 
 function getBentoSpan(index: number, total: number): string {
@@ -115,7 +116,7 @@ export function PortfolioGallery({ groups }: { groups: PortfolioGroup[] }) {
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {groups.map((group) => {
-                const cover = group.photos[0];
+                const cover = group.photos.find(p=>p.id===group.coverId)??group.photos[0];
                 return (
                   <button
                     key={group.name}

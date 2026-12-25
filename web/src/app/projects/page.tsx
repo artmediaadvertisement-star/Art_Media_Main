@@ -1,3 +1,4 @@
+import { managedGalleries } from "@/services/galleryContent";
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -228,6 +229,14 @@ function isTransitMedia(photo: PortfolioPhoto): boolean {
 }
 
 async function ProjectGalleries() {
+  const managed = await managedGalleries("projects");
+  if(managed) {
+    const groups=PROJECT_CATEGORIES.flatMap(cat=>{
+      const section=managed.find(s=>s.label===cat.name);
+      return section?.images.length?[{name:cat.name,subtitle:cat.subtitle,photos:section.images,coverId:section.coverId}]:[];
+    });
+    return <div className="page-body w-full px-6 sm:px-10 lg:px-16 xl:px-20"><PortfolioGallery groups={groups}/></div>;
+  }
   const entries = await portfolioEntries();
   const buckets = new Map<ProjectCategoryName, PortfolioPhoto[]>();
 

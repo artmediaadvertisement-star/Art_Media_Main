@@ -10,7 +10,7 @@ export interface EventPhotoItem {
   caption?: string;
 }
 
-export function EventsPhotoGrid({ photos }: { photos: EventPhotoItem[] }) {
+export function EventsPhotoGrid({ photos, coverId }: { photos: EventPhotoItem[]; coverId?: string|null }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   useEffect(() => {
@@ -35,8 +35,8 @@ export function EventsPhotoGrid({ photos }: { photos: EventPhotoItem[] }) {
   if (photos.length === 0) return null;
 
   const activePhoto = activeIndex !== null ? photos[activeIndex] : null;
-  const heroPhoto = photos[1] ?? photos[0]!;
-  const previewThumbs = [photos[2], photos[3], photos[5], photos[10]].filter(
+  const heroPhoto = photos.find(p=>p.id===coverId) ?? photos[0]!;
+  const previewThumbs = photos.filter(p=>p.id!==heroPhoto.id).slice(0,4).filter(
     (item): item is EventPhotoItem => Boolean(item),
   );
 

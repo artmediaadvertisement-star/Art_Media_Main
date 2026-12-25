@@ -6,7 +6,7 @@ import {
   type TransitCategory,
 } from "@/components/home/TransitCategoryGallery";
 import { services } from "@/data/catalogue";
-import { galleryImages } from "@/services/galleryContent";
+import { galleryImages, managedGalleries, managedPhotos } from "@/services/galleryContent";
 
 const outdoorItem = services.find((entry) => entry.slug === "outdoor-media")!;
 
@@ -19,6 +19,15 @@ export const metadata = {
 };
 
 async function OutdoorGallery() {
+  const sections = await managedGalleries("outdoor-media");
+  if (sections) {
+    const categories = sections.filter(s=>s.images.length).map(s=>{
+      const photos = managedPhotos(s);
+      const cover = photos.find(p=>p.id===s.coverId)??photos[0];
+      return { id:s.id, title:s.label, subtitle:s.id.endsWith(":digital")?"Digital outdoor campaigns":"Static outdoor campaigns",coverSrc:cover.imageSrc,coverAlt:cover.imageAlt,photos };
+    });
+    return categories.length ? <section className="!mt-12 sm:!mt-14 lg:!mt-16"><h2 className="font-display text-2xl font-extrabold tracking-tight text-[#081A2E] sm:text-3xl">Explore outdoor categories</h2><TransitCategoryGallery categories={categories}/></section>:null;
+  }
   const photos = await galleryImages(outdoorItem.slug);
 
   const digitalPhotos = photos.filter((photo) =>

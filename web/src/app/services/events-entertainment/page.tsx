@@ -1,3 +1,4 @@
+import { managedGalleries, managedEvent } from "@/services/galleryContent";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
 
@@ -84,7 +85,7 @@ function sanitizeEventTitle(item: GalleryApiItem) {
     return {
       title: "Leadership Summit & Brand Showcase",
       alt: "Leadership summit outdoor media branding campaign beside multilane traffic",
-      caption: "Event Branding — Leadership Summit & Outdoor Media Showcase",
+      caption: "Event Branding - Leadership Summit & Outdoor Media Showcase",
     };
   }
   return {
@@ -110,6 +111,7 @@ export default async function EventsEntertainmentPage() {
     revalidate: 60,
   }).catch(() => null);
 
+  const managed = (await managedGalleries("events-entertainment"))?.[0];
   const allEventPhotos: EventPhotoItem[] = Array.from(
     { length: 19 },
     (_, i) => {
@@ -143,7 +145,7 @@ export default async function EventsEntertainmentPage() {
             </h1>
 
             <p className="mt-4 max-w-[54ch] text-sm leading-relaxed text-white/85 sm:text-base lg:text-lg">
-              {eventsItem.intro} — connecting brands with live audiences,
+              {eventsItem.intro} - connecting brands with live audiences,
               cultural moments, original video storytelling, and celebrity
               conversations
             </p>
@@ -233,11 +235,11 @@ export default async function EventsEntertainmentPage() {
           <p className="mt-2 text-sm text-[#36556d] sm:text-base">
             Click any photograph to view it full screen
           </p>
-          <EventsPhotoGrid photos={allEventPhotos} />
+          <EventsPhotoGrid photos={managedEvent(managed,allEventPhotos)} coverId={managed?.coverId} />
         </div>
       </section>
 
-      {/* Art Media Entertainment — YouTube Channel & Popular Videos */}
+      {/* Art Media Entertainment - YouTube Channel & Popular Videos */}
       <section
         id="entertainment"
         className="w-full border-y border-[#DCE6EF] bg-[#F6F8FB] py-14 sm:py-16 lg:py-20"

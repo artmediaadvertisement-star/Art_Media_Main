@@ -19,3 +19,26 @@ export const galleryImages = cache(async (service?: string) => {
     return [];
   }
 });
+
+
+export type ManagedImage = GalleryImage & { imageSrc:string; isCover:boolean; positionAt:string };
+export type ManagedSection = { id:string; group:string; label:string; images:ManagedImage[]; coverId:string|null };
+export const managedGalleries = cache(async (group:string):Promise<ManagedSection[]|null>=>{
+  const api=publicApiOrigin();
+  if(!api)return null;
+  const data=await publicData<{sections: Array<Omit<ManagedSection,'images'> & {images: Array<Omit<ManagedImage,'imageSrc'>>}>}>('/api/gallery/sections?group='+encodeURIComponent(group));
+  if(!data?.sections)return null;
+  return data.sections.map(section=>({...section,images:section.images.map(photo=>({...photo,imageSrc:api+photo.imagePath}))}));
+});
+export function managedPhotos(section:ManagedSection) {
+  return section.images.map(photo=>({id:photo.id,title:photo.title,imageSrc:photo.imageSrc,imageAlt:photo.imageAlt,caption:photo.summary||photo.title}));
+}
+export function managedCategory<T extends {id:string;title:string;subtitle:string;coverSrc:string;coverAlt:string;photos:Array<{id:string;title:string;imageSrc:string;imageAlt:string;caption?:string}>}>(category:T,section:ManagedSection|undefined) {
+  if(!section)return category;
+  const photos=managedPhotos(section);
+  const cover=photos.find(p=>p.id===section.coverId)??photos[0];
+  return {...category,photos,coverSrc:cover?.imageSrc??'',coverAlt:cover?.imageAlt??category.title};
+}
+export function managedEvent(section: ManagedSection|undefined, fallback: Array<{id:string;src:string;alt:string;caption?:string}>) {
+  return section?section.images.map(photo=>({id:photo.id,src:photo.imageSrc,alt:photo.imageAlt,caption:photo.summary||photo.title})):fallback;
+}

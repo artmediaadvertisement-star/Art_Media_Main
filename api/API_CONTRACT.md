@@ -1,4 +1,4 @@
-# Art Media Ads (P) Limited — API Contract
+# Art Media Ads (P) Limited - API Contract
 
 Base URL (local): `http://localhost:4000`  
 Base URL (prod): `https://api.artmediaadvt.com`
@@ -85,3 +85,13 @@ The email worker queues customer receipts, staff notifications and sales-confirm
 | `POST /api/admin/gallery` | Same roles. Send `title, imageAlt, summary, category, categoryLabel, industry, services, dataUrl`. Accepts a WebP data URL up to 3 MB. Returns 201 for a new image and 200 for an identical existing image. |
 | `PATCH /api/admin/gallery/:id` | Same roles. Updates the metadata and solution assignments. |
 | `DELETE /api/admin/gallery/:id` | Same roles. Hides the image from Portfolio and Solutions and removes its object. A storage failure leaves it hidden and allows retry. |
+
+
+### Managed gallery library
+- Public `GET /api/gallery/sections?group=transit-media`: returns all matching sections, each with ordered images and independent coverId (newest image fallback). Empty section is authoritative; no-store.
+- Public `GET /api/gallery?section=transit-media:bqs`: filter by exact section; legacy service filter remains supported.
+- Admin `GET /api/admin/gallery`: all images, including archived, with placements (section, positionAt, isCover), awardYear/awardLabel, storage status.
+- Admin POST: add `sections: string[]`, optional `thumbnailDataUrl` (WebP <=150 KB) and awardYear/awardLabel for awards. Duplicate content attaches to requested section without creating another object.
+- Admin PATCH: metadata plus sections replaces memberships without resetting retained placement dates. Action payloads: `{action:"cover",section,enabled:true|false}`, `{action:"move-top",section}`, `{action:"unassign",section}`, `{action:"restore"}`.
+- Admin DELETE archives an image from all public galleries; stored objects and metadata remain recoverable.
+- Legacy static gallery manifest is seeded once; verified content is copied to existing media bucket asynchronously. While pending, existing static source remains available.

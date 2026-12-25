@@ -10,6 +10,7 @@ import uploadRoutes, { publicMedia } from './routes/uploads.js';
 
 import { adminGallery, gallery } from './routes/gallery.js';
 import { website } from './routes/website.js';
+import { initGalleryLibrary, copyLegacyGalleryAssets } from './galleryLibrary.js';
 import { startEmailWorker } from './mail.js';
 import { getJwtSecret } from './middleware/auth.js';
 getJwtSecret();
@@ -62,7 +63,12 @@ app.use((err:unknown,_req:express.Request,res:express.Response,_next:express.Nex
 });
 
 initDatabase()
-  .then(() => {
+  .then(async () => {
+    await initGalleryLibrary();
+    let copying=false;
+    const copy=async()=>{if(copying)return;copying=true;try{await copyLegacyGalleryAssets();}catch{console.warn('Gallery asset copy will retry.');}finally{copying=false;}};
+    void copy();
+    setInterval(copy, 15*60*1000).unref();
     startEmailWorker();
     app.listen(PORT, () => {
       console.log(`Art Media API listening on http://localhost:${PORT}`);
@@ -72,3 +78,4 @@ initDatabase()
     console.error('Failed to initialize database:', err);
     process.exit(1);
   });
+

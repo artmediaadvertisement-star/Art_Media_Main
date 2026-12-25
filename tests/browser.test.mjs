@@ -41,16 +41,16 @@ test('responsive routes, short-screen menu and touch content', async () => {
             await radial.locator('[data-radial-iris][data-open="true"]').waitFor();
             await radial.getByRole('button', {name: 'Return to circle'}).tap();
             await radial.locator('[data-radial-iris][data-open="false"]').waitFor();
-            const question = page.locator('#faq .faq-touch-toggle').first();
+            const question = page.locator('#faq button[aria-expanded]').nth(1);
             await question.tap();
             assert.equal(await question.getAttribute('aria-expanded'), 'true');
-            const answer = page.locator('#faq [data-revealed="true"] .faq-card-answer');
+            const answer = page.locator('#'+await question.getAttribute('aria-controls'));
             await answer.waitFor({ state: 'visible' });
             await question.tap();
             assert.equal(await question.getAttribute('aria-expanded'), 'false');
           } else {
             await page.getByRole('navigation', {name: 'Main navigation'}).waitFor();
-            assert.equal(await page.locator('#faq .faq-touch-toggle').first().isVisible(), false);
+            assert.ok(await page.locator('#faq button[aria-expanded]').first().isVisible());
             assert.ok(await page.locator('.responsive-radial').isVisible());
           }
           if (process.env.REVIEW_SCREENSHOTS) await page.screenshot({path: join(process.env.REVIEW_SCREENSHOTS, 'responsive-' + width + 'x' + height + '.png')});
@@ -105,7 +105,7 @@ test('desktop services, mobile navigation and gallery controls', async () => {
     await mobile.getByRole('button', { name: 'Essential Only' }).click();
     await mobile.getByRole('button', { name: 'Open navigation menu' }).click();
     const nav = mobile.getByRole('navigation', { name: 'Mobile navigation' });
-    assert.equal(await nav.getByRole('link', { name: 'Projects', exact: true }).getAttribute('href'), '/portfolio');
+    assert.equal(await nav.getByRole('link', { name: 'Projects', exact: true }).getAttribute('href'), '/projects');
     assert.equal(await nav.getByRole('link', { name: 'Blogs', exact: true }).getAttribute('href'), '/blog');
     await nav.getByRole('link', { name: 'Contact Us', exact: true }).click();
     await mobile.getByRole('heading', { name: 'Plan a campaign', exact: true }).waitFor();
@@ -134,7 +134,7 @@ test('desktop services, mobile navigation and gallery controls', async () => {
     await mobile.goto('http://localhost:3000/careers');
     await mobile.getByRole('heading', { level: 1 }).waitFor();
     const footer = mobile.getByRole('contentinfo');
-    assert.equal(await footer.getByRole('link', { name: 'Projects', exact: true }).getAttribute('href'), '/portfolio');
+    assert.equal(await footer.getByRole('link', { name: 'Projects', exact: true }).getAttribute('href'), '/projects');
     assert.equal(await footer.getByRole('link', { name: 'Careers', exact: true }).getAttribute('href'), '/careers');
     assert.equal(await footer.getByRole('link', { name: 'Privacy Policy', exact: true }).getAttribute('href'), '/privacy-policy');
     assert.ok(await mobile.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));

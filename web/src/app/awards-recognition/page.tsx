@@ -1,3 +1,5 @@
+import { managedGalleries } from "@/services/galleryContent";
+import type { TrophyAwardItem } from "@/components/awards/AwardsGalleryClient";
 import Link from "next/link";
 import { AwardsGalleryClient } from "@/components/awards/AwardsGalleryClient";
 
@@ -8,7 +10,9 @@ export const metadata = {
   alternates: { canonical: "/awards-recognition" },
 };
 
-export default function Page() {
+export default async function Page() {
+  const sections=await managedGalleries("awards");
+  const awards=sections?.flatMap(s=>s.images.map(p=>({id:p.id,title:p.title,year:p.awardYear||"Archive",category:p.awardLabel||p.categoryLabel,industry:s.label as TrophyAwardItem["industry"],imageSrc:p.imageSrc,imageAlt:p.imageAlt,isCover:p.id===s.coverId})));
   return (
     <main className="editorial min-h-screen bg-white">
       {/* Full-Bleed Light Hero with full IIFA trophy cleanly visible on the right */}
@@ -46,7 +50,7 @@ export default function Page() {
       </header>
 
       <div className="w-full px-5 py-12 sm:px-8 sm:py-14 lg:px-12 lg:py-16 xl:px-16">
-        <AwardsGalleryClient />
+        <AwardsGalleryClient awards={awards} />
       </div>
     </main>
   );

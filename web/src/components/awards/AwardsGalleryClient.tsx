@@ -17,6 +17,8 @@ export interface TrophyAwardItem {
   category: string;
   industry: IndustryGroup;
   imageSrc: string;
+  imageAlt?: string;
+  isCover?: boolean;
 }
 
 const INDUSTRY_ORDER: IndustryGroup[] = [
@@ -57,7 +59,7 @@ export const trophyAwards: TrophyAwardItem[] = [
   {
     id: "india-2030-conclave-2026",
     title:
-      "India 2030 Leadership Conclave 2026 — Most Trusted Brand, Outdoor Media & Brand Communication",
+      "India 2030 Leadership Conclave 2026 - Most Trusted Brand, Outdoor Media & Brand Communication",
     year: "2026",
     category: "Leadership & Trust",
     industry: "Outdoor & Industry Leadership",
@@ -74,7 +76,7 @@ export const trophyAwards: TrophyAwardItem[] = [
   },
   {
     id: "international-iconic-2026",
-    title: "International Iconic Awards 2026 — Co-Sponsored by Art Media Advertising",
+    title: "International Iconic Awards 2026 - Co-Sponsored by Art Media Advertising",
     year: "2026",
     category: "Event Partnership",
     industry: "Entertainment, Film & Media",
@@ -91,7 +93,7 @@ export const trophyAwards: TrophyAwardItem[] = [
   },
   {
     id: "navratri-utsav-rangila-2026",
-    title: "Navratri Utsav, Rangila 2026 — Guest of Honour",
+    title: "Navratri Utsav, Rangila 2026 - Guest of Honour",
     year: "2026",
     category: "Cultural Honour",
     industry: "Community, Sports & CSR",
@@ -100,7 +102,7 @@ export const trophyAwards: TrophyAwardItem[] = [
   {
     id: "goregaon-sport-club-2026",
     title:
-      "Goregaon Sports Club — Token of Appreciation to Sponsor Art Media Advertising 2026",
+      "Goregaon Sports Club - Token of Appreciation to Sponsor Art Media Advertising 2026",
     year: "2026",
     category: "Sponsorship",
     industry: "Community, Sports & CSR",
@@ -110,7 +112,7 @@ export const trophyAwards: TrophyAwardItem[] = [
   {
     id: "western-india-film-tv-lions-2026",
     title:
-      "Appreciation Award — Western India Film & TV Producers' Association & Lions Club of Millennium Agarwal Eye Hospital 2026",
+      "Appreciation Award - Western India Film & TV Producers' Association & Lions Club of Millennium Agarwal Eye Hospital 2026",
     year: "2026",
     category: "CSR & Community",
     industry: "Community, Sports & CSR",
@@ -120,7 +122,7 @@ export const trophyAwards: TrophyAwardItem[] = [
   {
     id: "iifa-25th-silver-jubilee-2025",
     title:
-      "IIFA 25th Silver Jubilee Edition 2025 — Official Recognition of Support",
+      "IIFA 25th Silver Jubilee Edition 2025 - Official Recognition of Support",
     year: "2025",
     category: "International Partnership",
     industry: "Entertainment, Film & Media",
@@ -137,7 +139,7 @@ export const trophyAwards: TrophyAwardItem[] = [
   },
   {
     id: "international-iconic-ooh-2025",
-    title: "International Iconic Awards 2025 — Best Outdoor Advertising",
+    title: "International Iconic Awards 2025 - Best Outdoor Advertising",
     year: "2025",
     category: "OOH Excellence",
     industry: "Outdoor & Industry Leadership",
@@ -195,7 +197,7 @@ export const trophyAwards: TrophyAwardItem[] = [
   {
     id: "goregaon-half-marathon-2024",
     title:
-      "Goregaon Sports Club Half Marathon — Token of Appreciation Plaque 2024",
+      "Goregaon Sports Club Half Marathon - Token of Appreciation Plaque 2024",
     year: "2024",
     category: "Community & Sports",
     industry: "Community, Sports & CSR",
@@ -221,7 +223,7 @@ export const trophyAwards: TrophyAwardItem[] = [
   {
     id: "bharat-award-2022",
     title:
-      "Bharat Award 2022 — Outstanding Achievements & Contribution for India",
+      "Bharat Award 2022 - Outstanding Achievements & Contribution for India",
     year: "2022",
     category: "National Honour",
     industry: "National & Civic Honours",
@@ -238,7 +240,7 @@ export const trophyAwards: TrophyAwardItem[] = [
   },
   {
     id: "harmony-exchange",
-    title: "Harmony Exchange Events & Entertainments — Appreciation for Support",
+    title: "Harmony Exchange Events & Entertainments - Appreciation for Support",
     year: "Archive",
     category: "Event Partnership",
     industry: "Entertainment, Film & Media",
@@ -247,7 +249,7 @@ export const trophyAwards: TrophyAwardItem[] = [
   },
 ];
 
-export function AwardsGalleryClient() {
+export function AwardsGalleryClient({ awards = trophyAwards }: { awards?: TrophyAwardItem[] }) {
   const [selectedIndustry, setSelectedIndustry] = useState<string>("All");
   const [activeItem, setActiveItem] = useState<TrophyAwardItem | null>(null);
   const preview = useRef<HTMLDialogElement>(null);
@@ -264,9 +266,9 @@ export function AwardsGalleryClient() {
     return groups.map((group) => ({
       group,
       description: INDUSTRY_DESCRIPTIONS[group],
-      items: trophyAwards.filter((a) => a.industry === group),
+      items: awards.filter((a) => a.industry === group),
     }));
-  }, [selectedIndustry]);
+  }, [selectedIndustry, awards]);
 
   return (
     <div className="space-y-12">
@@ -338,7 +340,7 @@ export function AwardsGalleryClient() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={award.imageSrc}
-                      alt={award.title}
+                      alt={award.imageAlt||award.title}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
@@ -390,7 +392,7 @@ export function AwardsGalleryClient() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={activeItem.imageSrc}
-                alt={activeItem.title}
+                alt={activeItem.imageAlt||activeItem.title}
                 className="mx-auto max-h-[70vh] w-full object-contain"
               />
             </div>

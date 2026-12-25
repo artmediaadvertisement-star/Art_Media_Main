@@ -4,7 +4,7 @@ export type BlogCategory =
   | 'Outdoor (OOH)'
   | 'DOOH Insights'
   | 'Indoor Media'
-  | '360° Campaigns'
+  | '360� Campaigns'
   | 'Events & Activations';
 
 export type ImageLayout = 'standard' | 'wide' | 'full';
@@ -133,7 +133,10 @@ export interface WebsiteCalBookingsResponse {
   bookings: WebsiteCalBooking[];
 }
 
+export interface GalleryPlacement { section: string; positionAt: string; isCover: boolean }
 export interface GalleryMetadata {
+  awardYear?: string;
+  awardLabel?: string;
   title: string;
   imageAlt: string;
   summary: string;
@@ -146,6 +149,9 @@ export interface GalleryMetadata {
 export interface GalleryImage extends GalleryMetadata {
   id: string;
   imagePath: string;
+  thumbnailPath?: string;
   createdAt: string;
   removing: boolean;
+  placements?: GalleryPlacement[];
+  stored?: boolean;
 }

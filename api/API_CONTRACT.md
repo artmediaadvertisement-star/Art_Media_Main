@@ -81,10 +81,10 @@ The email worker queues customer receipts, staff notifications and sales-confirm
 | --- | --- |
 | `GET /api/gallery?service=outdoor-media` | Returns `{ images }` with published gallery metadata. Omit `service` to list all images. Use each item's `imagePath` on the same API origin. |
 | `GET /api/gallery/:id/image` | Streams a published WebP from private media storage. Returns 404 for missing and removed images. |
-| `GET /api/admin/gallery` | Super Admin or Content Editor. Lists active images and removals pending storage cleanup. |
+| `GET /api/admin/gallery` | Super Admin or Content Editor. Lists active and archived images. |
 | `POST /api/admin/gallery` | Same roles. Send `title, imageAlt, summary, category, categoryLabel, industry, services, dataUrl`. Accepts a WebP data URL up to 3 MB. Returns 201 for a new image and 200 for an identical existing image. |
 | `PATCH /api/admin/gallery/:id` | Same roles. Updates the metadata and solution assignments. |
-| `DELETE /api/admin/gallery/:id` | Same roles. Hides the image from Portfolio and Solutions and removes its object. A storage failure leaves it hidden and allows retry. |
+| `DELETE /api/admin/gallery/:id` | Same roles. Archives the image from public galleries while retaining its object for restoration. |
 
 
 ### Managed gallery library

@@ -36,11 +36,8 @@ test('responsive routes, short-screen menu and touch content', async () => {
             await nav.getByRole('link', {name: 'Contact Us', exact: true}).scrollIntoViewIfNeeded();
             assert.ok(await nav.getByRole('link', {name: 'Contact Us', exact: true}).isVisible());
             await page.getByRole('button', {name: 'Close navigation menu'}).click();
-            const radial = page.locator('.responsive-radial');
-            await radial.locator('[data-radial-hub]').tap();
-            await radial.locator('[data-radial-iris][data-open="true"]').waitFor();
-            await radial.getByRole('button', {name: 'Return to circle'}).tap();
-            await radial.locator('[data-radial-iris][data-open="false"]').waitFor();
+            await page.locator('#merged-services-heading').waitFor();
+            assert.ok(await page.locator('#about a[href="/projects"]').first().isVisible());
             const question = page.locator('#faq button[aria-expanded]').nth(1);
             await question.tap();
             assert.equal(await question.getAttribute('aria-expanded'), 'true');
@@ -51,7 +48,7 @@ test('responsive routes, short-screen menu and touch content', async () => {
           } else {
             await page.getByRole('navigation', {name: 'Main navigation'}).waitFor();
             assert.ok(await page.locator('#faq button[aria-expanded]').first().isVisible());
-            assert.ok(await page.locator('.responsive-radial').isVisible());
+            assert.ok(await page.locator('#merged-services-heading').isVisible());
           }
           if (process.env.REVIEW_SCREENSHOTS) await page.screenshot({path: join(process.env.REVIEW_SCREENSHOTS, 'responsive-' + width + 'x' + height + '.png')});
         }

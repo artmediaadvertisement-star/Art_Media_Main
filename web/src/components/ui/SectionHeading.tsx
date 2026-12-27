@@ -46,7 +46,7 @@ export function SectionHeading({
         </div>
         <h2
           className={`font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12] ${
-            isDark ? "text-white" : "text-[#0A0A0A]"
+            isDark ? "text-white" : "text-[#0E4D8A]"
           }`}
         >
           {title}
@@ -55,7 +55,7 @@ export function SectionHeading({
               {" "}
               <span
                 className={`font-serif-accent font-normal italic ${
-                  isDark ? "text-[#93C5FD]" : "text-[#1668B2]"
+                  isDark ? "text-[#93C5FD]" : "text-[#0EA5E9]"
                 }`}
               >
                 {accentWord}

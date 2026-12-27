@@ -91,7 +91,7 @@ export function ContactSection({
           {/* Left corporate brief */}
           <div className="space-y-6 lg:col-span-5">
             <SectionHeading
-              eyebrow="Contact Art Media"
+              eyebrow="Contact Art Media Pvt Ltd"
               title="Start Your Next"
               accentWord="Campaign"
               description="Share your target markets, preferred advertising vertical, and campaign dates. Our planning team prepares tailored availability and commercial structures."
@@ -103,7 +103,7 @@ export function ContactSection({
                   <Building2 className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="font-display text-sm font-bold text-[#0A0A0A]">
+                  <h3 className="font-display text-sm font-bold text-[#0E4D8A]">
                     {siteConfig.companyName}
                   </h3>
                   <p className="mt-0.5 text-xs text-[#4B5563]">
@@ -117,7 +117,7 @@ export function ContactSection({
                   <MapPin className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#0E4D8A]">
                     Headquarters
                   </h4>
                   <p className="mt-0.5 text-sm text-[#4B5563]">
@@ -154,7 +154,7 @@ export function ContactSection({
                     <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                   </div>
                   <div>
-                    <h3 className="mt-2 font-display text-2xl font-bold text-[#0A0A0A]">
+                    <h3 className="mt-2 font-display text-2xl font-bold text-[#0E4D8A]">
                       Inquiry Logged
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">

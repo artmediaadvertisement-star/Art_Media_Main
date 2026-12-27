@@ -44,7 +44,7 @@ export function LetsTalkSection() {
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-display text-[clamp(4.5rem,18vw,16rem)] font-black uppercase leading-none tracking-tighter text-white/[0.035]"
       >
-        ART MEDIA
+        ART MEDIA PVT LTD
       </div>
 
       {/* Main Centered CTA */}

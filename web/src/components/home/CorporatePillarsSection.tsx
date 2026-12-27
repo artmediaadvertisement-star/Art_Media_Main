@@ -48,7 +48,7 @@ export function CorporatePillarsSection() {
             eyebrow="Corporate Ecosystem"
             title="Recognition, Partnerships &"
             accentWord="Culture"
-            description="Beyond campaign execution, Art Media maintains structured initiatives across industry recognition, sponsored events, CSR, careers, and media insights."
+            description="Beyond campaign execution, Art Media Pvt Ltd maintains structured initiatives across industry recognition, sponsored events, CSR, careers, and media insights."
           />
 
           <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -71,7 +71,7 @@ export function CorporatePillarsSection() {
                       </span>
                     </div>
 
-                    <h3 className="mt-5 font-display text-xl font-bold text-[#0A0A0A]">
+                    <h3 className="mt-5 font-display text-xl font-bold text-[#0E4D8A]">
                       {pillar.title}
                     </h3>
                     <p className="mt-2.5 text-sm leading-relaxed text-[#4B5563]">

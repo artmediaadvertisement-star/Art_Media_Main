@@ -47,15 +47,15 @@ export function AboutPreviewSection() {
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="space-y-6 lg:col-span-6">
             <p className="inline-flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#1668B2]">
-              <span>Art Media Ads</span>
+              <span>Art Media Pvt Ltd</span>
               <span aria-hidden="true" className="h-px w-12 bg-[#1668B2]/70" />
             </p>
 
-            <h2 className="font-display text-3xl font-extrabold leading-[1.12] tracking-tight text-[#0A0A0A] sm:text-4xl lg:text-[2.75rem]">
+            <h2 className="font-display text-3xl font-extrabold leading-[1.12] tracking-tight text-[#0E4D8A] sm:text-4xl lg:text-[2.75rem]">
               Built on Media Ownership.
               <br />
               Driven by{" "}
-              <span className="font-serif-accent font-normal italic text-[#1668B2]">
+              <span className="font-serif-accent font-normal italic text-[#0EA5E9]">
                 360° Execution.
               </span>
             </h2>

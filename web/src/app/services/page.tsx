@@ -27,6 +27,8 @@ const SERVICE_IMAGES: Record<string, string> = {
   "indoor-media": "/media/service-indoor-media.webp",
   "transit-media": "/media/transit/hero-bus-wrap.webp",
   "digital-marketing": "/media/service-digital.webp",
+  "events": "/media/showcase/showcase-events.webp",
+  "entertainment": "/media/showcase/showcase-entertainment.webp",
   "events-entertainment": "/media/service-entertainment.webp",
   "exhibitions-conferences": "/media/service-exhibitions.webp",
   "event-management": "/media/service-events.webp",
@@ -69,7 +71,7 @@ export default function ServicesPage() {
           <div className="max-w-2xl">
             <h1 className="font-display text-[clamp(2.2rem,4.5vw,3.9rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
               <span className="block">Your Brand</span>
-              <span className="font-serif-accent mt-1 block font-normal italic text-[#1469b3] drop-shadow-[0_2px_12px_rgba(20,105,179,0.35)]">
+              <span className="font-serif-accent mt-1 block font-normal italic text-[#0EA5E9] drop-shadow-[0_2px_12px_rgba(20,105,179,0.35)]">
                 Everywhere That Matters
               </span>
             </h1>
@@ -97,9 +99,9 @@ export default function ServicesPage() {
               <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-[#1469b3]">
                 Our Solutions
               </span>
-              <h2 className="font-display mt-3 text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0A0A0A]">
+              <h2 className="font-display mt-3 text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0E4D8A]">
                 One Vision. Multiple Touchpoints.{" "}
-                <span className="font-serif-accent block font-normal italic text-[#1469b3] sm:inline">
+                <span className="font-serif-accent block font-normal italic text-[#0EA5E9] sm:inline">
                   Limitless Impact
                 </span>
               </h2>
@@ -108,7 +110,7 @@ export default function ServicesPage() {
             {/* Right Column */}
             <div className="space-y-4 lg:col-span-6 lg:pt-4">
               <p className="max-w-[62ch] text-sm leading-relaxed text-[#1E293B] font-medium sm:text-base">
-                At Art Media, we bring together media ownership, strategic
+                At Art Media Pvt Ltd, we bring together media ownership, strategic
                 planning, creative expertise and seamless execution to deliver
                 impactful 360° advertising campaigns
               </p>
@@ -131,7 +133,7 @@ export default function ServicesPage() {
         {/* Bottom Planning Strip */}
         <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#DCE6EF] bg-[#F8FAFC] px-6 py-8 sm:flex-row sm:items-center sm:px-10">
           <div>
-            <h3 className="font-display text-xl font-bold tracking-tight text-[#0A0A0A] sm:text-2xl">
+            <h3 className="font-display text-xl font-bold tracking-tight text-[#0E4D8A] sm:text-2xl">
               Planning a multi-format campaign across India?
             </h3>
             <p className="mt-1.5 text-sm text-[#4B5563] sm:text-base">

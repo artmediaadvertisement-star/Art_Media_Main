@@ -10,7 +10,7 @@ const { chromium } = await import(pathToFileURL(playwright).href);
 
 test('responsive routes, short-screen menu and touch content', async () => {
   const browser = await chromium.launch();
-  const routes = ['/', '/about', '/services', '/portfolio', '/awards-recognition', '/sponsored-events', '/csr', '/careers', '/blog', '/contact', '/privacy-policy', '/cookies-policy'];
+  const routes = ['/', '/about', '/services', '/services/events', '/services/entertainment', '/services/outdoor-media', '/portfolio', '/awards-recognition', '/sponsored-events', '/csr', '/careers', '/blog', '/contact', '/privacy-policy', '/cookies-policy'];
   const sizes = [
     { width: 320, height: 568, hasTouch: true },
     { width: 390, height: 844, hasTouch: true },

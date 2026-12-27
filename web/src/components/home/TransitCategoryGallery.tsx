@@ -101,7 +101,7 @@ export function TransitCategoryGallery({
             </div>
             <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
               <div>
-                <h3 className="font-display text-xl font-bold text-[#081A2E] transition-colors group-hover:text-[#1469b3]">
+                <h3 className="font-display text-xl font-bold text-[#0E4D8A] transition-colors group-hover:text-[#1469b3]">
                   {category.title}
                 </h3>
                 <p className="mt-1.5 text-sm text-[#36556d]">
@@ -131,7 +131,7 @@ export function TransitCategoryGallery({
             {/* Header */}
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5 sm:px-6">
               <div>
-                <h3 className="font-display text-lg font-bold text-[#081A2E] sm:text-xl">
+                <h3 className="font-display text-lg font-bold text-[#0E4D8A] sm:text-xl">
                   {activeCategory.title}
                 </h3>
                 <p className="text-xs text-[#36556d] sm:text-sm">

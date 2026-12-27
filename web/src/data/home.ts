@@ -14,7 +14,7 @@ export const heroContent: HeroContent = {
   headlinePrimary: "Elevate Your Brand's",
   headlineAccent: "Visibility",
   subheadline:
-    "Over 30 years of trusted media ownership and pan-India execution across Outdoor (OOH), Indoor Media, Digital Marketing, and Events & Entertainment.",
+    "Over 30 years of trusted media ownership and pan-India execution across Outdoor (OOH), Indoor Media, Transit, Digital Marketing, Events, Entertainment, and Exhibitions.",
   ctaLabel: "View Our Projects",
   ctaHref: "#media-formats",
   videoLoopSrc: "/media/hero-loop-optimized.mp4",
@@ -25,17 +25,17 @@ export const heritageStats: StatItem[] = [
   {
     value: "1997",
     label: "Established in Mumbai",
-    detail: "Founded by Mr. Sunil Sethi with a long-term media ownership ethos.",
+    detail: "Founded by Mr Sunil Sethi with a long-term media ownership ethos",
   },
   {
-    value: "25+ Years",
+    value: "30+ Years",
     label: "Trusted Name in OOH",
-    detail: "Consistent campaign delivery across changing urban skylines.",
+    detail: "Consistent campaign delivery across evolving urban skylines",
   },
   {
-    value: "4 Verticals",
+    value: "6 Verticals",
     label: "360° Agency Scope",
-    detail: "Outdoor, Indoor, Digital Marketing, and Events & Entertainment.",
+    detail: "Outdoor, Indoor, Transit, Digital, Events & Entertainment, and Exhibitions",
   },
   {
     value: "Pan-India",
@@ -63,7 +63,7 @@ export const solutionVerticals: SolutionVertical[] = [
     ],
     idealFor: "High-reach brand launches, regional saturation & sustained recall",
     imageSrc: "/media/ooh-hoardings.webp",
-    imageAlt: "Highway hoarding displaying Art Media branding over heavy traffic",
+    imageAlt: "Highway hoarding displaying Art Media Pvt Ltd branding over heavy traffic",
   },
   {
     id: "indoor-advertising",
@@ -126,7 +126,7 @@ export const mediaFormats: MediaFormatItem[] = [
     summary:
       "Large-format skyline structures positioned along primary expressways and dense commercial intersections for continuous visibility.",
     imageSrc: "/media/ooh-hoardings.webp",
-    imageAlt: "Art Media large-format highway hoarding over multi-lane traffic",
+    imageAlt: "Art Media Pvt Ltd large-format highway hoarding over multi-lane traffic",
     highlights: ["Expressway Visibility", "High Daily Impressions", "Pan-India Rollout"],
   },
   {
@@ -137,7 +137,7 @@ export const mediaFormats: MediaFormatItem[] = [
     summary:
       "Spanning overhead structures across major carriageways delivering unavoidable head-on exposure to fast-moving traffic.",
     imageSrc: "/media/ooh-gantries.webp",
-    imageAlt: "Art Media overhead bridge gantry spanning an urban highway",
+    imageAlt: "Art Media Pvt Ltd overhead bridge gantry spanning an urban highway",
     highlights: ["Head-On Sightlines", "Zero Clutter Framing", "Corridor Dominance"],
   },
   {
@@ -148,7 +148,7 @@ export const mediaFormats: MediaFormatItem[] = [
     summary:
       "Eye-level illuminated panels integrated into busy public transit stops, reaching waiting commuters, pedestrians, and passing motorists.",
     imageSrc: "/media/ooh-bus-shelter.webp",
-    imageAlt: "Art Media three-bay bus shelter advertising panels",
+    imageAlt: "Art Media Pvt Ltd three-bay bus shelter advertising panels",
     highlights: ["Eye-Level Dwell Time", "Pedestrian & Traffic Reach", "Backlit Clarity"],
   },
   {
@@ -159,7 +159,7 @@ export const mediaFormats: MediaFormatItem[] = [
     summary:
       "Repetitive sequential street-light kiosks along landmark avenues and civic corridors that reinforce campaign frequency.",
     imageSrc: "/media/ooh-pole-kiosks.webp",
-    imageAlt: "Sequential Art Media pole kiosks along a Mumbai heritage boulevard",
+    imageAlt: "Sequential Art Media Pvt Ltd pole kiosks along a Mumbai heritage boulevard",
     highlights: ["Sequential Frequency", "Landmark Corridors", "Directional Precision"],
   },
   {
@@ -170,7 +170,7 @@ export const mediaFormats: MediaFormatItem[] = [
     summary:
       "High-frequency station platform panels and commuter rail placements engaging daily working audiences across metropolitan networks.",
     imageSrc: "/media/ooh-train-media.webp",
-    imageAlt: "Art Media station display board adjacent to commuter train",
+    imageAlt: "Art Media Pvt Ltd station display board adjacent to commuter train",
     highlights: ["Daily Repeat Audience", "Metropolitan Density", "Platform & Transit Reach"],
   },
 ];
@@ -180,11 +180,11 @@ export const dealModels: DealModelItem[] = [
     title: "Customized Package Deals",
     subtitle: "Flexible Multi-Format Planning",
     description:
-      "Cost-effective media bundles combining hoardings, transit, street furniture, and digital touchpoints tailored to campaign geographies and budgets.",
+      "Value-driven media bundles combining hoardings, transit, street furniture, and digital touchpoints tailored to your target geographies and campaign goals",
     points: [
-      "City-specific or pan-India media mix optimization",
-      "Transparent scheduling & centralized coordination",
-      "Designed for sustained visibility and brand launch bursts",
+      "City-specific or pan-India media mix optimisation",
+      "Transparent scheduling & centralised coordination",
+      "Engineered for sustained recall and high-impact brand launches",
     ],
   },
   {
@@ -194,8 +194,8 @@ export const dealModels: DealModelItem[] = [
       "Long-term media partnerships enabling brands to unlock prime outdoor inventory through dedicated planning and transparent commercial terms",
     points: [
       "Priority access to high-demand landmark sites",
-      "Structured annual agreements backed by 25+ years of trust",
-      "Dedicated account oversight from planning to execution",
+      "Structured annual agreements backed by over three decades of trust",
+      "Dedicated account oversight from strategy through final execution",
     ],
   },
 ];
@@ -206,29 +206,29 @@ export const corporatePillars: CorporatePillarItem[] = [
     eyebrow: "Industry Standing",
     title: "Awards & Recognitions",
     description:
-      "Our dedicated Awards & Recognitions showcase is structured for verified industry honours and leadership milestones.",
-    statusNote: "Verified honours archive — Phase 8 page",
-    href: "#contact",
-    ctaLabel: "Request Credentials Deck",
+      "A curated archive celebrating industry honours, national partnerships, and leadership milestones earned across India and globally",
+    statusNote: "Verified honours & recognitions",
+    href: "/awards-recognition",
+    ctaLabel: "Explore Awards",
   },
   {
     id: "sponsored-events",
     eyebrow: "Live Partnerships",
     title: "Sponsored Events & CSR",
     description:
-      "Connecting brands with cultural events alongside Art Media's corporate social responsibility initiatives across communities.",
-    statusNote: "Event sponsorships & CSR — Phase 8 pages",
-    href: "#contact",
-    ctaLabel: "Discuss Sponsorships",
+      "Cultural collaborations paired with dedicated community welfare initiatives led through PARI Foundation",
+    statusNote: "Event partnerships & community outreach",
+    href: "/csr",
+    ctaLabel: "View CSR Work",
   },
   {
     id: "careers-insights",
     eyebrow: "People & Perspectives",
     title: "Careers & Insights",
     description:
-      "Explore opportunities with our Mumbai media teams and read upcoming agency perspectives on OOH and integrated marketing.",
-    statusNote: "Openings & editorial insights — Phase 8 pages",
-    href: "#contact",
+      "Discover open roles across our media teams and explore fresh perspectives on outdoor, transit, and integrated brand communication",
+    statusNote: "Open positions & editorial journal",
+    href: "/careers",
     ctaLabel: "Connect With Our Team",
   },
 ];
@@ -244,38 +244,38 @@ export const approvedTestimonials: TestimonialItem[] = [];
 export const faqItems: FaqItem[] = [
   {
     id: "verticals",
-    question: "What advertising verticals does Art Media Ads (P) Limited offer?",
+    question: "What advertising verticals does Art Media Pvt Ltd offer?",
     answer:
-      "Art Media operates across four primary verticals: Outdoor Advertising (OOH), Indoor Advertising, Digital Marketing, and Events & Entertainment—allowing brands to run focused OOH bursts or integrated 360-degree campaigns through a single partner.",
+      "Art Media Pvt Ltd spans Outdoor Advertising (OOH & DOOH), Indoor Media, Transit Media, Digital Marketing, Events, Entertainment, and Exhibitions & Conferences — enabling focused bursts or fully integrated 360-degree campaigns under one roof",
   },
   {
     id: "pan-india",
-    question: "Does Art Media execute outdoor campaigns outside Mumbai?",
+    question: "Does Art Media Pvt Ltd execute outdoor campaigns outside Mumbai?",
     answer:
-      "Yes. While headquartered in Mumbai since 1997, Art Media executes pan-India outdoor campaigns spanning metropolitan centres, highway corridors, and regional markets across hoardings, gantries, bus shelters, pole kiosks, and train media.",
+      "Yes — established in 1997, Art Media Pvt Ltd executes pan-India campaigns spanning major metros, arterial highways, and regional hubs across hoardings, gantries, bus shelters, pole kiosks, and rail media",
   },
   {
     id: "deals",
     question: "How do Customized Package Deals work?",
     answer:
-      "We structure Customized Package Deals tailored to your target cities, formats, and campaign duration—combining outdoor, transit, indoor, and digital touchpoints under one coordinated plan",
+      "We tailor multi-format media bundles around your target cities, preferred inventory, and flight duration — uniting outdoor, transit, indoor, and digital touchpoints inside one coordinated plan",
   },
   {
     id: "proposal",
     question: "How can we request site availability or a campaign proposal?",
     answer:
-      "Use the campaign inquiry form below (or click any vertical's inquiry button) with your preferred vertical, target markets, and timeline. Our planning team responds with tailored site options and commercial structures.",
+      "Submit your brief through the Contact page with your target markets, preferred formats, and launch window. Our planning desk responds promptly with curated site options and commercial details",
   },
   {
     id: "execution",
-    question: "Does Art Media manage complete campaign execution?",
+    question: "Does Art Media Pvt Ltd manage complete campaign execution?",
     answer:
-      "Yes. From site selection, creative adaptation, and printing to mounting, illumination checks, and campaign monitoring, our team manages end-to-end execution across all four verticals.",
+      "Yes — from strategic site selection, creative adaptation, and production through mounting, illumination checks, and ongoing monitoring, our team delivers end-to-end stewardship across every format",
   },
   {
     id: "planning",
     question: "How early should we plan and book an advertising campaign?",
     answer:
-      "We recommend initiating planning 2 to 4 weeks ahead of your target launch date—especially for peak festive windows or high-demand arterial hoardings—to lock in prime inventory.",
+      "We recommend starting 2 to 4 weeks before your target launch date — especially during festive seasons or for high-demand arterial hoardings — to secure prime inventory",
   },
 ];

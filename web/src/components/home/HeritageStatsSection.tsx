@@ -22,7 +22,7 @@ const MILESTONES: readonly Milestone[] = [
     title: "1997",
     subtitle: "The Beginning",
     description:
-      "Founded in Mumbai with a vision to create impactful brand visibility through outdoor advertising",
+      "Started in Mumbai with a clear mission to build powerful brand visibility through outdoor advertising",
     icon: Flag,
     threshold: 0.1,
     cx: 120,
@@ -33,7 +33,7 @@ const MILESTONES: readonly Milestone[] = [
     title: "Building",
     subtitle: "Strength",
     description:
-      "Established a strong presence in Outdoor Advertising (OOH) with a growing portfolio of leading brands",
+      "Built a commanding presence in Outdoor Advertising (OOH), earning the trust of a growing roster of leading brands",
     icon: Layers,
     threshold: 0.28,
     cx: 360,
@@ -44,8 +44,7 @@ const MILESTONES: readonly Milestone[] = [
     title: "Driving",
     subtitle: "Innovation",
     description:
-      "Expanded into DOOH, Indoor Advertising and Events & Entertainment through our vertical,",
-    highlight: "Art Media Entertainment",
+      "Broadened our capabilities into DOOH, Indoor Media, Live Events, and original entertainment experiences",
     icon: MonitorPlay,
     threshold: 0.48,
     cx: 600,
@@ -56,7 +55,7 @@ const MILESTONES: readonly Milestone[] = [
     title: "A Pan-India",
     subtitle: "Footprint",
     description:
-      "Scaled operations across key markets in India, with a strong and trusted presence in North Mumbai",
+      "Expanded execution across major Indian markets while maintaining a deep, dependable foothold in North Mumbai",
     icon: MapPin,
     threshold: 0.68,
     cx: 840,
@@ -67,7 +66,7 @@ const MILESTONES: readonly Milestone[] = [
     title: "30+ Years",
     subtitle: "Of Excellence",
     description:
-      "A nationally recognized OOH leader, honoured with prestigious industry awards and the trust of top brands across sectors",
+      "A nationally recognised OOH leader, honoured with prestigious industry awards and trusted by top brands across sectors",
     icon: Award,
     threshold: 0.86,
     cx: 1080,
@@ -170,7 +169,7 @@ export function HeritageStatsSection() {
         <header className="mx-auto max-w-2xl text-center">
           <div className="flex items-center justify-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-[#081A2E]/75 sm:text-xs">
             <span aria-hidden="true" className="h-[1.5px] w-10 rounded-full bg-[#1668B2]/45 sm:w-14" />
-            <span>Art Media Advertising</span>
+            <span>Art Media Pvt Ltd</span>
             <span aria-hidden="true" className="h-[1.5px] w-10 rounded-full bg-[#1668B2]/45 sm:w-14" />
           </div>
 

@@ -3,14 +3,14 @@ export const gallerySections = [
   {
     "id": "outdoor-media:static",
     "group": "outdoor-media",
-    "label": "Static Billboards",
+    "label": "OOH (Static Billboards)",
     "category": "roadside",
     "service": "outdoor-media"
   },
   {
     "id": "outdoor-media:digital",
     "group": "outdoor-media",
-    "label": "Digital Billboards",
+    "label": "DOOH (Digital Billboards)",
     "category": "digital",
     "service": "outdoor-media"
   },
@@ -272,14 +272,19 @@ export const gallerySections = [
     "label": "Community, Sports & CSR",
     "category": "events",
     "service": ""
-  }
+  },
+  {"id": "outdoor-media:gantries", "group": "outdoor-media", "label": "Gantries", "category": "roadside", "service": "outdoor-media"},
+  {"id": "entertainment:showcases", "group": "entertainment", "label": "Entertainment Gallery", "category": "events", "service": "entertainment"},
+  {"id": "csr:community-relief", "group": "csr", "label": "Community Relief", "category": "events", "service": ""}
 ];
 export const galleryGroups: Record<string,string> = {
   "outdoor-media": "Outdoor Media",
   "transit-media": "Transit Media",
   "indoor-media": "Indoor Media",
   "digital-marketing": "Digital Marketing",
-  "events-entertainment": "Events & Entertainment",
+  "events-entertainment": "Events",
+  "entertainment": "Entertainment",
+  "csr": "CSR",
   "exhibitions-conferences": "Exhibitions & Conferences",
   "projects": "Projects",
   "awards": "Awards & Recognition"

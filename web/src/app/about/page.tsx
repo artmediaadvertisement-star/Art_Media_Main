@@ -111,7 +111,7 @@ const capabilityCards = [
   {
     title: "Events &\nEntertainment",
     image: "/media/nav-v2-events-entertainment.webp",
-    href: "/services/events-entertainment",
+    href: "/services/events",
     icon: Star,
   },
   {
@@ -130,7 +130,7 @@ export default function AboutPage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <ManagedImg
           src="/media/about-banner.webp"
-          alt="Mumbai skyline with Art Media billboard"
+          alt="Mumbai skyline with Art Media Pvt Ltd billboard"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right"
         />
         <div
@@ -139,9 +139,9 @@ export default function AboutPage() {
         />
         <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="max-w-xl lg:max-w-[46%]">
-            <h1 className="font-display text-[clamp(1.9rem,3.9vw,3.35rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#081A2E]">
+            <h1 className="font-display text-[clamp(1.9rem,3.9vw,3.35rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#0E4D8A]">
               <span className="block">Shaping Skylines</span>
-              <span className="mt-1 block italic text-[#1469b3]">
+              <span className="mt-1 block italic text-[#0EA5E9]">
                 Building Brands
               </span>
             </h1>
@@ -209,9 +209,9 @@ export default function AboutPage() {
                 />
                 <span>Our Core Values</span>
               </div>
-              <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight text-[#081A2E] sm:text-4xl lg:text-[2.85rem]">
+              <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight text-[#0E4D8A] sm:text-4xl lg:text-[2.85rem]">
                 Principles behind{" "}
-                <span className="italic text-[#1469b3]">every campaign</span>
+                <span className="italic text-[#0EA5E9]">every campaign</span>
               </h2>
               <p className="mt-4 max-w-[36ch] text-sm leading-relaxed text-[#475569] sm:text-base">
                 Five convictions that guide how we plan locations, craft media
@@ -239,7 +239,7 @@ export default function AboutPage() {
                       <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#1469b3] sm:text-[11px]">
                         {index} — {tag}
                       </span>
-                      <h3 className="mt-0.5 font-display text-xl font-extrabold tracking-tight text-[#081A2E] sm:text-2xl">
+                      <h3 className="mt-0.5 font-display text-xl font-extrabold tracking-tight text-[#0E4D8A] sm:text-2xl">
                         {heading}
                       </h3>
                       <p className="mt-1 text-xs leading-relaxed text-[#475569] sm:hidden">
@@ -281,27 +281,26 @@ export default function AboutPage() {
                 <span>Who We Are</span>
               </div>
 
-              <h2 className="mt-4 font-display text-3xl font-extrabold leading-[1.06] tracking-tight text-[#081A2E] sm:text-4xl lg:text-[3.2rem] xl:text-[3.6rem]">
+              <h2 className="mt-4 font-display text-3xl font-extrabold leading-[1.06] tracking-tight text-[#0E4D8A] sm:text-4xl lg:text-[3.2rem] xl:text-[3.6rem]">
                 Driven by Vision
-                <span className="mt-1 block italic text-[#1469b3]">
+                <span className="mt-1 block italic text-[#0EA5E9]">
                   Defined by Impact
                 </span>
               </h2>
 
               <div className="mt-5 max-w-[60ch] space-y-3.5 text-sm leading-relaxed text-[#36556d] sm:text-base lg:text-[1.02rem]">
                 <p>
-                  Sunil Sethi, the Founder of Art Media Advertising Pvt Ltd,
-                  established the company in 1997 with a vision to create
-                  impactful opportunities in the Out-of-Home (OOH) advertising
-                  industry — driven by entrepreneurial vision, deep industry
-                  understanding, and a commitment to innovation
+                  Sunil Sethi founded Art Media Pvt Ltd in 1997 with a bold
+                  ambition to elevate Out-of-Home (OOH) advertising — guided by
+                  entrepreneurial conviction, sharp market insight, and a
+                  relentless drive for innovation
                 </p>
                 <p>
-                  Under his leadership, Art Media Advertising has grown into a
-                  recognised name in outdoor media, expanding its network and
-                  diversifying into Outdoor Media, Events and Entertainment to
-                  build lasting partnerships and meaningful brand visibility
-                  across audiences and markets
+                  Under his stewardship, the agency has evolved into a
+                  distinguished name across India&apos;s media landscape —
+                  strengthening its owned inventory while branching into Events,
+                  Entertainment, and integrated brand partnerships that cultivate
+                  enduring recall across diverse markets
                 </p>
               </div>
 
@@ -329,7 +328,7 @@ export default function AboutPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <ManagedImg
                   src="/media/founder.webp"
-                  alt="Mr Sunil Sethi — Founder & Director, Art Media"
+                  alt="Mr Sunil Sethi — Founder & Director, Art Media Pvt Ltd"
                   className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
                 />
                 <div
@@ -341,11 +340,11 @@ export default function AboutPage() {
                     Mr Sunil Sethi
                   </p>
                   <p className="mt-0.5 text-xs font-medium text-white/90 sm:text-sm">
-                    Founder &amp; Director, Art Media Advertising Pvt Ltd
+                    Founder &amp; Director, Art Media Pvt Ltd
                   </p>
                   <p className="mt-1 text-[11px] text-white/75 sm:text-xs">
-                    Leading outdoor &amp; digital growth since 1997, Trustee of
-                    PARI Foundation Trust
+                    Leading outdoor &amp; digital growth since 1997, Founder of
+                    PARI Foundation
                   </p>
                 </div>
               </div>
@@ -368,9 +367,9 @@ export default function AboutPage() {
                   />
                   <span>What We Bring Together</span>
                 </div>
-                <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight text-[#081A2E] sm:text-4xl lg:text-[2.5rem]">
+                <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight text-[#0E4D8A] sm:text-4xl lg:text-[2.5rem]">
                   One connected approach to{" "}
-                  <span className="italic text-[#1469b3]">
+                  <span className="italic text-[#0EA5E9]">
                     brand visibility
                   </span>
                 </h2>
@@ -434,7 +433,7 @@ export default function AboutPage() {
             aria-hidden="true"
             className="pointer-events-none select-none absolute bottom-14 right-6 font-display text-[clamp(4.5rem,14vw,12rem)] font-black uppercase leading-none tracking-tighter text-white/[0.045]"
           >
-            ART MEDIA
+            ART MEDIA PVT LTD
           </div>
 
           {/* Main CTA Content */}
@@ -483,7 +482,7 @@ export default function AboutPage() {
               {[
                 {
                   icon: MapPin,
-                  title: "60+ Prime Locations",
+                  title: "300+ Prime Locations",
                   desc: "High-footfall outdoor & indoor spaces across Mumbai",
                 },
                 {

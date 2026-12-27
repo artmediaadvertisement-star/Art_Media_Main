@@ -130,11 +130,11 @@ export default async function IndoorMediaPage() {
               aria-hidden="true"
               className="inline-block h-[2px] w-10 shrink-0 rounded-full bg-[#1469b3]"
             />
-            <span>Our Project Gallery</span>
+            <span>Indoor Media Network</span>
           </div>
-          <h2 className="mt-4 font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-[#081A2E] sm:text-4xl lg:text-[2.85rem]">
+          <h2 className="mt-4 font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-[#0E4D8A] sm:text-4xl lg:text-[2.85rem]">
             Planning your campaign
-            <span className="mt-1 block italic text-[#1469b3]">
+            <span className="mt-1 block italic text-[#0EA5E9]">
               across indoor touchpoints
             </span>
           </h2>
@@ -165,7 +165,7 @@ export default async function IndoorMediaPage() {
       </section>
 
       <section className="!mt-12 sm:!mt-14 lg:!mt-16">
-        <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#081A2E] sm:text-3xl">
+        <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#0E4D8A] sm:text-3xl">
           Explore indoor categories
         </h2>
         <p className="mt-2.5 text-sm text-[#36556d] sm:text-base">

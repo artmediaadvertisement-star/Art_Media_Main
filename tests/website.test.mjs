@@ -224,7 +224,10 @@ test('campaign gallery protects changes and validates WebP uploads', async () =>
 
 test('managed gallery sections, newest first, covers, deduplication and archive', async()=>{
   const get=async()=>{const r=await call('/gallery/sections');assert.equal(r.status,200);return (await r.json()).sections;};
-  const all=await get();assert.equal(all.length,39);
+  const all=await get();assert.equal(all.length,42);
+  assert.equal(all.find(s=>s.id==="outdoor-media:gantries").images.length,2);
+  assert.equal(all.find(s=>s.id==="csr:community-relief").images.length,4);
+  assert.ok(all.some(s=>s.id==="entertainment:showcases"));
   assert.ok(all.find(s=>s.id==='transit-media:bqs').images.length>0);
   assert.ok(all.find(s=>s.id.startsWith('awards:')).images.length>0);
   const session=await call('/auth/login','POST',{email:process.env.BOOTSTRAP_ADMIN_EMAIL,password:process.env.BOOTSTRAP_ADMIN_PASSWORD});
@@ -328,4 +331,42 @@ test('custom galleries create, publish, archive and restore without losing photo
   await patch({...fixture,sections:placements});
   await state('archive');
  }
+});
+
+test('split services, gantry and CSR galleries remain connected to admin',async()=>{
+ const session=await call('/auth/login','POST',{email:process.env.BOOTSTRAP_ADMIN_EMAIL,password:process.env.BOOTSTRAP_ADMIN_PASSWORD});
+ assert.equal(session.status,200);const {token}=await session.json();
+ const sections=(await (await call('/gallery/sections')).json()).sections;
+ const cases=[
+  ['outdoor-media:gantries','/services/outdoor-media'],
+  ['csr:community-relief','/csr'],
+  ['events-entertainment:showcases','/services/events']
+ ];
+ for(const [id,path] of cases){
+  const gallery=sections.find(s=>s.id===id);
+  assert.ok(gallery?.images.length);
+  const hero=gallery.images.find(p=>p.id===gallery.coverId);
+  assert.ok(hero);
+  const field=hero.imagePath;
+  assert.ok((await (await fetch(web+path)).text()).includes(field),path+' displays its managed photo');
+  assert.equal((await call('/admin/gallery/sections/'+encodeURIComponent(id),'PATCH',{action:'archive'},token)).status,204);
+  try{
+   const active=(await (await call('/gallery/sections')).json()).sections;
+   assert.ok(!active.some(s=>s.id===id),id+' hidden');
+   assert.ok(!(await (await fetch(web+path)).text()).includes(field),path+' hides archived photos');
+  }finally{assert.equal((await call('/admin/gallery/sections/'+encodeURIComponent(id),'PATCH',{action:'restore'},token)).status,204);}
+ }
+ const fixture=sections.find(s=>s.id==='events-entertainment:showcases').images[0];
+ const old=fixture.placements.map(p=>p.section);
+ try{
+  const res=await call('/admin/gallery/'+fixture.id,'PATCH',{...fixture,sections:[...old,'entertainment:showcases']},token);
+  assert.equal(res.status,200);
+  assert.ok((await (await fetch(web+'/services/entertainment')).text()).includes(fixture.imagePath));
+ }finally{await call('/admin/gallery/'+fixture.id,'PATCH',{...fixture,sections:old},token);}
+ const legacy=await fetch(web+'/services/events-entertainment',{redirect:'manual'});
+ assert.ok([307,308].includes(legacy.status));
+ assert.match(legacy.headers.get('location'),/\/services\/events$/);
+ const sitemap=await (await fetch(web+'/sitemap.xml')).text();
+ assert.ok(sitemap.includes('/services/events</loc>'));
+ assert.ok(sitemap.includes('/services/entertainment</loc>'));
 });

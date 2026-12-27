@@ -24,8 +24,8 @@ const defaultMetadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: [
+    "Art Media Pvt Ltd",
     "Art Media Ads",
-    "Art Media Ads Pvt Ltd",
     "Outdoor Advertising Mumbai",
     "OOH Advertising India",
     "Hoardings Gantries Bus Shelters",
@@ -45,7 +45,7 @@ const defaultMetadata: Metadata = {
         url: "/media/hero-poster.webp",
         width: 1920,
         height: 823,
-        alt: "Art Media Ads (P) Limited — Elevate Your Brand's Visibility",
+        alt: "Art Media Pvt Ltd — Elevate Your Brand's Visibility",
       },
     ],
   },

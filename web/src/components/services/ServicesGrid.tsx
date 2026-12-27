@@ -16,9 +16,12 @@ export interface ServiceTileItem {
 export function ServicesGrid({ items }: { items: ServiceTileItem[] }) {
   return (
     <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-7">
-      {items.map((service, index) => (
+      {items.map((service, index) => {
+        const isLoneLastLg = items.length % 3 === 1 && index === items.length - 1;
+        return (
         <motion.div
           key={service.slug}
+          className={isLoneLastLg ? "lg:col-start-2" : undefined}
           initial={{ opacity: 0, y: 30, scale: 0.97 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: "some" }}
@@ -74,7 +77,8 @@ export function ServicesGrid({ items }: { items: ServiceTileItem[] }) {
             </div>
           </Link>
         </motion.div>
-      ))}
+        );
+      })}
     </div>
   );
 }

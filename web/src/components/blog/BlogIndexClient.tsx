@@ -163,7 +163,7 @@ export function BlogIndexClient({
               )}
             </div>
 
-            <h2 className="mt-3 font-display text-2xl font-extrabold leading-[1.16] tracking-[-0.02em] text-[#0A0A0A] transition-colors group-hover:text-[#1469b3] sm:text-3xl lg:text-[2.15rem]">
+            <h2 className="mt-3 font-display text-2xl font-extrabold leading-[1.16] tracking-[-0.02em] text-[#0E4D8A] transition-colors group-hover:text-[#1469b3] sm:text-3xl lg:text-[2.15rem]">
               {leadPost.title}
             </h2>
 
@@ -223,7 +223,7 @@ export function BlogIndexClient({
                     </span>
                   </div>
 
-                  <h3 className="mt-2 font-display text-lg font-extrabold leading-snug tracking-[-0.01em] text-[#0A0A0A] transition-colors group-hover:text-[#1469b3]">
+                  <h3 className="mt-2 font-display text-lg font-extrabold leading-snug tracking-[-0.01em] text-[#0E4D8A] transition-colors group-hover:text-[#1469b3]">
                     {post.title}
                   </h3>
 

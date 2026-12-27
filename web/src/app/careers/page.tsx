@@ -57,7 +57,7 @@ export default async function Careers() {
       <header className="responsive-inner-hero relative flex min-h-[360px] w-full items-center overflow-hidden border-b border-[#CDDFED] bg-[#EAF3FB] pt-24 pb-12 sm:min-h-[480px] sm:pb-16 lg:min-h-[540px]">
         <Image
           src="/media/careers-hero.webp"
-          alt="Art Media creative team collaborating in Mumbai studio"
+          alt="Art Media Pvt Ltd creative team collaborating in Mumbai studio"
           fill
           priority
           sizes="100vw"
@@ -68,9 +68,9 @@ export default async function Careers() {
           className="responsive-light-scrim pointer-events-none absolute inset-0 bg-gradient-to-r from-[#EAF3FB]/95 via-[#EAF3FB]/70 to-transparent"
         />
         <div className="relative z-10 w-full px-4 py-8 text-center sm:px-10 sm:py-10 sm:text-left lg:px-16 xl:px-20">
-          <h1 className="font-display text-[clamp(2.4rem,7vw,6rem)] font-extrabold leading-[1.03] tracking-[-0.045em] text-[#0A0A0A]">
+          <h1 className="font-display text-[clamp(2.4rem,7vw,6rem)] font-extrabold leading-[1.03] tracking-[-0.045em] text-[#0E4D8A]">
             Join our{" "}
-            <span className="font-serif-accent font-normal italic text-[#1668B2]">
+            <span className="font-serif-accent font-normal italic text-[#0EA5E9]">
               team
             </span>
           </h1>
@@ -100,8 +100,8 @@ export default async function Careers() {
       </header>
 
       <div className="page-body w-full space-y-12 px-4 sm:space-y-16 sm:px-10 lg:px-16 xl:px-20">
-        {/* Why Art Media Strip */}
-        <section aria-label="Why join Art Media">
+        {/* Why Art Media Pvt Ltd Strip */}
+        <section aria-label="Why join Art Media Pvt Ltd">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5 lg:gap-6">
             {HIGHLIGHTS.map((item, idx) => (
               <ScrollReveal key={item.index} delay={idx * 0.08}>
@@ -123,9 +123,9 @@ export default async function Careers() {
         <section id="openings" className="space-y-6">
           <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-end sm:justify-between sm:gap-4 sm:text-left">
             <div>
-              <h2 className="font-display font-bold tracking-tight text-[#0A0A0A]">
+              <h2 className="font-display font-bold tracking-tight text-[#0E4D8A]">
                 Open{" "}
-                <span className="font-serif-accent font-normal italic text-[#1668B2]">
+                <span className="font-serif-accent font-normal italic text-[#0EA5E9]">
                   positions
                 </span>
               </h2>
@@ -153,7 +153,7 @@ export default async function Careers() {
                     <span className="inline-flex items-center rounded-full border border-[#D4E3F0] bg-[#EEF5FC] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#1668B2]">
                       {job.department}
                     </span>
-                    <h3 className="font-display mt-4 text-xl font-bold tracking-tight text-[#0A0A0A] transition-colors group-hover:text-[#1668B2]">
+                    <h3 className="font-display mt-4 text-xl font-bold tracking-tight text-[#0E4D8A] transition-colors group-hover:text-[#1668B2]">
                       {job.title}
                     </h3>
                     <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium text-[#64748B]">

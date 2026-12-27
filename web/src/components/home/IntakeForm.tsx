@@ -195,7 +195,7 @@ function ApplicationForm({
     return (
       <div className="content-card" role="status">
         <h3>Application received</h3>
-        <p>The Art Media team will review your submission.</p>
+        <p>The Art Media Pvt Ltd team will review your submission.</p>
         <SubmissionReference referenceId={receipt} />
         <button
           type="button"
@@ -477,18 +477,18 @@ function MultiStepCampaignForm({
         <div className="form-pop mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 ring-8 ring-emerald-50/60">
           <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
         </div>
-        <h3 className="font-display mt-3 text-2xl font-bold tracking-tight text-[#0A0A0A]">
+        <h3 className="font-display mt-3 text-2xl font-bold tracking-tight text-[#0E4D8A]">
           {mode === "meeting" ? (
             <>
               Meeting{" "}
-              <span className="font-serif-accent font-normal italic text-[#1668B2]">
+              <span className="font-serif-accent font-normal italic text-[#0EA5E9]">
                 requested
               </span>
             </>
           ) : (
             <>
               Campaign brief{" "}
-              <span className="font-serif-accent font-normal italic text-[#1668B2]">
+              <span className="font-serif-accent font-normal italic text-[#0EA5E9]">
                 received
               </span>
             </>
@@ -601,9 +601,9 @@ function MultiStepCampaignForm({
         {step === 1 && (
           <div className="flex flex-1 flex-col gap-5">
             <div className="text-center sm:text-left">
-              <h3 className="font-display text-lg font-bold tracking-tight text-[#0A0A0A] sm:text-xl">
+              <h3 className="font-display text-lg font-bold tracking-tight text-[#0E4D8A] sm:text-xl">
                 Which services do you{" "}
-                <span className="font-serif-accent text-xl font-normal italic text-[#1668B2] sm:text-2xl">
+                <span className="font-serif-accent text-xl font-normal italic text-[#0EA5E9] sm:text-2xl">
                   need?
                 </span>
               </h3>
@@ -691,9 +691,9 @@ function MultiStepCampaignForm({
         {step === 2 && (
           <div className="space-y-6">
             <div>
-              <h3 className="font-display text-xl font-bold tracking-tight text-[#0A0A0A]">
+              <h3 className="font-display text-xl font-bold tracking-tight text-[#0E4D8A]">
                 Tell us about your{" "}
-                <span className="font-serif-accent text-2xl font-normal italic text-[#1668B2]">
+                <span className="font-serif-accent text-2xl font-normal italic text-[#0EA5E9]">
                   campaign
                 </span>
               </h3>
@@ -822,9 +822,9 @@ function MultiStepCampaignForm({
         {step === 3 && (
           <div className="space-y-6">
             <div>
-              <h3 className="font-display text-xl font-bold tracking-tight text-[#0A0A0A]">
+              <h3 className="font-display text-xl font-bold tracking-tight text-[#0E4D8A]">
                 Where should we send your{" "}
-                <span className="font-serif-accent text-2xl font-normal italic text-[#1668B2]">
+                <span className="font-serif-accent text-2xl font-normal italic text-[#0EA5E9]">
                   plan?
                 </span>
               </h3>

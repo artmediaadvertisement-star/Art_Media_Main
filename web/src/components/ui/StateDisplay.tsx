@@ -13,7 +13,7 @@ export function LoadingState({ title, description }: StateProps) {
       aria-live="polite"
     >
       <Loader2 className="h-7 w-7 animate-spin text-[#1668B2]" aria-hidden="true" />
-      <h3 className="mt-3 font-display text-base font-bold text-[#0A0A0A]">{title}</h3>
+      <h3 className="mt-3 font-display text-base font-bold text-[#0E4D8A]">{title}</h3>
       <p className="mt-1 max-w-md text-sm text-[#4B5563]">{description}</p>
     </div>
   );
@@ -25,7 +25,7 @@ export function EmptyState({ title, description }: StateProps) {
       <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#EEF5FC] text-[#1668B2]">
         <Inbox className="h-5 w-5" aria-hidden="true" />
       </div>
-      <h3 className="mt-3 font-display text-base font-bold text-[#0A0A0A]">{title}</h3>
+      <h3 className="mt-3 font-display text-base font-bold text-[#0E4D8A]">{title}</h3>
       <p className="mt-1 max-w-md text-sm text-[#4B5563]">{description}</p>
     </div>
   );
@@ -44,7 +44,7 @@ export function ErrorState({
       <div className="flex h-11 w-11 items-center justify-center rounded-full bg-red-100 text-red-700">
         <AlertCircle className="h-5 w-5" aria-hidden="true" />
       </div>
-      <h3 className="mt-3 font-display text-base font-bold text-[#0A0A0A]">{title}</h3>
+      <h3 className="mt-3 font-display text-base font-bold text-[#0E4D8A]">{title}</h3>
       <p className="mt-1 max-w-md text-sm text-[#4B5563]">{description}</p>
       {onRetry ? (
         <button

@@ -18,7 +18,7 @@ const validId = /^[a-z0-9]+(?:-[a-z0-9]+)*-[a-f0-9]{16}$/;
 const categories = new Set(['roadside', 'transit', 'street', 'indoor', 'digital', 'events', 'podcasts']);
 const serviceIds = new Set([
   'outdoor-media', 'indoor-media', 'transit-media', 'digital-marketing', 'events-entertainment',
-  'exhibitions-conferences', 'digital-billboards', 'static-billboards', 'airport-advertising',
+  'events', 'entertainment', 'exhibitions-conferences', 'digital-billboards', 'static-billboards', 'airport-advertising',
   'street-furniture', 'event-management', 'celebrity-management',
 ]);
 const fields = `id, title, image_alt AS "imageAlt", summary, category, category_label AS "categoryLabel",

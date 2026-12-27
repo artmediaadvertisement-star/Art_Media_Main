@@ -138,7 +138,7 @@ export function SolutionsSection({
                   <SelectedIcon className="h-3.5 w-3.5" aria-hidden="true" />
                   Vertical {selected.number}
                 </div>
-                <h3 className="mt-4 font-display text-2xl font-bold text-[#0A0A0A] sm:text-3xl">
+                <h3 className="mt-4 font-display text-2xl font-bold text-[#0E4D8A] sm:text-3xl">
                   {selected.title}
                 </h3>
                 <p className="mt-3 text-base leading-relaxed text-[#4B5563]">
@@ -146,7 +146,7 @@ export function SolutionsSection({
                 </p>
 
                 <div className="mt-6">
-                  <h4 className="text-xs font-bold uppercase tracking-[0.14em] text-[#0A0A0A]">
+                  <h4 className="text-xs font-bold uppercase tracking-[0.14em] text-[#0E4D8A]">
                     Key Formats &amp; Deliverables
                   </h4>
                   <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
@@ -198,7 +198,7 @@ export function SolutionsSection({
                   />
                   <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/15 bg-[#080D18]/75 p-4 text-white backdrop-blur-xs">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#93C5FD]">
-                      Art Media Execution
+                      Art Media Pvt Ltd Execution
                     </p>
                     <p className="mt-1 text-sm font-medium text-slate-100">
                       {selected.tagline}
@@ -223,7 +223,7 @@ export function SolutionsSection({
                     </p>
                   </div>
                   <div className="border-t border-white/10 pt-4 text-xs text-slate-400">
-                    Art Media Ads (P) Limited — Integrated Planning Desk
+                    Art Media Pvt Ltd — Integrated Planning Desk
                   </div>
                 </div>
               )}

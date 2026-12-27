@@ -36,13 +36,22 @@ export const services = [
     "group": "Digital"
   },
   {
-    "slug": "events-entertainment",
-    "title": "Events & entertainment",
+    "slug": "events",
+    "title": "Events",
     "intro": "Give audiences a reason to gather around a brand",
-    "formats": "Film promotions, launches, podcasts, interviews and brand activations",
+    "formats": "Brand launches, live experiences, cultural shows and on-ground activations",
     "planning": "Build the programme around the audience, venue and the moments worth sharing.",
     "image": "hero-poster",
     "group": "Events"
+  },
+  {
+    "slug": "entertainment",
+    "title": "Entertainment",
+    "intro": "Original video storytelling, podcasts and celebrity conversations",
+    "formats": "YouTube shows, celebrity interviews, film promotions and digital entertainment",
+    "planning": "Align the format, talent and distribution channels around your audience.",
+    "image": "hero-poster",
+    "group": "Entertainment"
   },
   {
     "slug": "exhibitions-conferences",
@@ -105,31 +114,31 @@ export const events = [
     "slug": "iifa",
     "title": "IIFA Awards",
     "role": "Official media partner",
-    "description": "Art Media’s company profile records its official media partnership with the IIFA Awards from 2021 through 2025."
+    "description": "Art Media Pvt Ltd’s company profile records its official media partnership with the IIFA Awards from 2021 through 2025."
   },
   {
     "slug": "ficci",
     "title": "FICCI",
     "role": "Media partner",
-    "description": "Art Media’s profile records a media partnership with the Federation of Indian Chambers of Commerce and Industry from 2023 through 2025."
+    "description": "Art Media Pvt Ltd’s profile records a media partnership with the Federation of Indian Chambers of Commerce and Industry from 2023 through 2025."
   },
   {
     "slug": "et-edge",
     "title": "ET Edge",
     "role": "Event partnership",
-    "description": "ET Edge features in Art Media’s event partnership archive and its May 2025 company magazine."
+    "description": "ET Edge features in Art Media Pvt Ltd’s event partnership archive and its May 2025 company magazine."
   },
   {
     "slug": "iwm-buzz",
     "title": "IWM Buzz Awards",
     "role": "Event partnership",
-    "description": "The IWM Buzz Awards feature in Art Media’s entertainment and media partnership portfolio."
+    "description": "The IWM Buzz Awards feature in Art Media Pvt Ltd’s entertainment and media partnership portfolio."
   },
   {
     "slug": "mithibai-kshitij",
     "title": "Mithibai Kshitij",
     "role": "Campus festival",
-    "description": "Art Media’s company deck includes the Mithibai Kshitij cultural festival among its campus event collaborations."
+    "description": "Art Media Pvt Ltd’s company deck includes the Mithibai Kshitij cultural festival among its campus event collaborations."
   }
 ];
 

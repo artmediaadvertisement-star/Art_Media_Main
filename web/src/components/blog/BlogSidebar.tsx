@@ -56,7 +56,7 @@ export function BlogSidebar({
     <aside className="space-y-8 print:hidden">
       {/* A. Search Widget */}
       <section className="border border-[#E2E8F0] bg-white p-5">
-        <h2 className="mb-3 border-b-2 border-[#0A0A0A] pb-2 font-display text-xs font-extrabold uppercase tracking-[0.16em] text-[#0A0A0A]">
+        <h2 className="mb-3 border-b-2 border-[#0A0A0A] pb-2 font-display text-xs font-extrabold uppercase tracking-[0.16em] text-[#0E4D8A]">
           Search Articles
         </h2>
         <form action="/blog" method="get" className="flex items-stretch">
@@ -78,10 +78,10 @@ export function BlogSidebar({
         </form>
       </section>
 
-      {/* B. Campaign Callout (replaces generic ad box with Art Media action) */}
+      {/* B. Campaign Callout (replaces generic ad box with Art Media Pvt Ltd action) */}
       <section className="border-t-4 border-[#1469b3] bg-[#081A2E] p-6 text-white">
         <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#38BDF8]">
-          Art Media Planning Desk
+          Art Media Pvt Ltd Planning Desk
         </p>
         <h2 className="mt-2 font-display text-xl font-extrabold leading-snug text-white">
           Turn insights into high-visibility campaigns.
@@ -102,7 +102,7 @@ export function BlogSidebar({
       {/* C. Recent Posts */}
       {recentPosts.length > 0 && (
         <section className="border border-[#E2E8F0] bg-white p-5">
-          <h2 className="mb-4 border-b-2 border-[#0A0A0A] pb-2 font-display text-xs font-extrabold uppercase tracking-[0.16em] text-[#0A0A0A]">
+          <h2 className="mb-4 border-b-2 border-[#0A0A0A] pb-2 font-display text-xs font-extrabold uppercase tracking-[0.16em] text-[#0E4D8A]">
             Recent Articles
           </h2>
           <ul className="divide-y divide-[#E2E8F0]">
@@ -127,7 +127,7 @@ export function BlogSidebar({
                       />
                     )}
                     <div className="min-w-0 flex-1">
-                      <h3 className="line-clamp-2 font-display text-[13px] font-bold leading-snug text-[#0A0A0A] transition-colors group-hover:text-[#1469b3]">
+                      <h3 className="line-clamp-2 font-display text-[13px] font-bold leading-snug text-[#0E4D8A] transition-colors group-hover:text-[#1469b3]">
                         {post.title}
                       </h3>
                       <p className="mt-1 text-[11px] font-medium text-[#64748B]">
@@ -145,7 +145,7 @@ export function BlogSidebar({
       {/* D. Popular Posts */}
       {popularPosts.length > 0 && (
         <section className="border border-[#E2E8F0] bg-white p-5">
-          <h2 className="mb-4 border-b-2 border-[#0A0A0A] pb-2 font-display text-xs font-extrabold uppercase tracking-[0.16em] text-[#0A0A0A]">
+          <h2 className="mb-4 border-b-2 border-[#0A0A0A] pb-2 font-display text-xs font-extrabold uppercase tracking-[0.16em] text-[#0E4D8A]">
             Most Read
           </h2>
           <ol className="divide-y divide-[#E2E8F0]">
@@ -159,7 +159,7 @@ export function BlogSidebar({
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <h3 className="line-clamp-2 font-display text-[13px] font-bold leading-snug text-[#0A0A0A] transition-colors group-hover:text-[#1469b3]">
+                    <h3 className="line-clamp-2 font-display text-[13px] font-bold leading-snug text-[#0E4D8A] transition-colors group-hover:text-[#1469b3]">
                       {post.title}
                     </h3>
                     <p className="mt-1 flex items-center gap-2 text-[11px] text-[#64748B]">
@@ -185,7 +185,7 @@ export function BlogSidebar({
       {/* E. Categories Widget */}
       {categories.length > 0 && (
         <section className="border border-[#E2E8F0] bg-white p-5">
-          <h2 className="mb-3 border-b-2 border-[#0A0A0A] pb-2 font-display text-xs font-extrabold uppercase tracking-[0.16em] text-[#0A0A0A]">
+          <h2 className="mb-3 border-b-2 border-[#0A0A0A] pb-2 font-display text-xs font-extrabold uppercase tracking-[0.16em] text-[#0E4D8A]">
             Categories
           </h2>
           <ul className="divide-y divide-[#F1F5F9]">
@@ -209,8 +209,8 @@ export function BlogSidebar({
       {/* F. Social Follow Widget */}
       {socialItems.length > 0 && (
         <section className="border border-[#E2E8F0] bg-white p-5">
-          <h2 className="mb-3 border-b-2 border-[#0A0A0A] pb-2 font-display text-xs font-extrabold uppercase tracking-[0.16em] text-[#0A0A0A]">
-            Follow Art Media
+          <h2 className="mb-3 border-b-2 border-[#0A0A0A] pb-2 font-display text-xs font-extrabold uppercase tracking-[0.16em] text-[#0E4D8A]">
+            Follow Art Media Pvt Ltd
           </h2>
           <div className="grid grid-cols-1 gap-2">
             {socialItems.map((social) => (

@@ -71,7 +71,7 @@ export function MediaFormatsSection() {
           <div className="mt-8">
             <EmptyState
               title="No media formats in this category"
-              description="Try selecting another category filter to view available Art Media formats."
+              description="Try selecting another category filter to view available Art Media Pvt Ltd formats."
             />
           </div>
         ) : (

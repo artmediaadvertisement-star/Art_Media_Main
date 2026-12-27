@@ -194,11 +194,11 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
             }
           }}
           className="flex shrink-0 items-center py-1 focus-visible:rounded-md"
-          aria-label="Art Media Ads (P) Limited - Home"
+          aria-label="Art Media Pvt Ltd - Home"
         >
           <Image
             src={siteConfig.logoColorSrc}
-            alt="Art Media Ads (P) Limited"
+            alt="Art Media Pvt Ltd"
             width={220}
             height={114}
             priority
@@ -358,7 +358,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
                                   className="absolute inset-0 bg-gradient-to-t from-[#081322]/75 via-[#081322]/15 to-transparent"
                                 />
                                 <span className="absolute bottom-3 left-3 rounded-full border border-white/20 bg-[#081322]/65 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm">
-                                  {activeChild.badge ?? "Art Media Vertical"}
+                                  {activeChild.badge ?? "Art Media Pvt Ltd Vertical"}
                                 </span>
                               </div>
 

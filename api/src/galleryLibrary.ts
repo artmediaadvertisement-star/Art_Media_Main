@@ -1,4 +1,5 @@
 import { gallerySections } from './galleryConfig.js';
+import { gallerySeedV2 } from './gallerySeedV2.js';
 import { gallerySeed } from './gallerySeed.js';
 import { classifyProject, isTransitMedia } from './galleryClassification.js';
 import { pool } from './db.js';
@@ -27,7 +28,8 @@ export function legacySections(p:LegacyImage) {
     ['indoor-media:food-courts-retail',/food court|retail concourse/i],
   ];
   for(const [section,pattern] of patterns) if(p.services.includes(section.split(':')[0]) && pattern.test(text)) sections.push(section);
-  if(p.services.includes('events-entertainment')) sections.push('events-entertainment:showcases');
+  if(p.services.includes('entertainment')) sections.push('entertainment:showcases');
+  if(p.services.includes('events')||p.services.includes('events-entertainment')) sections.push('events-entertainment:showcases');
   if(p.services.includes('exhibitions-conferences')) sections.push('exhibitions-conferences:'+(/conference|summit|conclave/i.test(text)?'conferences':'exhibitions'));
   return [...new Set(sections)].filter(s=>sectionIds.has(s));
 }
@@ -42,10 +44,15 @@ export async function initGalleryLibrary() {
       for(const s of legacySections(p)) await db.query('INSERT INTO gallery_placements(section_id,image_id,position_at) VALUES($1,$2,$3) ON CONFLICT DO NOTHING',[s,p.id,p.createdAt]);
       await db.query('UPDATE gallery_images SET placements_initialized=true WHERE id=$1',[p.id]);
     }
-    const {rowCount}=await db.query("INSERT INTO gallery_migrations(id) VALUES('static-library-v1') ON CONFLICT DO NOTHING");
+    for(const [migration,seed] of [['static-library-v1',gallerySeed],['frontend-galleries-v2',gallerySeedV2]] as const){
+    const {rowCount}=await db.query('INSERT INTO gallery_migrations(id) VALUES($1) ON CONFLICT DO NOTHING',[migration]);
     if(rowCount){
+      if(migration==='frontend-galleries-v2'){
+        await db.query("UPDATE gallery_sections SET label='OOH (Static Billboards)' WHERE id='outdoor-media:static' AND label='Static Billboards'");
+        await db.query("UPDATE gallery_sections SET label='DOOH (Digital Billboards)' WHERE id='outdoor-media:digital' AND label='Digital Billboards'");
+      }
       let ordinal=0;
-      for(const p of gallerySeed){
+      for(const p of seed){
         const date=new Date(Date.UTC(2000,0,1)-ordinal++*1000);
         await db.query(`INSERT INTO gallery_images(id,content_hash,title,image_alt,summary,category,category_label,industry,services,created_at,source_path,stored,award_year,award_label,placements_initialized)
            VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,false,$12,$13,true) ON CONFLICT(content_hash) DO NOTHING`,[p.id,p.hash,p.title,p.imageAlt,p.summary,p.category,p.categoryLabel,p.industry,p.services,date,p.sourcePath,p.awardYear,p.awardLabel]);
@@ -56,6 +63,7 @@ export async function initGalleryLibrary() {
           if(placement.cover) await db.query('UPDATE gallery_placements SET is_cover=true WHERE section_id=$1 AND image_id=$2 AND NOT EXISTS(SELECT 1 FROM gallery_placements WHERE section_id=$1 AND is_cover)',[placement.section,existing.rows[0].id]);
         }
       }
+    }
     }
     await db.query('COMMIT');
   } catch(e){await db.query('ROLLBACK');throw e;}finally{db.release();}

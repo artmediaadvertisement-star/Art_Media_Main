@@ -109,3 +109,5 @@ The email worker queues customer receipts, staff notifications and sales-confirm
 - Admin gallery response also contains `sections` (active and archived). POST `/api/admin/gallery/sections` with `{group,label}` creates a named section in an existing website group.
 - PATCH `/api/admin/gallery/sections/:id` with `{action:"archive"}` or `{action:"restore"}` hides or restores the entire gallery, retaining all object bytes, covers, ordering and memberships. Archived galleries cannot receive new uploads; public section lists exclude them.
 - Empty active galleries appear in the admin only until photos are added. All section changes are API-driven and need no website rebuild.
+
+- Events retains the existing `events-entertainment` gallery group; the split Entertainment page uses `entertainment`, CSR uses `csr`, and Outdoor includes `outdoor-media:gantries`. These are administered via the same section API. Existing archive state and photo placements are preserved.

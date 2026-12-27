@@ -114,7 +114,7 @@ export const AnimatedFeatureCard = React.forwardRef<
         >
           {tag}
         </span>
-        <h3 className="font-display text-xs font-bold leading-snug tracking-tight text-[#0A0A0A] sm:text-base">
+        <h3 className="font-display text-xs font-bold leading-snug tracking-tight text-[#0E4D8A] sm:text-base">
           {heading}
         </h3>
         <p className="mt-0.5 line-clamp-3 text-[11px] leading-snug text-[#475569] sm:mt-1 sm:line-clamp-none sm:text-xs sm:leading-relaxed">

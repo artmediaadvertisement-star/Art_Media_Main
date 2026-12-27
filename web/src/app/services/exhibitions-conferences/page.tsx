@@ -73,9 +73,9 @@ export default async function ExhibitionsConferencesPage() {
             />
             <span>Trade Shows &amp; Summits</span>
           </div>
-          <h2 className="mt-4 font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-[#081A2E] sm:text-4xl lg:text-[2.85rem]">
+          <h2 className="mt-4 font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-[#0E4D8A] sm:text-4xl lg:text-[2.85rem]">
             Built for high-intent
-            <span className="mt-1 block italic text-[#1469b3]">
+            <span className="mt-1 block italic text-[#0EA5E9]">
               conversations &amp; presence
             </span>
           </h2>
@@ -116,9 +116,9 @@ export default async function ExhibitionsConferencesPage() {
               />
               <span>Exhibitions</span>
             </div>
-            <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[#081A2E] sm:text-3xl lg:text-[2.25rem]">
+            <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[#0E4D8A] sm:text-3xl lg:text-[2.25rem]">
               Trade Shows &amp;{" "}
-              <span className="italic text-[#1469b3]">Brand Pavilions</span>
+              <span className="italic text-[#0EA5E9]">Brand Pavilions</span>
             </h2>
           </div>
           <p className="max-w-[44ch] text-sm text-[#36556d] sm:text-right">
@@ -144,9 +144,9 @@ export default async function ExhibitionsConferencesPage() {
               />
               <span>Conferences</span>
             </div>
-            <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[#081A2E] sm:text-3xl lg:text-[2.25rem]">
+            <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[#0E4D8A] sm:text-3xl lg:text-[2.25rem]">
               Leadership Summits &amp;{" "}
-              <span className="italic text-[#1469b3]">Press Briefings</span>
+              <span className="italic text-[#0EA5E9]">Press Briefings</span>
             </h2>
           </div>
           <p className="max-w-[44ch] text-sm text-[#36556d] sm:text-right">

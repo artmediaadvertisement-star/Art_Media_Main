@@ -86,7 +86,7 @@ export function AwardsPreviewSection() {
                   <span className="inline-block rounded-full bg-[#EEF5FC] px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-[#1668B2] sm:px-2.5 sm:text-[10px] sm:tracking-[0.12em]">
                     {award.badge}
                   </span>
-                  <h3 className="font-display mt-1.5 text-xs font-bold leading-snug text-[#0A0A0A] transition-colors group-hover:text-[#1668B2] sm:mt-2.5 sm:text-sm lg:text-base">
+                  <h3 className="font-display mt-1.5 text-xs font-bold leading-snug text-[#0E4D8A] transition-colors group-hover:text-[#1668B2] sm:mt-2.5 sm:text-sm lg:text-base">
                     {award.title}
                   </h3>
                   <p className="mt-0.5 line-clamp-2 text-[10px] leading-snug text-[#4B5563] sm:mt-1 sm:text-xs sm:leading-relaxed">

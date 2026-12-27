@@ -1,7 +1,8 @@
 "use client";
 
 import { ManagedMotionImg } from "@/components/media/ManagedMotionImg";
-import React, { useEffect, useState } from "react";
+import { ManagedImg } from "@/components/media/ManagedMedia";
+import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
@@ -19,6 +20,7 @@ export type LayoutGridCard = {
 
 export const LayoutGrid = ({ cards }: { cards: LayoutGridCard[] }) => {
   const [selected, setSelected] = useState<LayoutGridCard | null>(null);
+  const touchStartX = useRef<number | null>(null);
   const selectedIndex = selected
     ? cards.findIndex((card) => card.id === selected.id)
     : -1;
@@ -67,22 +69,10 @@ export const LayoutGrid = ({ cards }: { cards: LayoutGridCard[] }) => {
               className="absolute inset-0 h-full w-full bg-[#1E293B] object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
             />
 
-            {/* Subtle dark hover scrim for crisp legibility */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#080D18]/85 via-[#080D18]/20 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-95"
-            />
-
-            {/* Bottom caption on tile */}
-            <div className="relative z-10 flex h-full flex-col justify-end p-5">
-              {card.subtitle && (
-                <span className="mb-1.5 inline-flex w-fit items-center rounded-full border border-white/20 bg-white/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">
-                  {card.subtitle}
-                </span>
-              )}
-              <h3 className="font-display line-clamp-2 text-base font-bold leading-snug text-white sm:text-lg">
-                {card.title}
-              </h3>
+            {/* Screen-reader / crawler caption (visually hidden so photos stay clean) */}
+            <div className="sr-only">
+              {card.subtitle && <span>{card.subtitle}</span>}
+              <h3>{card.title}</h3>
             </div>
           </motion.button>
         ))}
@@ -109,12 +99,27 @@ export const LayoutGrid = ({ cards }: { cards: LayoutGridCard[] }) => {
 
             {/* Expanded Card */}
             <motion.div
-              layoutId={`portfolio-card-${selected.id}`}
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.98 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              onTouchStart={(e) => {
+                touchStartX.current = e.touches[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(e) => {
+                if (touchStartX.current === null) return;
+                const deltaX = (e.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
+                touchStartX.current = null;
+                if (Math.abs(deltaX) > 45) {
+                  if (deltaX < 0) showNext();
+                  else showPrev();
+                }
+              }}
               className="responsive-portfolio-panel relative z-10 flex max-h-[85vh] w-full max-w-4xl flex-col justify-end overflow-hidden rounded-3xl border border-white/15 bg-[#080D18] shadow-2xl"
               style={{ minHeight: "min(560px, 78vh)" }}
             >
-              <ManagedMotionImg
-                layoutId={`portfolio-image-${selected.id}`}
+              <ManagedImg
+                key={selected.id}
                 src={selected.thumbnail}
                 alt={selected.imageAlt || selected.title}
                 className="responsive-portfolio-photo absolute inset-0 h-full w-full object-cover object-center"
@@ -156,22 +161,8 @@ export const LayoutGrid = ({ cards }: { cards: LayoutGridCard[] }) => {
                 </>
               )}
 
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="responsive-portfolio-scrim pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#080D18]/92 via-[#080D18]/40 to-transparent"
-              />
-
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 16 }}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className="responsive-portfolio-caption relative z-20 p-6 sm:p-8"
-              >
-                {selected.content}
-              </motion.div>
+              {/* Screen-reader / crawler caption & badges (visually hidden so photos stay clean) */}
+              <div className="sr-only">{selected.content}</div>
             </motion.div>
           </div>
         )}

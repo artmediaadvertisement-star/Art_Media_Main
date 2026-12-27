@@ -1,3 +1,4 @@
+import { managedGalleries, managedEvent } from "@/services/galleryContent";
 import { ManagedImg } from "@/components/media/ManagedMedia";
 import Link from "next/link";
 import {
@@ -9,11 +10,12 @@ import {
   Users,
 } from "lucide-react";
 import { Reveal } from "@/components/about/AboutMotion";
+import { EventsPhotoGrid } from "@/components/events/EventsPhotoGrid";
 
 export const metadata = {
   title: "CSR & Community Work | PARI Foundation Trust",
   description:
-    "As a committed Trustee of PARI Foundation Trust, Mr Sunil Ramesh Sethi supports medical assistance, education, pandemic relief, and orphan support initiatives",
+    "As the Founder of PARI Foundation, Mr Sunil Ramesh Sethi supports medical assistance, education, pandemic relief, and orphan support initiatives",
   alternates: { canonical: "/csr" },
 };
 
@@ -22,7 +24,7 @@ const initiatives = [
     index: "01",
     title: "Medical Assistance",
     description:
-      "Supporting life-saving medical treatments, critical care expenses, and urgent healthcare access for individuals and families in need",
+      "Funding life-saving treatments, critical-care expenses, and urgent healthcare access for individuals and families facing hardship",
     icon: HeartPulse,
     accent: "bg-[#EEF5FC] text-[#1469b3]",
   },
@@ -30,7 +32,7 @@ const initiatives = [
     index: "02",
     title: "Education Support",
     description:
-      "Providing financial assistance for underprivileged children's education, school fees, books, and essential schooling requirements",
+      "Enabling underprivileged children to thrive academically through tuition aid, textbooks, and essential schooling resources",
     icon: GraduationCap,
     accent: "bg-[#EEF5FC] text-[#1469b3]",
   },
@@ -38,7 +40,7 @@ const initiatives = [
     index: "03",
     title: "Pandemic Relief Work",
     description:
-      "On-ground distribution of hygiene kits, essential medicines, cooked meals, and dry food supplies to families affected during the pandemic",
+      "Delivering hygiene kits, vital medicines, freshly cooked meals, and dry rations directly to families navigating the pandemic",
     icon: ShieldPlus,
     accent: "bg-[#EEF5FC] text-[#1469b3]",
   },
@@ -46,7 +48,7 @@ const initiatives = [
     index: "04",
     title: "Orphan Support",
     description:
-      "Regular donation drives, nutritious meal programmes, and everyday essential care supporting orphanages and children's homes",
+      "Organising recurring donation drives, nutritious meal programmes, and everyday essentials that enrich life across local orphanages",
     icon: Users,
     accent: "bg-[#EEF5FC] text-[#1469b3]",
   },
@@ -75,7 +77,8 @@ const galleryPhotos = [
   },
 ];
 
-export default function CsrPage() {
+export default async function CsrPage() {
+  const sections = await managedGalleries("csr");
   return (
     <main className="min-h-screen bg-white text-[#081A2E]">
       {/* Full-Bleed Editorial Hero */}
@@ -113,9 +116,9 @@ export default function CsrPage() {
             </h1>
 
             <p className="mt-4 max-w-[58ch] text-sm leading-relaxed text-white/85 sm:text-base lg:text-lg">
-              As a committed Trustee of PARI Foundation Trust, Mr Sunil Ramesh
-              Sethi actively supports impactful community initiatives focused on
-              social welfare and community development
+              As Founder of PARI Foundation, Mr Sunil Ramesh Sethi champions
+              meaningful initiatives advancing social welfare, healthcare, and
+              grassroots upliftment
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
@@ -149,17 +152,17 @@ export default function CsrPage() {
               <span>PARI Foundation Trust</span>
             </div>
 
-            <h2 className="mt-4 font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-[#081A2E] sm:text-4xl lg:text-[2.95rem]">
+            <h2 className="mt-4 font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-[#0E4D8A] sm:text-4xl lg:text-[2.95rem]">
               Purpose that extends{" "}
-              <span className="italic text-[#1469b3]">beyond business</span>
+              <span className="italic text-[#0EA5E9]">beyond business</span>
             </h2>
 
             <div className="mt-5 max-w-[58ch] space-y-4 text-sm leading-relaxed text-[#36556d] sm:text-base lg:text-[1.04rem]">
               <p>
-                Alongside leading Art Media Advertising Pvt Ltd since 1997,
-                Founder and Director Mr Sunil Ramesh Sethi serves as a dedicated
-                Trustee of PARI Foundation Trust — championing grassroots
-                community care with transparency and personal involvement
+                Alongside steering Art Media Pvt Ltd since 1997, Mr Sunil
+                Ramesh Sethi leads PARI Foundation — guiding grassroots welfare
+                efforts with transparency, empathy, and direct personal
+                stewardship
               </p>
               <p>
                 From life-saving medical assistance and children&apos;s schooling
@@ -222,9 +225,9 @@ export default function CsrPage() {
                 />
                 <span>Key Initiatives</span>
               </div>
-              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#081A2E] sm:text-4xl lg:text-[2.65rem]">
+              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0E4D8A] sm:text-4xl lg:text-[2.65rem]">
                 Four pillars of{" "}
-                <span className="italic text-[#1469b3]">community care</span>
+                <span className="italic text-[#0EA5E9]">community care</span>
               </h2>
             </div>
             <p className="max-w-[40ch] text-sm text-[#475569] sm:text-right">
@@ -255,7 +258,7 @@ export default function CsrPage() {
                     </span>
                   </div>
 
-                  <h3 className="relative z-10 mt-3.5 font-display text-sm font-extrabold leading-snug tracking-tight text-[#081A2E] sm:mt-6 sm:text-xl">
+                  <h3 className="relative z-10 mt-3.5 font-display text-sm font-extrabold leading-snug tracking-tight text-[#0E4D8A] sm:mt-6 sm:text-xl">
                     {title}
                   </h3>
                   <p className="relative z-10 mt-1.5 text-[11px] leading-snug text-[#475569] sm:mt-2.5 sm:text-sm sm:leading-relaxed">
@@ -279,9 +282,9 @@ export default function CsrPage() {
               />
               <span>On The Ground</span>
             </div>
-            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#081A2E] sm:text-4xl lg:text-[2.65rem]">
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0E4D8A] sm:text-4xl lg:text-[2.65rem]">
               Moments of{" "}
-              <span className="italic text-[#1469b3]">service &amp; relief</span>
+              <span className="italic text-[#0EA5E9]">service &amp; relief</span>
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">
               Real field photographs from community food drives and essential
@@ -289,27 +292,10 @@ export default function CsrPage() {
             </p>
           </Reveal>
 
-          <div className="mt-7 grid grid-cols-2 gap-3 sm:mt-9 sm:gap-5 lg:grid-cols-4">
-            {galleryPhotos.map((photo, idx) => (
-              <Reveal key={photo.src} delay={idx * 0.08}>
-                <figure className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#DCE6EF] bg-[#F8FAFC] shadow-sm transition-shadow duration-300 hover:shadow-md sm:rounded-2xl">
-                  <div className="overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <ManagedImg
-                      src={photo.src}
-                      alt={photo.alt}
-                      loading="lazy"
-                      decoding="async"
-                      className="aspect-[3/4] w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
-                    />
-                  </div>
-                  <figcaption className="flex flex-1 items-center p-2.5 text-[11px] font-medium leading-snug text-[#36556d] sm:p-4 sm:text-[13px] sm:leading-relaxed">
-                    {photo.caption}
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
-          </div>
+          {(sections===null?[{id:"fallback",label:"Community relief",photos:galleryPhotos.map((photo,idx)=>({...photo,id:"csr-relief-"+(idx+1)})),coverId:null}]:sections.filter(s=>s.images.length).map(s=>({id:s.id,label:s.label,photos:managedEvent(s,[]),coverId:s.coverId}))).map(gallery=><div key={gallery.id} className="mt-6">
+            {gallery.id!=="csr:community-relief"&&gallery.id!=="fallback"&&<h3 className="font-display text-xl font-bold text-[#0E4D8A]">{gallery.label}</h3>}
+            <EventsPhotoGrid photos={gallery.photos} coverId={gallery.coverId}/>
+          </div>)}
         </div>
       </section>
 
@@ -340,7 +326,7 @@ export default function CsrPage() {
               href="/about"
               className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/10 px-6 py-3.5 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-white/20 !text-white !no-underline"
             >
-              Meet Art Media
+              Meet Art Media Pvt Ltd
             </Link>
           </div>
         </Reveal>

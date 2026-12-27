@@ -315,7 +315,7 @@ export function RadialWedgeGallery({
       data-autoplay={autoplay && !stopped && !reduced ? "on" : "off"}
       data-reduced={reduced}
       role="region"
-      aria-label={rest["aria-label"] ?? "Art Media 360 verticals gallery"}
+      aria-label={rest["aria-label"] ?? "Art Media Pvt Ltd 360 verticals gallery"}
       aria-describedby={instructions}
       className={`relative isolate w-full bg-transparent text-[#0A0A0A] ${
         isExpanded ? "overflow-hidden rounded-3xl shadow-2xl" : "overflow-visible"

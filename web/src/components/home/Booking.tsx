@@ -13,9 +13,9 @@ export function Booking({ links }: { links: BookingOption[] }) {
   return (
     <section id="book" className="w-full min-w-0">
       <div className="mx-auto max-w-2xl text-center">
-        <h2 className="font-display font-bold tracking-tight text-[#0A0A0A]">
+        <h2 className="font-display font-bold tracking-tight text-[#0E4D8A]">
           Meet the planning{" "}
-          <span className="font-serif-accent font-normal italic text-[#1668B2]">
+          <span className="font-serif-accent font-normal italic text-[#0EA5E9]">
             team
           </span>
         </h2>

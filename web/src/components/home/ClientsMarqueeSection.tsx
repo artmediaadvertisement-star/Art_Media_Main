@@ -56,9 +56,9 @@ function MarqueeRow({
   direction: "left" | "right";
 }) {
   return (
-    <div className="clients-marquee group flex w-full overflow-hidden py-0.5 sm:py-1">
+    <div className="clients-marquee group flex w-full overflow-hidden py-2 sm:py-3" style={{ contain: "layout paint" }}>
       <div
-        className={`flex w-max items-center gap-3 px-2 sm:gap-6 sm:px-3 lg:gap-8 lg:px-4 ${
+        className={`flex w-max items-center gap-12 px-6 sm:gap-16 sm:px-8 lg:gap-24 lg:px-12 ${
           direction === "left"
             ? "clients-marquee-left"
             : "clients-marquee-right"
@@ -68,14 +68,15 @@ function MarqueeRow({
           <div
             key={`${client.id}-${index}`}
             aria-hidden={index >= clients.length || undefined}
-            className="flex h-12 w-[112px] shrink-0 items-center justify-center px-2 sm:h-14 sm:w-[150px] sm:px-3 lg:h-16 lg:w-[175px]"
+            className="flex h-16 shrink-0 items-center justify-center sm:h-20 lg:h-24"
           >
             <ManagedImg
               src={client.src}
               alt={client.name}
-              loading="lazy"
+              loading="eager"
+              decoding="async"
               draggable={false}
-              className="max-h-9 w-auto max-w-[96px] object-contain mix-blend-multiply select-none sm:max-h-11 sm:max-w-[130px] lg:max-h-12 lg:max-w-[145px]"
+              className="max-h-12 w-auto max-w-[140px] object-contain select-none sm:max-h-14 sm:max-w-[175px] lg:max-h-16 lg:max-w-[205px]"
             />
           </div>
         ))}
@@ -93,12 +94,18 @@ export function ClientsMarqueeSection() {
     >
       <style>{`
         @keyframes clientsMarqueeLeft {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
+          0% { transform: translate3d(0, 0, 0); }
+          100% { transform: translate3d(-50%, 0, 0); }
         }
         @keyframes clientsMarqueeRight {
-          0% { transform: translateX(-50%); }
-          100% { transform: translateX(0); }
+          0% { transform: translate3d(-50%, 0, 0); }
+          100% { transform: translate3d(0, 0, 0); }
+        }
+        .clients-marquee-left,
+        .clients-marquee-right {
+          will-change: transform;
+          backface-visibility: hidden;
+          transform: translate3d(0, 0, 0);
         }
         .clients-marquee-left {
           animation: clientsMarqueeLeft 55s linear infinite;

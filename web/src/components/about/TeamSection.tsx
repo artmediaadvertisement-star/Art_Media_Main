@@ -141,9 +141,9 @@ export function TeamSection() {
           <span className="inline-flex items-center rounded-full border border-[#DCE6EF] bg-[#EEF5FC]/70 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.18em] text-[#1469b3]">
             Team
           </span>
-          <h2 className="font-display text-2xl font-extrabold leading-tight tracking-tight text-[#081A2E] sm:text-3xl md:text-5xl">
+          <h2 className="font-display text-2xl font-extrabold leading-tight tracking-tight text-[#0E4D8A] sm:text-3xl md:text-5xl">
             Meet the creative minds behind our{" "}
-            <span className="italic text-[#1469b3]">success</span>
+            <span className="italic text-[#0EA5E9]">success</span>
           </h2>
         </motion.div>
 
@@ -174,7 +174,7 @@ export function TeamSection() {
 
               <div className="flex w-full flex-col items-center justify-center gap-0.5 text-center sm:gap-1">
                 <div className="flex flex-col items-center justify-center gap-0.5">
-                  <h3 className="font-display text-[11px] font-bold leading-tight text-[#081A2E] sm:text-base sm:leading-snug">
+                  <h3 className="font-display text-[11px] font-bold leading-tight text-[#0E4D8A] sm:text-base sm:leading-snug">
                     {member.name}
                   </h3>
                   <p className="text-[9px] font-normal leading-tight text-[#4B5563] sm:text-xs sm:leading-snug">

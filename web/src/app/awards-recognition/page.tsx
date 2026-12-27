@@ -6,7 +6,7 @@ import { AwardsGalleryClient } from "@/components/awards/AwardsGalleryClient";
 export const metadata = {
   title: "Awards & Recognition",
   description:
-    "Explore Art Media Ads (P) Limited's trophies, industry awards, and official media partner recognitions",
+    "Explore Art Media Pvt Ltd's trophies, industry awards, and official media partner recognitions",
   alternates: { canonical: "/awards-recognition" },
 };
 
@@ -20,7 +20,7 @@ export default async function Page() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/media/awards/background-awards.webp"
-          alt="IIFA official media partner trophy awarded to Art Media Advertising"
+          alt="IIFA official media partner trophy awarded to Art Media Pvt Ltd"
           className="pointer-events-none absolute inset-x-0 bottom-0 top-[74px] h-[calc(100%-74px)] w-full object-contain object-right-bottom"
         />
         <div
@@ -30,9 +30,9 @@ export default async function Page() {
 
         <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16">
           <div className="max-w-xl">
-            <h1 className="font-display text-[clamp(2.25rem,4.8vw,4rem)] font-extrabold leading-[1.04] tracking-[-0.03em] text-[#081A2E]">
+            <h1 className="font-display text-[clamp(2.25rem,4.8vw,4rem)] font-extrabold leading-[1.04] tracking-[-0.03em] text-[#0E4D8A]">
               Awards &amp;{" "}
-              <span className="font-serif-accent font-normal italic text-[#1469b3]">
+              <span className="font-serif-accent font-normal italic text-[#0EA5E9]">
                 Recognition
               </span>
             </h1>

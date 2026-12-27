@@ -203,7 +203,7 @@ const REEL_BEATS: readonly ReelBeat[] = [
   {
     kind: "logo",
     idx: "READY",
-    cat: "ART MEDIA ADS (P) LIMITED",
+    cat: "ART MEDIA PVT LTD",
     beatBg: "normal",
     endPct: 100,
   },
@@ -387,7 +387,7 @@ export function Preloader({ forceReplay = false }: { forceReplay?: boolean } = {
       id="art-media-preloader"
       role="status"
       aria-live="polite"
-      aria-label="ART MEDIA website loading"
+      aria-label="ART MEDIA PVT LTD website loading"
       className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden p-3 font-sans sm:p-6"
       style={{
         backgroundColor: isBlueBeat ? "#1469b3" : "#FFFFFF",
@@ -456,7 +456,7 @@ export function Preloader({ forceReplay = false }: { forceReplay?: boolean } = {
                   <div className="flex flex-col items-center justify-center font-display text-[clamp(0.95rem,3.4vw,1.95rem)] font-extrabold leading-[1.08] tracking-tight text-[#081A2E]">
                     <span>{beat.title}</span>
                     {beat.subtitle ? (
-                      <span className="font-serif-accent font-normal italic text-[#1469b3]">
+                      <span className="font-serif-accent font-normal italic text-[#0EA5E9]">
                         {beat.subtitle}
                       </span>
                     ) : null}
@@ -469,7 +469,7 @@ export function Preloader({ forceReplay = false }: { forceReplay?: boolean } = {
               <>
                 <img
                   src="/brand/logo-color.webp"
-                  alt="ART MEDIA ADS (P) LIMITED"
+                  alt="ART MEDIA PVT LTD"
                   className="h-auto w-[min(78vw,340px)] object-contain"
                 />
                 <div className="mt-5 text-center text-[11px] font-bold uppercase tracking-[0.24em] text-[#1469b3]">

@@ -44,7 +44,7 @@ export default async function Job({ params }: Props) {
             </span>
           </div>
 
-          <h1 className="font-display mt-5 text-[clamp(2.2rem,5.5vw,4.5rem)] font-extrabold leading-[1.06] tracking-[-0.04em] text-[#0A0A0A]">
+          <h1 className="font-display mt-5 text-[clamp(2.2rem,5.5vw,4.5rem)] font-extrabold leading-[1.06] tracking-[-0.04em] text-[#0E4D8A]">
             {job.title}
           </h1>
 
@@ -62,9 +62,9 @@ export default async function Job({ params }: Props) {
 
       <div className="page-body w-full space-y-10 px-4 sm:space-y-14 sm:px-10 lg:px-16 xl:px-20">
         <section className="rounded-3xl border border-[#DCE6EF] bg-[#F8FAFC] p-6 sm:p-8 lg:p-10">
-          <h2 className="font-display font-bold tracking-tight text-[#0A0A0A]">
+          <h2 className="font-display font-bold tracking-tight text-[#0E4D8A]">
             About the{" "}
-            <span className="font-serif-accent font-normal italic text-[#1668B2]">
+            <span className="font-serif-accent font-normal italic text-[#0EA5E9]">
               role
             </span>
           </h2>

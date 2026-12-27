@@ -45,17 +45,26 @@ const serviceSlides: MergedServiceSlide[] = [
     imageAlt: "Sunlit modern creative marketing studio workspace with analytics devices",
   },
   {
-    id: "events-entertainment",
+    id: "events",
     index: "04",
-    title: "Events & Entertainment",
-    subtitle: "Brand launches, premieres & live experiences",
-    href: "/services/events-entertainment",
+    title: "Events",
+    subtitle: "Brand launches, activations & live experiences",
+    href: "/services/events",
     imageUrl: "/media/showcase/showcase-events.webp",
     imageAlt: "Golden-hour outdoor brand launch event stage and audience",
   },
   {
-    id: "exhibitions-conferences",
+    id: "entertainment",
     index: "05",
+    title: "Entertainment",
+    subtitle: "Podcasts, YouTube shows & celebrity storytelling",
+    href: "/services/entertainment",
+    imageUrl: "/media/showcase/showcase-entertainment.webp",
+    imageAlt: "Art Media Entertainment studio and stage showcase",
+  },
+  {
+    id: "exhibitions-conferences",
+    index: "06",
     title: "Exhibitions & Conferences",
     subtitle: "Trade pavilions, summits & brand showcases",
     href: "/services/exhibitions-conferences",
@@ -128,15 +137,15 @@ export function ServicesMergedShowcase() {
             <div className="flex flex-col items-center lg:items-start">
               <p className="inline-flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#1469b3]">
                 <span aria-hidden="true" className="h-px w-8 bg-[#1469b3]/60 lg:hidden" />
-                <span>Art Media Ads</span>
+                <span>Art Media Pvt Ltd</span>
                 <span aria-hidden="true" className="h-px w-8 bg-[#1469b3]/60 lg:w-10" />
               </p>
 
-              <h3 className="font-display mt-3 text-[1.45rem] font-extrabold leading-[1.14] tracking-tight text-[#081A2E] sm:mt-4 sm:text-3xl xl:text-[2.35rem]">
+              <h3 className="font-display mt-3 text-[1.45rem] font-extrabold leading-[1.14] tracking-tight text-[#0E4D8A] sm:mt-4 sm:text-3xl xl:text-[2.35rem]">
                 Built on Media Ownership
                 <span className="mt-1 block">
                   Driven by{" "}
-                  <span className="font-serif-accent font-normal italic text-[#1469b3]">
+                  <span className="font-serif-accent font-normal italic text-[#0EA5E9]">
                     360° Execution
                   </span>
                 </span>
@@ -169,7 +178,7 @@ export function ServicesMergedShowcase() {
           {/* Mobile & Tablet Compact Visual Grid (hidden on desktop) */}
           <div className="grid grid-cols-2 gap-2.5 bg-[#F8FAFC] p-3.5 sm:gap-3.5 sm:p-5 lg:hidden">
             {serviceSlides.map((slide, idx) => {
-              const isFeatured = idx === 0;
+              const isFeatured = idx === 0 || idx === serviceSlides.length - 1;
               return (
                 <motion.div
                   key={slide.id}

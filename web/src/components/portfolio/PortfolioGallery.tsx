@@ -144,7 +144,7 @@ export function PortfolioGallery({ groups }: { groups: PortfolioGroup[] }) {
 
                     {/* Footer Row */}
                     <div className="flex flex-1 items-center justify-between gap-3 px-5 py-4">
-                      <h3 className="responsive-gallery-title font-display min-w-0 truncate text-base font-bold tracking-tight text-[#0A0A0A] transition-colors group-hover:text-[#1668B2]">
+                      <h3 className="responsive-gallery-title font-display min-w-0 truncate text-base font-bold tracking-tight text-[#0E4D8A] transition-colors group-hover:text-[#1668B2]">
                         {group.name}
                       </h3>
 
@@ -177,7 +177,7 @@ export function PortfolioGallery({ groups }: { groups: PortfolioGroup[] }) {
                   <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                   All Project Categories
                 </button>
-                <h2 className="font-display pt-1 text-2xl font-bold tracking-tight text-[#0A0A0A] sm:text-3xl">
+                <h2 className="font-display pt-1 text-2xl font-bold tracking-tight text-[#0E4D8A] sm:text-3xl">
                   {activeGroup.name}
                 </h2>
               </div>

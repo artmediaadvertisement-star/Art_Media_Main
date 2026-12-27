@@ -54,7 +54,7 @@ export function FloatingActions() {
             </span>
             <div className="space-y-3">
               <div>
-                <h2 className="font-display text-sm font-bold text-[#0A0A0A]">
+                <h2 className="font-display text-sm font-bold text-[#0E4D8A]">
                   Cookie Preferences
                 </h2>
                 <p className="mt-1 text-xs leading-relaxed text-[#4B5563]">
@@ -109,7 +109,7 @@ export function FloatingActions() {
                 ),
                 bgColor: "bg-[#1469b3] hover:bg-[#10518C]",
                 label: "WhatsApp",
-                href: `https://wa.me/${(siteConfig.whatsappNumber ?? "").replace(/\D/g, "")}?text=${encodeURIComponent("Hi Art Media team, I would like to inquire about your advertising & media services.")}`,
+                href: `https://wa.me/${(siteConfig.whatsappNumber ?? "").replace(/\D/g, "")}?text=${encodeURIComponent("Hi Art Media Pvt Ltd team, I would like to inquire about your advertising & media services.")}`,
                 external: true,
               },
               {

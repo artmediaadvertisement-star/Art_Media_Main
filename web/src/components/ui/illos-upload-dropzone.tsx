@@ -134,7 +134,7 @@ export function IllosUploadDropzone({
           className="-my-6 w-full max-w-[440px] scale-110 [--illos-accent:#1668B2] [--illos-dark:0] [--illos-ground:#F8FAFC] [--illos-ink:#102638]"
         />
         <div className="relative z-10 flex max-w-md flex-col gap-1">
-          <h3 className="text-sm font-bold text-[#0A0A0A]">{title}</h3>
+          <h3 className="text-sm font-bold text-[#0E4D8A]">{title}</h3>
           <div className="text-xs text-[#64748B]">{description}</div>
         </div>
         <button

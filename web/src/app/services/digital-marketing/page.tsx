@@ -174,9 +174,9 @@ export default async function DigitalMarketingPage() {
             />
             <span>Digital Growth Desk</span>
           </div>
-          <h2 className="mt-4 font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-[#081A2E] sm:text-4xl lg:text-[2.85rem]">
+          <h2 className="mt-4 font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-[#0E4D8A] sm:text-4xl lg:text-[2.85rem]">
             Connecting outdoor impact
-            <span className="mt-1 block italic text-[#1469b3]">
+            <span className="mt-1 block italic text-[#0EA5E9]">
               across every digital screen
             </span>
           </h2>
@@ -217,9 +217,9 @@ export default async function DigitalMarketingPage() {
               />
               <span>Core Framework</span>
             </div>
-            <h2 className="mt-3 font-display text-2xl font-extrabold tracking-tight text-[#081A2E] sm:text-3xl lg:text-[2.35rem]">
+            <h2 className="mt-3 font-display text-2xl font-extrabold tracking-tight text-[#0E4D8A] sm:text-3xl lg:text-[2.35rem]">
               How to do digital marketing{" "}
-              <span className="italic text-[#1469b3]">effectively</span>
+              <span className="italic text-[#0EA5E9]">effectively</span>
             </h2>
           </div>
           <p className="max-w-[40ch] text-sm text-[#475569] sm:text-right">
@@ -252,7 +252,7 @@ export default async function DigitalMarketingPage() {
                 </span>
               </div>
 
-              <h3 className="relative z-10 mt-3 font-display text-sm font-extrabold leading-snug tracking-tight text-[#081A2E] sm:mt-5 sm:text-xl lg:text-2xl">
+              <h3 className="relative z-10 mt-3 font-display text-sm font-extrabold leading-snug tracking-tight text-[#0E4D8A] sm:mt-5 sm:text-xl lg:text-2xl">
                 {title}
               </h3>
               <p className="relative z-10 mt-1.5 max-w-[48ch] text-[11px] leading-snug text-[#475569] sm:mt-2.5 sm:text-sm sm:leading-relaxed lg:text-[0.95rem]">
@@ -265,14 +265,14 @@ export default async function DigitalMarketingPage() {
 
       {/* 6-Step Project Workflow */}
       <section className="!mt-14 rounded-3xl border border-[#DCE6EF] bg-[#F6F8FB] px-5 py-10 sm:!mt-16 sm:px-8 sm:py-12 lg:!mt-20 lg:px-12 lg:py-14">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#1469b3]">
-            Art Media Digital
+        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+          <p className="mx-auto text-center text-xs font-bold uppercase tracking-[0.2em] text-[#1469b3]">
+            Art Media Pvt Ltd Digital
           </p>
-          <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[#081A2E] sm:text-3xl lg:text-[2.35rem]">
-            Our Project <span className="italic text-[#1469b3]">Workflow</span>
+          <h2 className="mx-auto mt-2 text-center font-display text-2xl font-extrabold tracking-tight text-[#0E4D8A] sm:text-3xl lg:text-[2.35rem]">
+            Our Project <span className="italic text-[#0EA5E9]">Workflow</span>
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">
+          <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-[#475569] sm:text-base">
             Promoting brands across email, social media, search, web-based
             advertising, and rich media through a clear, repeatable workflow
             built for measurable outcomes
@@ -290,13 +290,13 @@ export default async function DigitalMarketingPage() {
                 <div
                   className={`relative flex aspect-square w-full max-w-[152px] flex-col items-center justify-center rounded-full border-2 p-4 text-center shadow-sm transition-transform duration-300 hover:scale-105 ${
                     isBlue
-                      ? "border-[#1469b3]/30 bg-[#1469b3] text-white"
-                      : "border-[#081A2E]/20 bg-[#081A2E] text-white"
+                      ? "border-[#1469b3]/30 bg-gradient-to-br from-[#1A73C4] to-[#0E4D8A] text-white"
+                      : "border-[#1469b3]/25 bg-gradient-to-br from-white via-[#F0F7FF] to-[#D6E9FC] text-[#0E4D8A]"
                   }`}
                 >
                   <span
                     className={`text-[10px] font-bold uppercase tracking-[0.2em] ${
-                      isBlue ? "text-[#DCEEFF]" : "text-[#BAE6FD]"
+                      isBlue ? "text-[#DCEEFF]" : "text-[#1469b3]"
                     }`}
                   >
                     0{idx + 1}
@@ -320,7 +320,7 @@ export default async function DigitalMarketingPage() {
 
       {/* Explore Digital Marketing Categories (matching Transit Media Gallery) */}
       <section className="!mt-14 sm:!mt-16 lg:!mt-20">
-        <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#081A2E] sm:text-3xl">
+        <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#0E4D8A] sm:text-3xl">
           Explore digital categories
         </h2>
         <p className="mt-2.5 text-sm text-[#36556d] sm:text-base">

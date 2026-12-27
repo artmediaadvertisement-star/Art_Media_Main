@@ -4,15 +4,16 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
+  Building2,
   CalendarCheck2,
   ChevronRight,
+  Clapperboard,
   Globe,
-  Layers,
   Mail,
   MapPin,
-  Monitor,
+  Megaphone,
   Phone,
-  Presentation,
+  TrendingUp,
 } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { Modal } from "@/components/ui/Modal";
@@ -73,31 +74,37 @@ const footerServices: {
   label: string;
   verticalId: SolutionVerticalId;
   href: string;
-  icon: typeof Presentation;
+  icon: typeof Megaphone;
 }[] = [
   {
     label: "Outdoor Advertising (OOH)",
     verticalId: "outdoor-advertising",
     href: "/services/outdoor-media",
-    icon: Presentation,
+    icon: Megaphone,
   },
   {
     label: "Indoor Advertising",
     verticalId: "indoor-advertising",
     href: "/services/indoor-media",
-    icon: Layers,
+    icon: Building2,
   },
   {
     label: "Digital Marketing",
     verticalId: "digital-marketing",
     href: "/services/digital-marketing",
-    icon: Monitor,
+    icon: TrendingUp,
   },
   {
-    label: "Events & Entertainment",
+    label: "Events",
     verticalId: "events-entertainment",
-    href: "/services/events-entertainment",
+    href: "/services/events",
     icon: CalendarCheck2,
+  },
+  {
+    label: "Entertainment",
+    verticalId: "events-entertainment",
+    href: "/services/entertainment",
+    icon: Clapperboard,
   },
 ];
 
@@ -150,13 +157,13 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
         <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.2fr_1fr_0.8fr_1.15fr_0.9fr] lg:gap-8">
           {/* Column 1: Brand Identity */}
           <div className="space-y-4 text-center sm:text-left">
-            <div className="flex flex-col items-center sm:items-start">
+            <div className="flex flex-col items-center">
               <Image
                 src={siteConfig.logoColorSrc}
                 alt={siteConfig.companyName}
                 width={260}
                 height={135}
-                className="h-20 w-auto max-w-[220px] object-contain object-center sm:h-[92px] sm:object-left"
+                className="h-20 w-auto max-w-[220px] object-contain object-center sm:h-[92px]"
               />
               <div className="mt-2.5 flex w-full max-w-[220px] items-center gap-2.5 text-[11px] font-semibold tracking-wider text-[#4B5563]">
                 <span className="h-px flex-1 bg-slate-300" aria-hidden="true" />
@@ -166,19 +173,17 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
             </div>
 
             <p className="text-[13.5px] leading-relaxed text-[#4B5563]">
-              Art Media Advertising is a leading Pan-India media and
-              communication company, delivering impactful Outdoor and Indoor
-              advertising solutions. Established in 1997, we bring over two
-              decades of industry expertise, creativity, and innovation to help
-              brands connect with their audiences. With a passionate team and a
-              commitment to excellence, we create strategic, end-to-end media
-              solutions that build visibility and lasting brand impact.
+              Art Media Pvt Ltd is a leading pan-India media and communication
+              company crafting high-visibility Outdoor, Indoor, Transit, and
+              Digital campaigns. Established in 1997, we combine over three
+              decades of industry insight, creative craft, and disciplined
+              execution to build enduring brand presence nationwide
             </p>
           </div>
 
           {/* Column 2: Our Services */}
           <div>
-            <h3 className="font-display text-lg font-bold text-[#0A0A0A]">
+            <h3 className="font-display text-lg font-bold text-[#0E4D8A]">
               Our Services
             </h3>
             <div className="mt-1.5 h-[2.5px] w-10 rounded-full bg-[#1668B2]" />
@@ -186,7 +191,7 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
               {footerServices.map((service) => {
                 const Icon = service.icon;
                 return (
-                  <li key={service.verticalId}>
+                  <li key={service.href}>
                     <a
                       href={service.href}
                       onClick={() => onSelectVertical?.(service.verticalId)}
@@ -205,7 +210,7 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
 
           {/* Column 3: Quick Links */}
           <div>
-            <h3 className="font-display text-lg font-bold text-[#0A0A0A]">
+            <h3 className="font-display text-lg font-bold text-[#0E4D8A]">
               Quick Links
             </h3>
             <div className="mt-1.5 h-[2.5px] w-10 rounded-full bg-[#1668B2]" />
@@ -229,7 +234,7 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
 
           {/* Column 4: Contact Us */}
           <div>
-            <h3 className="font-display text-lg font-bold text-[#0A0A0A]">
+            <h3 className="font-display text-lg font-bold text-[#0E4D8A]">
               Contact Us
             </h3>
             <div className="mt-1.5 h-[2.5px] w-10 rounded-full bg-[#1668B2]" />
@@ -239,16 +244,18 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
                   className="mt-0.5 h-4 w-4 shrink-0 text-[#1668B2]"
                   aria-hidden="true"
                 />
-                <span className="text-[#4B5563]">
+                <a
+                  href="https://share.google/oWZDGSKRkThI3kT7y"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#4B5563] transition-colors hover:text-[#1668B2]"
+                >
                   <strong className="block font-semibold text-[#0A0A0A]">
                     {siteConfig.companyName}
                   </strong>
-                  {siteConfig.officeAddressLine1}
-                  <br />
-                  {siteConfig.officeAddressLine2}
-                  <br />
-                  {siteConfig.officeAddressLine3}
-                </span>
+                  Krishna Nagari, D-102, Swami Vivekanand Rd, behind Malgudi,
+                  Datta Park, Borivali West, Mumbai, Maharashtra 400092
+                </a>
               </li>
 
               <li className="flex items-start gap-2.5">
@@ -257,10 +264,10 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
                   aria-hidden="true"
                 />
                 <a
-                  href={`tel:${siteConfig.contactPhone.replace(/[^\d+]/g, "")}`}
+                  href="tel:+919833391905"
                   className="font-medium text-[#0A0A0A] transition-colors hover:text-[#1668B2]"
                 >
-                  {siteConfig.contactPhone}
+                  +91 98333 91905
                 </a>
               </li>
 
@@ -326,7 +333,7 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
 
           {/* Column 5: Follow Us */}
           <div>
-            <h3 className="font-display text-lg font-bold text-[#0A0A0A]">
+            <h3 className="font-display text-lg font-bold text-[#0E4D8A]">
               Follow Us
             </h3>
             <div className="mt-1.5 h-[2.5px] w-10 rounded-full bg-[#1668B2]" />
@@ -342,7 +349,7 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       title={channel.label}
-                      aria-label={`Art Media on ${channel.label}`}
+                      aria-label={`Art Media Pvt Ltd on ${channel.label}`}
                       className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#1668B2] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1668B2] hover:bg-[#1668B2] hover:text-white hover:shadow-sm"
                     >
                       <SocialGlyph name={channel.key} />
@@ -355,7 +362,7 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
                     key={channel.key}
                     type="button"
                     title={channel.label}
-                    aria-label={`Art Media on ${channel.label}`}
+                    aria-label={`Art Media Pvt Ltd on ${channel.label}`}
                     onClick={() => {
                       setSelectedSocialName(channel.label);
                       setModalType("social");
@@ -372,7 +379,7 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   title="WhatsApp"
-                  aria-label="Chat with Art Media on WhatsApp"
+                  aria-label="Chat with Art Media Pvt Ltd on WhatsApp"
                   className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#1668B2] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1668B2] hover:bg-[#1668B2] hover:text-white hover:shadow-sm"
                 >
                   <svg
@@ -438,7 +445,7 @@ export function SiteFooter({ onSelectVertical }: SiteFooterProps) {
       <Modal
         open={modalType === "social"}
         onClose={() => setModalType(null)}
-        title={`Art Media on ${selectedSocialName}`}
+        title={`Art Media Pvt Ltd on ${selectedSocialName}`}
         subtitle="Official Social Channels"
       >
         <div className="space-y-4 text-sm leading-relaxed text-[#4B5563]">

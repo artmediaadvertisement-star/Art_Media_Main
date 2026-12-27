@@ -280,14 +280,14 @@ export function ApplicationForm({
         <div className="form-pop mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 ring-8 ring-emerald-50/60">
           <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
         </div>
-        <h3 className="font-display mt-3 text-2xl font-bold tracking-tight text-[#0A0A0A]">
+        <h3 className="font-display mt-3 text-2xl font-bold tracking-tight text-[#0E4D8A]">
           Application{" "}
-          <span className="font-serif-accent font-normal italic text-[#1668B2]">
+          <span className="font-serif-accent font-normal italic text-[#0EA5E9]">
             received
           </span>
         </h3>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#4B5563]">
-          Thank you for applying to Art Media. Our recruitment team will review your
+          Thank you for applying to Art Media Pvt Ltd. Our recruitment team will review your
           profile and reach out if there’s a strong match.
         </p>
         <SubmissionReference referenceId={receipt} />
@@ -391,9 +391,9 @@ export function ApplicationForm({
         {step === 1 && (
           <div className="space-y-5">
             <div>
-              <h3 className="font-display text-xl font-bold tracking-tight text-[#0A0A0A]">
+              <h3 className="font-display text-xl font-bold tracking-tight text-[#0E4D8A]">
                 Upload your{" "}
-                <span className="font-serif-accent text-2xl font-normal italic text-[#1668B2]">
+                <span className="font-serif-accent text-2xl font-normal italic text-[#0EA5E9]">
                   resume
                 </span>
               </h3>
@@ -474,9 +474,9 @@ export function ApplicationForm({
         {step === 2 && (
           <div className="space-y-5">
             <div>
-              <h3 className="font-display text-xl font-bold tracking-tight text-[#0A0A0A]">
+              <h3 className="font-display text-xl font-bold tracking-tight text-[#0E4D8A]">
                 Review your{" "}
-                <span className="font-serif-accent text-2xl font-normal italic text-[#1668B2]">
+                <span className="font-serif-accent text-2xl font-normal italic text-[#0EA5E9]">
                   details
                 </span>
               </h3>
@@ -617,9 +617,9 @@ export function ApplicationForm({
         {step === 3 && (
           <div className="space-y-5">
             <div>
-              <h3 className="font-display text-xl font-bold tracking-tight text-[#0A0A0A]">
+              <h3 className="font-display text-xl font-bold tracking-tight text-[#0E4D8A]">
                 Finish &amp;{" "}
-                <span className="font-serif-accent text-2xl font-normal italic text-[#1668B2]">
+                <span className="font-serif-accent text-2xl font-normal italic text-[#0EA5E9]">
                   submit
                 </span>
               </h3>
@@ -664,7 +664,7 @@ export function ApplicationForm({
                 maxLength={5000}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Briefly share your experience, portfolio highlights, or why you’d like to join Art Media..."
+                placeholder="Briefly share your experience, portfolio highlights, or why you’d like to join Art Media Pvt Ltd..."
                 className={`${inputClass} resize-y leading-relaxed`}
               />
             </div>

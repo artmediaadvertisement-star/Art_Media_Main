@@ -22,7 +22,7 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      aria-label="Art Media Ads Hero"
+      aria-label="Art Media Pvt Ltd Hero"
       className="responsive-home-hero relative isolate flex h-[100svh] min-h-[640px] w-full items-end overflow-hidden bg-[#090D16]"
     >
       {/* Looping pure-media AV background (4K-sourced avartmedia.mp4, cropped H.264) */}

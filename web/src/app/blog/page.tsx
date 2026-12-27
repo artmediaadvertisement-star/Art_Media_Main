@@ -5,9 +5,9 @@ import { BackToTop } from "@/components/blog/BackToTop";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "Blog & Insights | Art Media Journal",
+  title: "Blog & Insights | Art Media Pvt Ltd Journal",
   description:
-    "Editorial insights, campaign strategy, and industry perspectives on Outdoor (OOH), DOOH, Transit Media, Indoor Advertising, and Events from Art Media Ads",
+    "Editorial insights, campaign strategy, and industry perspectives on Outdoor (OOH), DOOH, Transit Media, Indoor Advertising, and Events from Art Media Pvt Ltd",
   alternates: { canonical: "/blog" },
 };
 
@@ -43,7 +43,7 @@ export default async function BlogPage({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/media/blog-hero.webp"
-          alt="Art Media editorial desk and media planning journal"
+          alt="Art Media Pvt Ltd editorial desk and media planning journal"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
         />
         <div
@@ -63,7 +63,7 @@ export default async function BlogPage({
                   aria-hidden="true"
                   className="inline-block h-[2px] w-10 rounded-full bg-[#38BDF8]"
                 />
-                <span>Art Media Editorial</span>
+                <span>Art Media Pvt Ltd Editorial</span>
               </div>
               <h1 className="mt-3 font-display text-[clamp(2.25rem,5vw,4.25rem)] font-extrabold leading-[1.03] tracking-[-0.03em] text-white">
                 Blog &amp;{" "}
@@ -103,13 +103,13 @@ export default async function BlogPage({
           </div>
         ) : (
           <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-6 py-16 text-center">
-            <h2 className="font-display text-xl font-bold text-[#0A0A0A]">
+            <h2 className="font-display text-xl font-bold text-[#0E4D8A]">
               {data
                 ? "There are no published articles yet"
                 : "Articles are temporarily unavailable"}
             </h2>
             <p className="mt-2 text-sm text-[#475569]">
-              Please check back shortly for fresh insights from the Art Media
+              Please check back shortly for fresh insights from the Art Media Pvt Ltd
               planning team
             </p>
           </div>

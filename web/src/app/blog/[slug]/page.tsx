@@ -111,11 +111,11 @@ export default async function BlogArticlePage({ params }: Props) {
     dateModified: post.updatedAt || post.publishedAt || post.createdAt,
     author: {
       "@type": "Person",
-      name: post.authorName || "Art Media Editorial Team",
+      name: post.authorName || "Art Media Pvt Ltd Editorial Team",
     },
     publisher: {
       "@type": "Organization",
-      name: "Art Media Ads (P) Limited",
+      name: "Art Media Pvt Ltd",
       url: "https://artmediaadvt.com",
     },
     mainEntityOfPage: canonicalUrl,
@@ -184,7 +184,7 @@ export default async function BlogArticlePage({ params }: Props) {
                 )}
               </div>
 
-              <h1 className="mt-4 font-display text-3xl font-extrabold leading-[1.12] tracking-[-0.025em] text-[#0A0A0A] sm:text-4xl lg:text-[2.65rem]">
+              <h1 className="mt-4 font-display text-3xl font-extrabold leading-[1.12] tracking-[-0.025em] text-[#0E4D8A] sm:text-4xl lg:text-[2.65rem]">
                 {post.title}
               </h1>
 
@@ -205,7 +205,7 @@ export default async function BlogArticlePage({ params }: Props) {
                   </span>
                   <div className="text-xs leading-tight">
                     <p className="font-bold text-[#0A0A0A]">
-                      {post.authorName || "Art Media Editorial"}
+                      {post.authorName || "Art Media Pvt Ltd Editorial"}
                     </p>
                     <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[#64748B]">
                       {publishedDate && (
@@ -284,7 +284,7 @@ export default async function BlogArticlePage({ params }: Props) {
             {related.length > 0 && (
               <section className="mt-10 print:hidden">
                 <div className="mb-5 flex items-center justify-between border-b-2 border-[#0A0A0A] pb-2">
-                  <h2 className="font-display text-sm font-extrabold uppercase tracking-[0.16em] text-[#0A0A0A]">
+                  <h2 className="font-display text-sm font-extrabold uppercase tracking-[0.16em] text-[#0E4D8A]">
                     Related Articles
                   </h2>
                   <Link
@@ -321,7 +321,7 @@ export default async function BlogArticlePage({ params }: Props) {
                           <span className="mt-2.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[#1469b3]">
                             {item.category}
                           </span>
-                          <h3 className="mt-1 line-clamp-2 font-display text-[15px] font-extrabold leading-snug text-[#0A0A0A] transition-colors group-hover:text-[#1469b3]">
+                          <h3 className="mt-1 line-clamp-2 font-display text-[15px] font-extrabold leading-snug text-[#0E4D8A] transition-colors group-hover:text-[#1469b3]">
                             {item.title}
                           </h3>
                           <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#64748B]">

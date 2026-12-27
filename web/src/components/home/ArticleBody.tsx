@@ -75,14 +75,14 @@ export function ArticleBody({
             return b.level === 3 ? (
               <h3
                 key={b.id || i}
-                className="pt-3 font-display text-xl font-bold leading-snug tracking-tight text-[#0A0A0A] sm:text-2xl"
+                className="pt-3 font-display text-xl font-bold leading-snug tracking-tight text-[#0E4D8A] sm:text-2xl"
               >
                 {b.text}
               </h3>
             ) : (
               <h2
                 key={b.id || i}
-                className="border-b border-[#E2E8F0] pb-2 pt-5 font-display text-2xl font-extrabold leading-tight tracking-tight text-[#0A0A0A] sm:text-[1.7rem]"
+                className="border-b border-[#E2E8F0] pb-2 pt-5 font-display text-2xl font-extrabold leading-tight tracking-tight text-[#0E4D8A] sm:text-[1.7rem]"
               >
                 {b.text}
               </h2>
@@ -190,7 +190,7 @@ export function ArticleBody({
                   </span>
                 )}
                 <div>
-                  <h4 className="font-display text-base font-bold text-[#0A0A0A]">
+                  <h4 className="font-display text-base font-bold text-[#0E4D8A]">
                     {b.title}
                   </h4>
                   <p className="mt-1 text-sm leading-relaxed text-[#475569]">

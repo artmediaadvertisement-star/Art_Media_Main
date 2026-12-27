@@ -67,9 +67,9 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
           className="responsive-light-scrim pointer-events-none absolute inset-0 bg-gradient-to-r from-[#EAF3FB]/92 via-[#EAF3FB]/55 to-transparent"
         />
         <div className="relative z-10 w-full px-4 py-8 text-center sm:px-10 sm:py-10 sm:text-left lg:px-16 xl:px-20">
-          <h1 className="font-display text-[clamp(2.4rem,7vw,6rem)] font-extrabold leading-[1.03] tracking-[-0.045em] text-[#0A0A0A]">
+          <h1 className="font-display text-[clamp(2.4rem,7vw,6rem)] font-extrabold leading-[1.03] tracking-[-0.045em] text-[#0E4D8A]">
             Plan a{" "}
-            <span className="font-serif-accent font-normal italic text-[#1668B2]">
+            <span className="font-serif-accent font-normal italic text-[#0EA5E9]">
               campaign
             </span>
           </h1>
@@ -83,9 +83,9 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
         <section className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
           <ScrollReveal className="flex min-w-0 w-full flex-col gap-5 sm:gap-6 lg:col-span-5">
             <div className="text-center lg:text-left">
-              <h2 className="font-display font-bold tracking-tight text-[#0A0A0A]">
+              <h2 className="font-display font-bold tracking-tight text-[#0E4D8A]">
                 Send a{" "}
-                <span className="font-serif-accent font-normal italic text-[#1668B2]">
+                <span className="font-serif-accent font-normal italic text-[#0EA5E9]">
                   brief
                 </span>
               </h2>
@@ -216,7 +216,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
             {/* Fast-Loading Embedded Map */}
             <div className="relative h-[300px] w-full min-w-0 overflow-hidden rounded-2xl border border-[#DCE6EF] bg-[#EEF5FC] shadow-[0_16px_40px_-24px_rgba(16,38,56,0.18)] lg:h-auto lg:min-h-[300px] lg:flex-1">
               <iframe
-                title="Art Media Advertising office location"
+                title="Art Media Pvt Ltd office location"
                 src={MAP_EMBED_URL}
                 width="100%"
                 height="100%"

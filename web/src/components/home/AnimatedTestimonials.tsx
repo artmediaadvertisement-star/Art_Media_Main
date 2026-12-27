@@ -33,7 +33,7 @@ const defaultTestimonials: Testimonial[] = [
     role: "Google Review",
     company: "Verified Client",
     content:
-      "Had a wonderful experience with Art Media Advertising! Their digital hoardings and outdoor advertising placements provided excellent visibility and great marketing exposure. Really appreciate their support, professionalism, and contribution — their team made the entire campaign effortless from planning to execution. Highly recommended!",
+      "Had a wonderful experience with Art Media Pvt Ltd! Their digital hoardings and outdoor advertising placements provided excellent visibility and great marketing exposure. Really appreciate their support, professionalism, and contribution — their team made the entire campaign effortless from planning to execution. Highly recommended!",
     rating: 5,
   },
   {
@@ -42,7 +42,7 @@ const defaultTestimonials: Testimonial[] = [
     role: "Google Review",
     company: "Verified Client",
     content:
-      "We worked with them for hoardings and corporate event branding — execution was quick and high-quality. The team stayed responsive at every step, coordinated site logistics smoothly, and delivered strong brand visibility right on schedule.",
+      "We engaged their team for outdoor hoardings and corporate event branding — delivery was swift, seamless, and consistently sharp. Their responsiveness and disciplined on-site coordination ensured standout presence right on schedule",
     rating: 5,
   },
   {
@@ -51,7 +51,7 @@ const defaultTestimonials: Testimonial[] = [
     role: "Google Review",
     company: "Verified Client",
     content:
-      "Reliable, transparent and extremely efficient. Highly recommended for outdoor advertising. Their strategic site recommendations and timely campaign updates gave us complete confidence throughout the booking.",
+      "Dependable, transparent, and remarkably efficient. Their thoughtful site recommendations and proactive campaign updates inspired complete confidence from initial planning through live rollout",
     rating: 5,
   },
   {
@@ -60,7 +60,7 @@ const defaultTestimonials: Testimonial[] = [
     role: "Google Review",
     company: "Verified Client",
     content:
-      "We partnered with them for our hoardings and corporate event branding, and they delivered top-notch quality on a fast turnaround. From creative adaptation to final installation, everything looked sharp and made a real impact.",
+      "Outstanding craft on a tight turnaround — from creative adaptation to final installation, every touchpoint looked crisp, elevated our event presence, and delivered tangible audience recall",
     rating: 5,
   },
   {
@@ -69,7 +69,7 @@ const defaultTestimonials: Testimonial[] = [
     role: "Google Review",
     company: "Verified Client",
     content:
-      "Had a really good experience with Art Media Advertising! The team is friendly, supportive and great at what they do. Smooth coordination, thoughtful planning, and consistent quality work throughout — would definitely recommend them!",
+      "Working with Art Media Pvt Ltd was a genuine pleasure. The team is warm, attentive, and deeply capable — delivering smooth coordination, strategic insight, and dependable quality at every stage",
     rating: 5,
   },
 ];
@@ -77,7 +77,7 @@ const defaultTestimonials: Testimonial[] = [
 export function AnimatedTestimonials({
   title = "Trusted by brands that",
   accentWord = "stand out",
-  subtitle = "Hear how marketing leaders across real estate, retail, BFSI, and entertainment partner with Art Media for high-impact visibility",
+  subtitle = "Hear how marketing leaders across real estate, retail, BFSI, and entertainment partner with Art Media Pvt Ltd for high-impact visibility",
   badgeText = "Client Stories",
   testimonials = defaultTestimonials,
   autoRotateInterval = 6000,
@@ -157,10 +157,10 @@ export function AnimatedTestimonials({
                 </div>
               ) : null}
 
-              <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-[#081A2E] sm:text-4xl md:text-5xl">
+              <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-[#0E4D8A] sm:text-4xl md:text-5xl">
                 {title}{" "}
                 {accentWord ? (
-                  <span className="italic text-[#1469b3]">{accentWord}</span>
+                  <span className="italic text-[#0EA5E9]">{accentWord}</span>
                 ) : null}
               </h2>
 
@@ -277,7 +277,7 @@ export function AnimatedTestimonials({
                     <div className="my-4 h-px w-full bg-[#E2E8F0]" />
 
                     <div>
-                      <h3 className="font-display text-sm font-bold text-[#081A2E] sm:text-base">
+                      <h3 className="font-display text-sm font-bold text-[#0E4D8A] sm:text-base">
                         {testimonial.name}
                       </h3>
                       <p className="text-xs text-[#64748B] sm:text-sm">

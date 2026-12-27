@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Projects",
   description:
-    "Explore a collection of impactful campaigns, landmark outdoor displays and creative brand experiences from Art Media Ads",
+    "Explore a collection of impactful campaigns, landmark outdoor displays and creative brand experiences from Art Media Pvt Ltd",
   alternates: { canonical: "/projects" },
 };
 
@@ -192,12 +192,12 @@ const TRANSIT_MEDIA_PHOTOS: PortfolioPhoto[] = [
   },
   {
     id: "transit-toll-plaza-day-night",
-    title: "Art Media Toll Plaza Panels",
+    title: "Art Media Pvt Ltd Toll Plaza Panels",
     summary: "Day and night toll plaza lane displays across major highway corridors",
     category: "transit",
     categoryLabel: "Transit Media",
     imageSrc: "/media/transit/toll-plaza-day-night.webp",
-    imageAlt: "Illuminated Art Media panels at highway toll plaza day and night",
+    imageAlt: "Illuminated Art Media Pvt Ltd panels at highway toll plaza day and night",
     industry: "Transit Media",
     services: ["transit-media"],
   },
@@ -297,7 +297,7 @@ export default function ProjectsPage() {
       <header className="responsive-inner-hero relative flex min-h-[460px] w-full items-center overflow-hidden bg-[#080D18] pt-28 pb-16 sm:min-h-[520px] lg:min-h-[580px]">
         <Image
           src="/media/portfolio-hero.webp"
-          alt="Curved illuminated digital billboard plaza showcasing Art Media Ads"
+          alt="Curved illuminated digital billboard plaza showcasing Art Media Pvt Ltd"
           fill
           priority
           sizes="100vw"
@@ -317,7 +317,7 @@ export default function ProjectsPage() {
             <span className="block">Bringing Brands</span>
             <span className="block">to Life</span>
             <span className="mt-2 block">Making Every</span>
-            <span className="font-serif-accent block font-normal italic text-[#1469b3]">
+            <span className="font-serif-accent block font-normal italic text-[#0EA5E9]">
               Impression Count
             </span>
           </h1>
@@ -442,9 +442,9 @@ export default function ProjectsPage() {
               <span className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-[#1668B2]">
                 Our Project Gallery
               </span>
-              <h2 className="font-display mt-3 text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0A0A0A]">
+              <h2 className="font-display mt-3 text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0E4D8A]">
                 Making Brands Visible.{" "}
-                <span className="font-serif-accent font-normal italic text-[#1668B2]">
+                <span className="font-serif-accent font-normal italic text-[#0EA5E9]">
                   Shaping India&apos;s Landscape
                 </span>
               </h2>
@@ -452,7 +452,7 @@ export default function ProjectsPage() {
 
             {/* Right Column */}
             <div className="lg:col-span-6 lg:pt-6">
-              <h3 className="font-display text-lg font-bold tracking-tight text-[#0A0A0A] sm:text-xl">
+              <h3 className="font-display text-lg font-bold tracking-tight text-[#0E4D8A] sm:text-xl">
                 Turning Advertising Spaces Into Brand Experiences
               </h3>
               <p className="mt-3 max-w-[62ch] text-sm leading-relaxed text-[#4B5563] sm:text-base">

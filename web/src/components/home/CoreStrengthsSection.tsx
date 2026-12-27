@@ -18,7 +18,7 @@ const strengths = [
     description:
       "We create strong market awareness by strategizing outdoor campaigns that anticipate audience reach and deliver results before launch",
     icon: Globe,
-    bgClass: "bg-[#081A2E]",
+    bgClass: "bg-gradient-to-br from-white via-[#F0F7FF] to-[#D6E9FC]",
   },
   {
     index: "03",
@@ -58,15 +58,17 @@ export function CoreStrengthsSection() {
         </div>
         <h2
           id="core-strengths-heading"
-          className="font-display mt-2 text-2xl font-extrabold leading-tight tracking-tight text-[#081A2E] sm:mt-3 sm:text-4xl lg:text-[2.85rem]"
+          className="font-display mt-2 text-2xl font-extrabold leading-tight tracking-tight text-[#0E4D8A] sm:mt-3 sm:text-4xl lg:text-[2.85rem]"
         >
-          Our Core <span className="italic text-[#1469b3]">Strengths</span>
+          Our Core <span className="italic text-[#0EA5E9]">Strengths</span>
         </h2>
       </motion.div>
 
       {/* Full-Width 3-Panel Contrast Band */}
       <div className="grid w-full grid-cols-1 md:grid-cols-3">
-        {strengths.map(({ index, title, description, icon: Icon, bgClass }, idx) => (
+        {strengths.map(({ index, title, description, icon: Icon, bgClass }, idx) => {
+          const isLight = idx === 1;
+          return (
           <motion.article
             key={index}
             initial={{ opacity: 0, y: 24 }}
@@ -77,35 +79,36 @@ export function CoreStrengthsSection() {
               delay: idx * 0.1,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className={`group relative flex min-h-0 flex-col items-center justify-center overflow-hidden px-5 py-7 text-center text-white sm:px-8 sm:py-10 md:min-h-[300px] lg:min-h-[360px] lg:px-12 lg:py-14 ${bgClass}`}
+            className={`group relative flex min-h-0 flex-col items-center justify-center overflow-hidden px-5 py-7 text-center sm:px-8 sm:py-10 md:min-h-[300px] lg:min-h-[360px] lg:px-12 lg:py-14 ${isLight ? "text-[#0E4D8A]" : "text-white"} ${bgClass}`}
           >
             {/* Giant subtle index watermark */}
             <span
               aria-hidden="true"
-              className="pointer-events-none select-none absolute -bottom-5 right-4 font-display text-[6.5rem] font-black leading-none tracking-tighter text-white/[0.06] transition-transform duration-500 group-hover:-translate-y-2 sm:text-[8rem]"
+              className={`pointer-events-none select-none absolute -bottom-5 right-4 font-display text-[6.5rem] font-black leading-none tracking-tighter transition-transform duration-500 group-hover:-translate-y-2 sm:text-[8rem] ${isLight ? "text-[#1469b3]/[0.07]" : "text-white/[0.06]"}`}
             >
               {index}
             </span>
 
             {/* Crisp Icon Badge */}
-            <div className="relative z-10 flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-white/10 text-white backdrop-blur-sm transition-all duration-300 group-hover:scale-110 group-hover:bg-white group-hover:text-[#1469b3] sm:h-14 sm:w-14 sm:rounded-2xl">
+            <div className={`relative z-10 flex h-11 w-11 items-center justify-center rounded-xl border backdrop-blur-sm transition-all duration-300 group-hover:scale-110 sm:h-14 sm:w-14 sm:rounded-2xl ${isLight ? "border-[#1469b3]/20 bg-[#EEF5FC] text-[#1469b3] group-hover:bg-[#1469b3] group-hover:text-white" : "border-white/25 bg-white/10 text-white group-hover:bg-white group-hover:text-[#1469b3]"}`}>
               <Icon className="h-5 w-5 sm:h-7 sm:w-7" aria-hidden="true" />
             </div>
 
-            <h3 className="relative z-10 mt-3.5 font-display text-base font-extrabold uppercase tracking-[0.12em] text-white sm:mt-6 sm:text-xl sm:tracking-[0.14em]">
+            <h3 className={`relative z-10 mt-3.5 font-display text-base font-extrabold uppercase tracking-[0.12em] sm:mt-6 sm:text-xl sm:tracking-[0.14em] ${isLight ? "text-[#0E4D8A]" : "text-white"}`}>
               {title}
             </h3>
 
             <div
               aria-hidden="true"
-              className="relative z-10 mt-2 h-[2px] w-8 rounded-full bg-[#BAE6FD] transition-all duration-300 group-hover:w-20 sm:mt-3 sm:w-10"
+              className={`relative z-10 mt-2 h-[2px] w-8 rounded-full transition-all duration-300 group-hover:w-20 sm:mt-3 sm:w-10 ${isLight ? "bg-[#1469b3]" : "bg-[#BAE6FD]"}`}
             />
 
-            <p className="relative z-10 mt-2.5 max-w-[38ch] text-xs leading-relaxed text-white/88 sm:mt-4 sm:text-[0.95rem]">
+            <p className={`relative z-10 mt-2.5 max-w-[38ch] text-xs leading-relaxed sm:mt-4 sm:text-[0.95rem] ${isLight ? "text-[#36556d]" : "text-white/88"}`}>
               {description}
             </p>
           </motion.article>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

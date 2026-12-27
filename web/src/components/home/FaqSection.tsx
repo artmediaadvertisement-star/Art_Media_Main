@@ -27,14 +27,14 @@ export function FaqSection() {
           </div>
           <h2
             id="faq-heading"
-            className="font-display text-3xl font-extrabold leading-tight tracking-tight text-[#081A2E] sm:text-4xl lg:text-[2.75rem]"
+            className="font-display text-3xl font-extrabold leading-tight tracking-tight text-[#0E4D8A] sm:text-4xl lg:text-[2.75rem]"
           >
             Frequently Asked{" "}
-            <span className="italic text-[#1469b3]">Questions</span>
+            <span className="italic text-[#0EA5E9]">Questions</span>
           </h2>
           <p className="max-w-[44ch] text-sm leading-relaxed text-[#475569] sm:text-base">
             Common questions about planning outdoor, transit, indoor, digital,
-            and event campaigns with Art Media
+            and event campaigns with Art Media Pvt Ltd
           </p>
           <p className="pt-1 text-sm text-[#64748B]">
             Can&apos;t find what you&apos;re looking for? Reach out to our{" "}

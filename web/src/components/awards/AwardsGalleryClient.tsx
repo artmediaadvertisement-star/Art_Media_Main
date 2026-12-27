@@ -76,7 +76,7 @@ export const trophyAwards: TrophyAwardItem[] = [
   },
   {
     id: "international-iconic-2026",
-    title: "International Iconic Awards 2026 - Co-Sponsored by Art Media Advertising",
+    title: "International Iconic Awards 2026 - Co-Sponsored by Art Media Pvt Ltd",
     year: "2026",
     category: "Event Partnership",
     industry: "Entertainment, Film & Media",
@@ -102,7 +102,7 @@ export const trophyAwards: TrophyAwardItem[] = [
   {
     id: "goregaon-sport-club-2026",
     title:
-      "Goregaon Sports Club - Token of Appreciation to Sponsor Art Media Advertising 2026",
+      "Goregaon Sports Club - Token of Appreciation to Sponsor Art Media Pvt Ltd 2026",
     year: "2026",
     category: "Sponsorship",
     industry: "Community, Sports & CSR",
@@ -311,7 +311,7 @@ export function AwardsGalleryClient({ awards = trophyAwards }: { awards?: Trophy
                   />
                   <span>{items.length} Recognitions</span>
                 </div>
-                <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[#081A2E] sm:text-3xl">
+                <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[#0E4D8A] sm:text-3xl">
                   {group}
                 </h2>
               </div>
@@ -352,7 +352,7 @@ export function AwardsGalleryClient({ awards = trophyAwards }: { awards?: Trophy
                         <Award className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />
                         <span className="truncate">{award.category}</span>
                       </p>
-                      <h3 className="font-display mt-1 text-xs font-bold leading-snug text-[#081A2E] line-clamp-3 sm:mt-1.5 sm:text-sm sm:line-clamp-none">
+                      <h3 className="font-display mt-1 text-xs font-bold leading-snug text-[#0E4D8A] line-clamp-3 sm:mt-1.5 sm:text-sm sm:line-clamp-none">
                         {award.title}
                       </h3>
                     </div>
@@ -406,7 +406,7 @@ export function AwardsGalleryClient({ awards = trophyAwards }: { awards?: Trophy
                   {activeItem.category}
                 </span>
               </div>
-              <h3 className="font-display mt-2 text-lg font-bold text-[#081A2E]">
+              <h3 className="font-display mt-2 text-lg font-bold text-[#0E4D8A]">
                 {activeItem.title}
               </h3>
             </div>

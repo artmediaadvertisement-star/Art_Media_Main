@@ -49,7 +49,7 @@ export function SiteImagesDesk({target,onTargetHandled}:{target?:string;onTarget
   catch(e){if(!signal?.aborted)setError(errorMessage(e));}
   finally{if(!signal?.aborted)setLoading(false);}
  }
- useEffect(()=>{const c=new AbortController();void load(c.signal);return()=>c.abort();},[]);
+ useEffect(()=>{if(target)return;const c=new AbortController();void load(c.signal);return()=>c.abort();},[]);
  useEffect(()=>{
   if(!file){setPreview('');return;}
   const url=URL.createObjectURL(file);setPreview(url);
@@ -58,13 +58,22 @@ export function SiteImagesDesk({target,onTargetHandled}:{target?:string;onTarget
  const groups=useMemo(()=>[...new Set(slots.map(s=>s.group))].sort(),[slots]);
  const filtered=useMemo(()=>slots.filter(s=>(group==='all'||s.group===group)&&(location==='all'||s.uses.includes(location))&&
   [s.title,s.source,s.group,...s.uses,...s.uses.map(useLabel)].join(' ').toLowerCase().includes(query.trim().toLowerCase())),[slots,group,location,query]);
- useEffect(()=>{if(target)void load();},[target]);
+ // A gallery card may target a photo uploaded after this tab last loaded.
+ // Re-read the inventory before opening it, even if the tab already exists.
  useEffect(()=>{
-  if(!target||loading)return;
-  const slot=slots.find(s=>s.source===target);
-  if(slot) {open(slot);setGroup(slot.group);setLocation('all');setQuery(slot.title);setPage(1);onTargetHandled?.();}
-  else {setError('This photo was not found in the current image inventory. Refresh to load newly uploaded images.');onTargetHandled?.();}
- },[target,loading,slots,onTargetHandled]);
+  if(!target)return;
+  const controller=new AbortController();
+  setLoading(true);setError('');
+  request<{slots:SiteImageSlot[]}>(endpoint,{signal:controller.signal}).then(data=>{
+   if(controller.signal.aborted)return;
+   setSlots(data.slots);setLoading(false);
+   const slot=data.slots.find(s=>s.source===target);
+   if(slot){open(slot);setGroup(slot.group);setLocation('all');setQuery(slot.title);setPage(1);}
+   else setError('This photo is no longer in the image inventory.');
+   onTargetHandled?.();
+  }).catch(e=>{if(!controller.signal.aborted){setError(errorMessage(e));setLoading(false);onTargetHandled?.();}});
+  return()=>controller.abort();
+ },[target]);
  const pageSize=24;
  const visible=filtered.slice((page-1)*pageSize,page*pageSize);
  const locations=useMemo(()=>[...new Set(slots.filter(s=>group==='all'||s.group===group).flatMap(s=>s.uses))].sort(),[slots,group]);

@@ -29,7 +29,7 @@ export function GalleryDesk(){
 }
 function GalleryManager({onReplace,refreshKey}:{onReplace:(source:string)=>void;refreshKey:string}){
  const [images,setImages]=useState<GalleryImage[]>([]);
- const [previewVersion,setPreviewVersion]=useState(0);
+ const [previewVersion,setPreviewVersion]=useState(()=>Date.now());
  const previousTab=useRef(refreshKey);
  const [section,setSection]=useState('outdoor-media:static');
  const [query,setQuery]=useState('');const [page,setPage]=useState(1);

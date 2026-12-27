@@ -60,6 +60,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const [touchLayout, setTouchLayout] = useState(false);
+  const [navigationReady, setNavigationReady] = useState(false);
   const hideHeader = footerVisible && !touchLayout;
   const headerRef = useRef<HTMLElement>(null);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -71,6 +72,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
       if (!query.matches) setMobileOpen(false);
     };
     sync();
+    setNavigationReady(true);
     query.addEventListener("change", sync);
     return () => query.removeEventListener("change", sync);
   }, []);
@@ -431,6 +433,7 @@ export function SiteHeader({ onSelectVertical }: SiteHeaderProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
+            disabled={!navigationReady}
             aria-expanded={mobileOpen}
             data-mobile-toggle
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}

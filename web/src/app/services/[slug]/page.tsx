@@ -1,3 +1,4 @@
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import { notFound } from "next/navigation";
 import { PageFrame } from "@/components/layout/PageFrame";
 import { ArrowFillButton } from "@/components/ui/ArrowFillButton";
@@ -49,9 +50,9 @@ export default async function Page({ params }: Props) {
           </div>
         </div>
         {cover ? (
-          <img className="feature-photo" src={cover.imageSrc} alt={cover.imageAlt} />
+          <ManagedImg className="feature-photo" src={cover.imageSrc} alt={cover.imageAlt} />
         ) : ["Outdoor", "Transit"].includes(item.group) && (
-          <img className="feature-photo" src={"/media/" + item.image + ".webp"} alt="Illustrative placement from the Art Media network" />
+          <ManagedImg className="feature-photo" src={"/media/" + item.image + ".webp"} alt="Illustrative placement from the Art Media network" />
         )}
       </section>
       {photos.length > 0 && (

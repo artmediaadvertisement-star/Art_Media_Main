@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useSiteImage } from "@/components/media/ManagedMedia";
 import { heroContent } from "@/data/home";
 import { ArrowFillButton } from "@/components/ui/ArrowFillButton";
 
 export function HeroSection() {
+  const poster=useSiteImage(heroContent.posterSrc);
   const video = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -17,7 +19,7 @@ export function HeroSection() {
     const timer = window.setTimeout(sync, 250);
     motion.addEventListener("change", sync);
     return () => { window.clearTimeout(timer); motion.removeEventListener("change", sync); player?.pause(); };
-  }, []);
+  }, [poster.replaced]);
 
   return (
     <section
@@ -26,7 +28,7 @@ export function HeroSection() {
       className="responsive-home-hero relative isolate flex h-[100svh] min-h-[640px] w-full items-end overflow-hidden bg-[#090D16]"
     >
       {/* Looping pure-media AV background (4K-sourced avartmedia.mp4, cropped H.264) */}
-      <video
+      {poster.replaced ? <img src={poster.src} alt={poster.alt??""} onError={poster.fail} className="absolute inset-0 h-full w-full object-cover object-center" fetchPriority="high" /> : <video
         ref={video}
         muted
         loop
@@ -38,7 +40,7 @@ export function HeroSection() {
       >
         <source media="(max-width: 639px) and (orientation: portrait)" src="/media/hero-loop-mobile.mp4" type="video/mp4" />
         <source src={heroContent.videoLoopSrc} type="video/mp4" />
-      </video>
+      </video>}
 
       {/* Localized bottom-left contrast scrim only - keeps right & upper video 100% clear */}
       <div

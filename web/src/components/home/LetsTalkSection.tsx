@@ -1,5 +1,6 @@
 "use client";
 
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Calendar, Send } from "lucide-react";
@@ -13,7 +14,7 @@ export function LetsTalkSection() {
     >
       {/* Background image + rich brand blue duotone */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <ManagedImg
         src="/media/services-hero.webp"
         alt=""
         aria-hidden="true"

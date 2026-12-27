@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import { ManagedImg } from "@/components/media/ManagedMedia";
+import { ManagedNextImage as Image } from "@/components/media/ManagedMedia";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -234,7 +235,7 @@ export function SolutionsSection({
             {examples.map(photo => (
               <Link key={photo.id} href={"/projects/" + photo.id}
                 className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-                <img loading="lazy" className="aspect-[16/10] w-full object-cover"
+                <ManagedImg loading="lazy" className="aspect-[16/10] w-full object-cover"
                   width={640} height={400} src={photo.imageSrc} alt={photo.imageAlt} />
                 <span className="block px-4 py-3 text-sm font-semibold">{photo.title}</span>
               </Link>

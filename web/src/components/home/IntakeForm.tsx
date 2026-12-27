@@ -1,5 +1,6 @@
 "use client";
 
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import { useRef, useState, type FormEvent } from "react";
 import {
   ArrowLeft,
@@ -628,7 +629,7 @@ function MultiStepCampaignForm({
                     }`}
                   >
                     {/* Blurred Background Photo */}
-                    <img
+                    <ManagedImg
                       src={tile.image}
                       alt=""
                       aria-hidden="true"

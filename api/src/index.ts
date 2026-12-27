@@ -9,6 +9,7 @@ import teamRoutes from './routes/team.js';
 import uploadRoutes, { publicMedia } from './routes/uploads.js';
 
 import { adminGallery, gallery } from './routes/gallery.js';
+import { adminSiteMedia, siteMedia } from './routes/siteMedia.js';
 import { website } from './routes/website.js';
 import { initGalleryLibrary, copyLegacyGalleryAssets } from './galleryLibrary.js';
 import { startEmailWorker } from './mail.js';
@@ -48,6 +49,8 @@ app.use('/api/media', publicMedia);
 app.use('/api/email-assets', express.static(fileURLToPath(new URL('../email-assets/', import.meta.url)), {
   index: false, maxAge: '1d', redirect: false,
 }));
+app.use('/api/site-media', siteMedia);
+app.use('/api/admin/site-media', adminSiteMedia);
 app.use('/api/gallery', gallery);
 app.use('/api/admin/gallery', adminGallery);
 app.use('/api', (_req,res,next)=>{res.setHeader('Cache-Control','no-store');next();}, website);

@@ -1,6 +1,6 @@
 import { managedGalleries } from "@/services/galleryContent";
 import { Suspense } from "react";
-import Image from "next/image";
+import { ManagedNextImage as Image } from "@/components/media/ManagedMedia";
 import Link from "next/link";
 import {
   PortfolioGallery,

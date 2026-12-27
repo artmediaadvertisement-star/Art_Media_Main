@@ -1,5 +1,6 @@
 "use client";
 
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowUpRight, Clock, Eye } from "lucide-react";
@@ -118,7 +119,7 @@ export function BlogIndexClient({
             {safeUrl(leadPost.coverImageUrl) && (
               <div className="aspect-[16/9] w-full overflow-hidden bg-[#E2E8F0]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <ManagedImg
                   src={safeUrl(leadPost.coverImageUrl)!}
                   alt={leadPost.coverCaption || leadPost.title}
                   width={960}
@@ -198,7 +199,7 @@ export function BlogIndexClient({
                   {cover && (
                     <div className="aspect-[16/9] w-full overflow-hidden bg-[#E2E8F0]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                      <ManagedImg
                         src={cover}
                         alt={post.coverCaption || post.title}
                         width={640}

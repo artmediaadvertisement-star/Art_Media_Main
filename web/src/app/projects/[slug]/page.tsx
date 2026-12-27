@@ -1,3 +1,4 @@
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { PageFrame, CampaignLink } from "@/components/layout/PageFrame";
@@ -23,7 +24,7 @@ export default async function Page({ params }: Props) {
   return (
     <PageFrame title={item.title} intro={item.summary} parent={{ label: "Portfolio", href: "/portfolio" }}>
       <section className="split">
-        <img className="feature-photo" src={item.imageSrc} alt={item.imageAlt} />
+        <ManagedImg className="feature-photo" src={item.imageSrc} alt={item.imageAlt} />
         <div>
           <h2>{item.categoryLabel}</h2>
           <p>Share your intended market and campaign dates for a site-by-site availability check.</p>

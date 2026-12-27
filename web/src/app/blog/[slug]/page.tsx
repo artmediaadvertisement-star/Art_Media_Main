@@ -1,3 +1,4 @@
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import { cache } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -248,7 +249,7 @@ export default async function BlogArticlePage({ params }: Props) {
               <figure className="my-6">
                 <div className="aspect-[16/9] w-full overflow-hidden border border-[#E2E8F0] bg-[#F1F5F9]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <ManagedImg
                     src={cover}
                     alt={post.coverCaption || post.title}
                     width={960}
@@ -307,7 +308,7 @@ export default async function BlogArticlePage({ params }: Props) {
                           {thumb && (
                             <div className="aspect-[16/10] w-full overflow-hidden bg-[#E2E8F0]">
                               {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img
+                              <ManagedImg
                                 src={thumb}
                                 alt={item.coverCaption || item.title}
                                 width={400}

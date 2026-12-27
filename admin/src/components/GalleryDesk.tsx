@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { Alert, Button, Card, Form, Input, Modal, Popconfirm, Progress, Select, Space, Tag, Typography, Upload, Empty, Pagination, Spin } from 'antd';
+import { Alert, Button, Card, Form, Input, Modal, Popconfirm, Progress, Select, Space, Tag, Typography, Upload, Empty, Pagination, Spin, Tabs } from 'antd';
 import { CloudUploadOutlined, StarOutlined, StarFilled, EditOutlined, ArrowUpOutlined, DeleteOutlined } from '@ant-design/icons';
 import type { GalleryImage, GalleryMetadata } from '../../../shared/types';
 import { gallerySections, galleryGroups } from '../../../api/src/galleryConfig';
 import { API_BASE_URL, request } from '../lib/api';
+import { optimize } from '../lib/optimizeImage';
+import { SiteImagesDesk } from './SiteImagesDesk';
 
 const endpoint='/api/admin/gallery';
 const groups=Object.entries(galleryGroups);
@@ -17,27 +19,18 @@ function targetMetadata(sectionId:string, title:string,alt:string):Details{
  const section=gallerySections.find(s=>s.id===sectionId);
  return {...defaults,title,imageAlt:alt,category:section?.category||'roadside',categoryLabel:section?.label||'Campaign',industry:section?.group==='projects'||section?.group==='awards'?section.label:'',services:section?.service?[section.service]:[],sections:section?[section.id]:[]};
 }
-async function optimize(file:File):Promise<{dataUrl:string;thumbnailDataUrl:string}>{
- if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>25*1024*1024||!file.size)throw Error('Use JPG, PNG or WebP up to 25 MB.');
- const bitmap=await createImageBitmap(file);
- try{
-  if(bitmap.width*bitmap.height>60_000_000)throw Error('Image dimensions are too large.');
-  const canvas=document.createElement('canvas');
-  const scale=Math.min(1,2560/Math.max(bitmap.width,bitmap.height));
-  canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
-  const ctx=canvas.getContext('2d');if(!ctx)throw Error('Image conversion unavailable.');
-  ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
-  const thumb=document.createElement('canvas');const ratio=Math.min(1,400/Math.max(bitmap.width,bitmap.height));thumb.width=Math.max(1,Math.round(bitmap.width*ratio));thumb.height=Math.max(1,Math.round(bitmap.height*ratio));thumb.getContext('2d')!.drawImage(bitmap,0,0,thumb.width,thumb.height);const thumbnailDataUrl=thumb.toDataURL('image/webp',.78);
-  // Preserve small, already-optimized WebPs without unnecessary recompression.
-  if(file.type==='image/webp'&&file.size<700*1024&&scale===1)return {thumbnailDataUrl,dataUrl:await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(file);})};
-  let quality=.88,blob:Blob|null=null;
-  do{blob=await new Promise<Blob|null>(resolve=>canvas.toBlob(resolve,'image/webp',quality));quality-=.08;}while(blob&&blob.size>700*1024&&quality>=.64);
-  if(!blob||blob.type!=='image/webp'||blob.size>3*1024*1024)throw Error('Could not optimize image. Try a smaller file.');
-  return {thumbnailDataUrl,dataUrl:await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=reject;reader.readAsDataURL(blob!);})};
- }finally{bitmap.close();}
-}
 export function GalleryDesk(){
+ const [tab,setTab]=useState("galleries");
+ const [target,setTarget]=useState("");
+ return <Tabs activeKey={tab} onChange={setTab} items={[
+  {key:'galleries',label:'Service, project & award galleries',children:<GalleryManager onReplace={source=>{setTarget(source);setTab("website");}} refreshKey={tab}/>},
+  {key:'website',label:'Website images — replace anywhere',children:<SiteImagesDesk target={target} onTargetHandled={()=>setTarget("")}/>},
+ ]}/>;
+}
+function GalleryManager({onReplace,refreshKey}:{onReplace:(source:string)=>void;refreshKey:string}){
  const [images,setImages]=useState<GalleryImage[]>([]);
+ const [previewVersion,setPreviewVersion]=useState(0);
+ const previousTab=useRef(refreshKey);
  const [section,setSection]=useState('outdoor-media:static');
  const [query,setQuery]=useState('');const [page,setPage]=useState(1);
  const [loading,setLoading]=useState(true);const [error,setError]=useState('');const [notice,setNotice]=useState('');
@@ -49,6 +42,7 @@ export function GalleryDesk(){
  const activeSection=current?.id;
  async function load(signal?:AbortSignal){setLoading(true);try{const data=await request<{images:GalleryImage[]}>(endpoint,{signal});if(!signal?.aborted)setImages(data.images);}catch(e){if(!signal?.aborted)setError(message(e));}finally{if(!signal?.aborted)setLoading(false);}}
  useEffect(()=>{const c=new AbortController();void load(c.signal);return()=>{c.abort();queueRef.current.forEach(q=>URL.revokeObjectURL(q.preview));};},[]);
+ useEffect(()=>{if(refreshKey==='galleries'&&previousTab.current!==refreshKey){setPreviewVersion(Date.now());void load();}previousTab.current=refreshKey;},[refreshKey]);
  function chooseSection(s:string){if(busy)return;if(queue.some(q=>q.status!=='done')){setError('Finish or clear queued uploads before changing galleries.');return;}queue.forEach(q=>URL.revokeObjectURL(q.preview));setQueue([]);setSection(s);setPage(1);setSelect([]);setError('');setNotice('');}
  function enqueue(file:File){if(!activeSection||busy)return false;const title=titleFrom(file.name);const item:Queued={file,preview:URL.createObjectURL(file),title,imageAlt:title,awardYear:'',awardLabel:'',status:'queued'};setQueue(old=>[...old,item]);return false;}
  function update(index:number,patch:Partial<Queued>){setQueue(old=>old.map((q,i)=>i===index?{...q,...patch}:q));}
@@ -102,12 +96,12 @@ export function GalleryDesk(){
     {select.length>0&&section!=='archive'&&<Space wrap><Typography.Text>{select.length} selected</Typography.Text><Popconfirm title="Remove selected images from this gallery?" onConfirm={async()=>{for(const id of select){if(activeSection)await patch(id,{action:'unassign',section});else await archive(id);}setSelect([]);}}><Button danger>Remove selected</Button></Popconfirm><Button onClick={()=>setSelect([])}>Clear selection</Button></Space>}
     <Spin spinning={loading}><div className="dam-grid">{visible.slice((page-1)*24,page*24).map(img=>{
       const placement=img.placements?.find(p=>p.section===section);const isCover=cover?.id===img.id;
-      return <Card key={img.id} size="small" cover={!img.removing?<img src={API_BASE_URL+(img.thumbnailPath??img.imagePath)} alt={img.imageAlt} loading="lazy" style={{height:160,objectFit:'cover',background:'#f4f7fa'}}/>:undefined}>
+      return <Card key={img.id} size="small" cover={!img.removing?<img src={API_BASE_URL+(img.thumbnailPath??img.imagePath)+"?view="+previewVersion} alt={img.imageAlt} loading="lazy" style={{height:160,objectFit:'cover',background:'#f4f7fa'}}/>:undefined}>
        <Space orientation="vertical" style={{width:'100%'}} size={6}>
         <Space wrap>{!img.removing&&<input type="checkbox" aria-label={'Select '+img.title} checked={select.includes(img.id)} onChange={e=>setSelect(old=>e.target.checked?[...old,img.id]:old.filter(x=>x!==img.id))}/ >}{isCover&&<Tag color="gold">{placement?.isCover?'Cover':'Default cover'}</Tag>}{img.stored===false&&<Tag>Legacy source</Tag>}</Space>
         <Typography.Text strong>{img.title}</Typography.Text><Typography.Text type="secondary" ellipsis>{img.imageAlt}</Typography.Text>
         {img.awardYear&&<Tag>{img.awardYear} � {img.awardLabel}</Tag>}
-        <Space wrap>{img.removing?<Button onClick={()=>patch(img.id,{action:'restore'})}>Restore</Button>:<><Button icon={<EditOutlined/>} size="small" onClick={()=>edit(img)}>Edit / assign</Button>{activeSection&&<><Button size="small" icon={placement?.isCover?<StarFilled/>:<StarOutlined/>} onClick={()=>patch(img.id,{action:'cover',section,enabled:!placement?.isCover})}>{placement?.isCover?'Clear cover':'Set cover'}</Button><Button size="small" icon={<ArrowUpOutlined/>} onClick={()=>patch(img.id,{action:'move-top',section})}>Move to top</Button></>}<Popconfirm title={activeSection?'Remove from this gallery only?':'Archive from all galleries?'} onConfirm={()=>activeSection?patch(img.id,{action:'unassign',section}):archive(img.id)}><Button size="small" danger icon={<DeleteOutlined/>}>Remove</Button></Popconfirm></>}</Space>
+        <Space wrap>{img.removing?<Button onClick={()=>patch(img.id,{action:'restore'})}>Restore</Button>:<><Button icon={<EditOutlined/>} size="small" onClick={()=>edit(img)}>Edit / assign</Button><Button size="small" type="primary" onClick={()=>onReplace(img.imagePath)}>Replace photo</Button>{activeSection&&<><Button size="small" icon={placement?.isCover?<StarFilled/>:<StarOutlined/>} onClick={()=>patch(img.id,{action:'cover',section,enabled:!placement?.isCover})}>{placement?.isCover?'Clear cover':'Set cover'}</Button><Button size="small" icon={<ArrowUpOutlined/>} onClick={()=>patch(img.id,{action:'move-top',section})}>Move to top</Button></>}<Popconfirm title={activeSection?'Remove from this gallery only?':'Archive from all galleries?'} onConfirm={()=>activeSection?patch(img.id,{action:'unassign',section}):archive(img.id)}><Button size="small" danger icon={<DeleteOutlined/>}>Remove</Button></Popconfirm></>}</Space>
        </Space>
       </Card>;
     })}</div>{!loading&&!visible.length&&<Empty description="No images in this gallery"/>}</Spin>

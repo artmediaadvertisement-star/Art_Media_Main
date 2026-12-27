@@ -1,5 +1,6 @@
 "use client";
 
+import { ManagedMotionImg } from "@/components/media/ManagedMotionImg";
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
@@ -57,7 +58,7 @@ export const LayoutGrid = ({ cards }: { cards: LayoutGridCard[] }) => {
               "group relative min-h-[240px] w-full overflow-hidden rounded-2xl border border-[#DCE6EF] bg-[#080D18] text-left shadow-[0_14px_34px_-22px_rgba(8,13,24,0.35)] transition-shadow duration-300 hover:shadow-[0_24px_48px_-20px_rgba(22,104,178,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1668B2] focus-visible:ring-offset-2"
             )}
           >
-            <motion.img
+            <ManagedMotionImg
               layoutId={`portfolio-image-${card.id}`}
               src={card.thumbnail}
               alt={card.imageAlt || card.title}
@@ -112,7 +113,7 @@ export const LayoutGrid = ({ cards }: { cards: LayoutGridCard[] }) => {
               className="responsive-portfolio-panel relative z-10 flex max-h-[85vh] w-full max-w-4xl flex-col justify-end overflow-hidden rounded-3xl border border-white/15 bg-[#080D18] shadow-2xl"
               style={{ minHeight: "min(560px, 78vh)" }}
             >
-              <motion.img
+              <ManagedMotionImg
                 layoutId={`portfolio-image-${selected.id}`}
                 src={selected.thumbnail}
                 alt={selected.imageAlt || selected.title}

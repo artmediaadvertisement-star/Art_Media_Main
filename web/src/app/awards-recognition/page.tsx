@@ -1,3 +1,4 @@
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import { managedGalleries } from "@/services/galleryContent";
 import type { TrophyAwardItem } from "@/components/awards/AwardsGalleryClient";
 import Link from "next/link";
@@ -18,7 +19,7 @@ export default async function Page() {
       {/* Full-Bleed Light Hero with full IIFA trophy cleanly visible on the right */}
       <header className="relative flex min-h-[380px] w-full items-center overflow-hidden bg-[#DCEAF6] pt-24 pb-10 sm:min-h-[480px] sm:pt-28 sm:pb-12 lg:min-h-[540px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <ManagedImg
           src="/media/awards/background-awards.webp"
           alt="IIFA official media partner trophy awarded to Art Media Advertising"
           className="pointer-events-none absolute inset-x-0 bottom-0 top-[74px] h-[calc(100%-74px)] w-full object-contain object-right-bottom"

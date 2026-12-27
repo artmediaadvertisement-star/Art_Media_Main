@@ -1,3 +1,4 @@
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import Link from "next/link";
 import { ArrowUpRight, Eye, Search } from "lucide-react";
 import type { BlogPost } from "@/services/publicContent";
@@ -115,7 +116,7 @@ export function BlogSidebar({
                   >
                     {thumb && (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img
+                      <ManagedImg
                         src={thumb}
                         alt={post.coverCaption || post.title}
                         width={84}

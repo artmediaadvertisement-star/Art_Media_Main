@@ -1,3 +1,4 @@
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -68,7 +69,7 @@ export function AwardsPreviewSection() {
             >
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-slate-100 sm:rounded-xl">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <ManagedImg
                   src={award.imageSrc}
                   alt={award.title}
                   loading="lazy"

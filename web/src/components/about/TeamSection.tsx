@@ -1,5 +1,6 @@
 "use client";
 
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import { Mail } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -163,9 +164,10 @@ export function TeamSection() {
             >
               <div className="aspect-square w-full overflow-hidden rounded-lg bg-[#F6F8FB] sm:rounded-2xl">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <ManagedImg
                   className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
                   src={member.image}
+                  slot={"team:"+member.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
                   alt={member.name}
                   loading="lazy"
                   decoding="async"

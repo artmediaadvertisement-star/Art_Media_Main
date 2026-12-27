@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { ManagedNextImage as Image } from "@/components/media/ManagedMedia";
 import Link from "next/link";
 import {
   CalendarCheck2,

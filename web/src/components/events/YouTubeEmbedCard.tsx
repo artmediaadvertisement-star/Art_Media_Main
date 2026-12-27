@@ -1,5 +1,6 @@
 "use client";
 
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import { useState } from "react";
 
 interface YouTubeEmbedCardProps {
@@ -38,7 +39,7 @@ export function YouTubeEmbedCard({ id, title }: YouTubeEmbedCardProps) {
       aria-label={`Play ${title}`}
       className="group/yt relative block aspect-video w-full cursor-pointer overflow-hidden bg-[#081A2E] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1469b3] focus-visible:ring-inset"
     >
-      <img
+      <ManagedImg
         src={thumbSrc}
         alt={title}
         loading="lazy"

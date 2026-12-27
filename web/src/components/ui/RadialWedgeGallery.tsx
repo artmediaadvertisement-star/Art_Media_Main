@@ -1,5 +1,6 @@
 "use client";
 
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import * as React from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 
@@ -479,7 +480,7 @@ export function RadialWedgeGallery({
                       if (!suppressClick.current) openImage(true);
                     }}
                   >
-                    <img
+                    <ManagedImg
                       ref={(node) => {
                         pictures.current[index] = node;
                       }}
@@ -577,7 +578,7 @@ export function RadialWedgeGallery({
               className="absolute inset-0 outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#1668B2]"
               onClick={() => openImage(false)}
             >
-              <img
+              <ManagedImg
                 src={item.src}
                 loading="lazy"
                 decoding="async"

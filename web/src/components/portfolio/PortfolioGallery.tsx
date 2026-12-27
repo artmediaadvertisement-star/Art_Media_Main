@@ -1,5 +1,6 @@
 "use client";
 
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, Images } from "lucide-react";
@@ -56,7 +57,7 @@ function SmoothCoverImage({
           className="absolute inset-0 animate-pulse bg-gradient-to-r from-[#E6EEF5] via-[#F4F8FC] to-[#E6EEF5]"
         />
       )}
-      <img
+      <ManagedImg
         src={src}
         alt={alt}
         loading={priority ? "eager" : "lazy"}

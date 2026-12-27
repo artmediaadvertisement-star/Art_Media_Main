@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { ManagedNextImage as Image } from "@/components/media/ManagedMedia";
 import { ArrowRight, CheckCircle2, Maximize2 } from "lucide-react";
 import { dealModels, mediaFormats } from "@/data/home";
 import { SectionHeading } from "@/components/ui/SectionHeading";

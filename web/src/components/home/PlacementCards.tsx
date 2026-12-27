@@ -1,3 +1,4 @@
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import Link from "next/link";
 
 type Placement = {
@@ -13,7 +14,7 @@ export function PlacementCards({ photos }: { photos: Placement[] }) {
     <div className="content-grid">
       {photos.map(photo => (
         <Link href={"/projects/" + photo.id} className="content-card" key={photo.id}>
-          <img loading="lazy" width="640" height="400" src={photo.imageSrc} alt={photo.imageAlt} />
+          <ManagedImg loading="lazy" width="640" height="400" src={photo.imageSrc} alt={photo.imageAlt} />
           <small>{photo.categoryLabel}</small>
           <h3>{photo.title}</h3>
         </Link>

@@ -95,3 +95,12 @@ The email worker queues customer receipts, staff notifications and sales-confirm
 - Admin PATCH: metadata plus sections replaces memberships without resetting retained placement dates. Action payloads: `{action:"cover",section,enabled:true|false}`, `{action:"move-top",section}`, `{action:"unassign",section}`, `{action:"restore"}`.
 - Admin DELETE archives an image from all public galleries; stored objects and metadata remain recoverable.
 - Legacy static gallery manifest is seeded once; verified content is copied to existing media bucket asynchronously. While pending, existing static source remains available.
+
+### Website image replacement
+
+- `GET /api/site-media` returns `{overrides: Record<source, {imagePath, alt, updatedAt}>}` with no-store. Fetch once per page request; original sources remain the fallback. Keys are normalized public asset paths, gallery image IDs, individual team portrait keys or published blog image URLs.
+- `GET /api/site-media/image/:hash` serves the immutable WebP from configured media object storage. Only SHA-256 hex keys are accepted.
+- `GET /api/admin/site-media` (Content Editor or higher) returns `{slots: SiteImageSlot[]}` containing source, preview, title, group, uses and optional replacement/inherited fields. Inventory includes packaged public photos, team portraits, podcast thumbnails, active galleries and published blog images.
+- `PUT /api/admin/site-media` (Content Editor or higher): `{source, dataUrl, alt: string|null}`. Only registered sources and valid WebP (up to 3 MiB) are accepted. Saves the content-addressed object before atomically upserting the override. Null alt preserves existing text; empty alt is permitted for decorative images.
+- `DELETE /api/admin/site-media` (Content Editor or higher): `{source}`. Clears the override, preserving the original object, gallery ordering, cover selection and other metadata. Shared originals update their legacy gallery aliases unless overridden directly. Gallery image/thumbnail routes redirect to a replacement when present, and `?original=1` bypasses the redirect for fallback.
+- Generate packaged image inventory with `python scripts/generate-site-media.py` when adding images. Shared contract lives in `api/src/siteMediaConfig.ts`; the generator mirrors the browser-safe module into the standalone Next app.

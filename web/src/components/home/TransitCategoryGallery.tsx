@@ -1,5 +1,6 @@
 "use client";
 
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Images, X } from "lucide-react";
 
@@ -85,7 +86,7 @@ export function TransitCategoryGallery({
           >
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <ManagedImg
                 src={category.coverSrc}
                 loading="lazy"
                 decoding="async"
@@ -151,7 +152,7 @@ export function TransitCategoryGallery({
             {/* Active Image */}
             <div className="responsive-gallery-image relative flex min-h-[260px] flex-1 items-center justify-center bg-[#0b1623] p-3 sm:p-5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <ManagedImg
                 src={currentPhoto.imageSrc}
                 decoding="async"
                 alt={currentPhoto.imageAlt}
@@ -197,7 +198,7 @@ export function TransitCategoryGallery({
                       }`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                      <ManagedImg
                         src={photo.imageSrc}
                         loading="lazy"
                         decoding="async"

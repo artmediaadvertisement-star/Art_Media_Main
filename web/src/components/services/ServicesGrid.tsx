@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { ManagedNextImage as Image } from "@/components/media/ManagedMedia";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";

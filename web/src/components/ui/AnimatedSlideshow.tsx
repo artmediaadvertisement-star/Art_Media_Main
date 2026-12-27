@@ -1,5 +1,6 @@
 "use client";
 
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import * as React from "react";
 
 function cn(...classes: (string | undefined | false | null)[]) {
@@ -248,7 +249,7 @@ export const HoverSliderImage = React.forwardRef<
 
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img
+    <ManagedImg
       ref={ref}
       src={mediaSrc}
       alt={alt}

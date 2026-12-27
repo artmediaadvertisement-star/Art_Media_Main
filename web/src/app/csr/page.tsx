@@ -1,3 +1,4 @@
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -80,7 +81,7 @@ export default function CsrPage() {
       {/* Full-Bleed Editorial Hero */}
       <header className="relative flex min-h-[380px] w-full items-end overflow-hidden bg-[#081A2E] pt-28 pb-12 sm:min-h-[450px] sm:pb-16 lg:min-h-[500px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <ManagedImg
           src="/media/csr/csr-relief-03.webp"
           alt="PARI Foundation Trust community relief outreach"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-30"
@@ -187,7 +188,7 @@ export default function CsrPage() {
             <div className="grid grid-cols-2 items-start gap-4 sm:gap-5">
               <div className="overflow-hidden rounded-2xl border border-[#DCE6EF] bg-[#F6F8FB] shadow-md sm:rounded-3xl">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <ManagedImg
                   src="/media/csr/csr-relief-01.webp"
                   alt="Community food and supply distribution led by Mr Sunil Sethi"
                   className="aspect-[3/4] h-full w-full object-cover object-top transition-transform duration-500 hover:scale-105"
@@ -195,7 +196,7 @@ export default function CsrPage() {
               </div>
               <div className="mt-6 overflow-hidden rounded-2xl border border-[#DCE6EF] bg-[#F6F8FB] shadow-md sm:mt-10 sm:rounded-3xl">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <ManagedImg
                   src="/media/csr/csr-relief-04.webp"
                   alt="Mr Sunil Sethi handing food packets directly to a child"
                   className="aspect-[3/4] h-full w-full object-cover object-top transition-transform duration-500 hover:scale-105"
@@ -294,7 +295,7 @@ export default function CsrPage() {
                 <figure className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#DCE6EF] bg-[#F8FAFC] shadow-sm transition-shadow duration-300 hover:shadow-md sm:rounded-2xl">
                   <div className="overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <ManagedImg
                       src={photo.src}
                       alt={photo.alt}
                       loading="lazy"

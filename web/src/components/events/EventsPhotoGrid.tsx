@@ -1,5 +1,6 @@
 "use client";
 
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Images, X } from "lucide-react";
 
@@ -53,7 +54,7 @@ export function EventsPhotoGrid({ photos, coverId }: { photos: EventPhotoItem[];
             aria-label="Open events photo gallery"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <ManagedImg
               src={heroPhoto.src}
               alt={heroPhoto.alt}
               className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
@@ -92,7 +93,7 @@ export function EventsPhotoGrid({ photos, coverId }: { photos: EventPhotoItem[];
                   aria-label={`View photo ${photoIdx + 1} of ${photos.length}`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <ManagedImg
                     src={photo.src}
                     alt={photo.alt}
                     loading="lazy"
@@ -174,7 +175,7 @@ export function EventsPhotoGrid({ photos, coverId }: { photos: EventPhotoItem[];
             className="flex max-h-[82vh] max-w-5xl flex-col items-center overflow-hidden rounded-2xl bg-[#081A2E] shadow-2xl"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <ManagedImg
               src={activePhoto.src}
               alt={activePhoto.alt}
               className="max-h-[70vh] w-auto max-w-full object-contain"
@@ -205,7 +206,7 @@ export function EventsPhotoGrid({ photos, coverId }: { photos: EventPhotoItem[];
                 aria-label={`Jump to photo ${idx + 1}`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <ManagedImg
                   src={thumb.src}
                   alt=""
                   className="h-full w-full object-cover object-top"

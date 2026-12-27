@@ -257,3 +257,34 @@ test('managed gallery sections, newest first, covers, deduplication and archive'
   assert.equal((await call('/admin/gallery/'+a.id,'DELETE',undefined,token)).status,204);
   assert.equal((await call('/admin/gallery/'+b.id,'DELETE',undefined,token)).status,204);
 });
+
+test('website photos can be replaced and restored without changing the gallery layout',async()=>{
+ const source='/media/hero-poster.webp';
+ const session=await call('/auth/login','POST',{email:process.env.BOOTSTRAP_ADMIN_EMAIL,password:process.env.BOOTSTRAP_ADMIN_PASSWORD});
+ assert.equal(session.status,200);const {token}=await session.json();
+ assert.equal((await call('/admin/site-media')).status,401);
+ const inventory=await call('/admin/site-media','GET',undefined,token);
+ assert.equal(inventory.status,200);
+ const {slots}=await inventory.json();
+ for(const key of [source,'/media/preloader/outdoor-1.webp','/media/contact-hero.webp','/brand/logo-color.webp','team:daksh-sethi'])assert.ok(slots.some(s=>s.source===key),key);
+ const gallery=slots.find(s=>s.group==='Gallery photos');assert.ok(gallery);
+ const bytes=await readFile(new URL('../web/public/media/contact-hero.webp',import.meta.url));
+ const dataUrl='data:image/webp;base64,'+bytes.toString('base64');
+ assert.equal((await call('/admin/site-media','PUT',{source:'/media/nonexistent.webp',dataUrl},token)).status,404);
+ assert.equal((await call('/admin/site-media','PUT',{source,dataUrl:'data:image/webp;base64,AA=='},token)).status,400);
+ try{
+  const r=await call('/admin/site-media','PUT',{source,dataUrl,alt:'Replacement test'},token);assert.equal(r.status,200);
+  const {replacement}=await r.json();
+  const map=await (await call('/site-media')).json();assert.equal(map.overrides[source].imagePath,replacement.imagePath);
+  const image=await fetch(api+replacement.imagePath);assert.equal(image.status,200);assert.equal(image.headers.get('content-type'),'image/webp');assert.deepEqual(Buffer.from(await image.arrayBuffer()),bytes);
+  const home=await (await fetch(web+'/')).text();assert.ok(home.includes(replacement.imagePath));assert.ok(home.includes('Replacement test'));
+  const g=await call('/admin/site-media','PUT',{source:gallery.source,dataUrl},token);assert.equal(g.status,200);
+  assert.equal((await fetch(api+gallery.source,{redirect:'manual'})).status,302);
+  assert.equal((await call('/admin/site-media','DELETE',{source:gallery.source},token)).status,204);
+ }finally{
+  await call('/admin/site-media','DELETE',{source},token);
+  await call('/admin/site-media','DELETE',{source:gallery.source},token);
+ }
+ const restored=await (await call('/site-media')).json();assert.equal(restored.overrides[source],undefined);
+ const home=await (await fetch(web+'/')).text();assert.ok(home.includes('/media/hero-poster.webp'));
+});

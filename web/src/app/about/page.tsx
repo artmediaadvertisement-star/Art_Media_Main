@@ -1,3 +1,4 @@
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -127,7 +128,7 @@ export default function AboutPage() {
       {/* Compact Light Hero Banner */}
       <header className="relative flex min-h-[300px] w-full items-center overflow-hidden bg-white pt-24 pb-10 sm:min-h-[420px] sm:pt-28 sm:pb-14 lg:min-h-[500px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <ManagedImg
           src="/media/about-banner.webp"
           alt="Mumbai skyline with Art Media billboard"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right"
@@ -259,7 +260,7 @@ export default function AboutPage() {
         {/* 02. Who We Are & Founder */}
         <section className="relative z-10 !mt-0 flex items-center overflow-hidden bg-white py-12 sm:py-16 lg:py-20">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <ManagedImg
             src="/media/founder-bg.webp"
             alt=""
             aria-hidden="true"
@@ -326,7 +327,7 @@ export default function AboutPage() {
             <Reveal delay={0.12} className="lg:col-span-5">
               <div className="relative mx-auto aspect-square w-full max-w-[360px] overflow-hidden rounded-3xl bg-[#1a1630] shadow-[0_24px_56px_-20px_rgba(8,26,46,0.38)] sm:max-w-[440px] lg:ml-auto lg:mr-0 lg:max-h-[520px] lg:max-w-[500px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <ManagedImg
                   src="/media/founder.webp"
                   alt="Mr Sunil Sethi — Founder & Director, Art Media"
                   className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
@@ -384,7 +385,7 @@ export default function AboutPage() {
                         className="group relative flex aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200/70 bg-[#081A2E] shadow-md transition-transform duration-300 hover:-translate-y-1 !no-underline"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
+                        <ManagedImg
                           src={image}
                           alt={title.replace(/\n/g, " ")}
                           className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -415,7 +416,7 @@ export default function AboutPage() {
         <section className="relative z-10 !mt-0 flex min-h-[520px] w-full flex-col justify-between overflow-hidden bg-[#081A2E] text-white sm:min-h-[600px] lg:min-h-[660px]">
           {/* Background photography + brand blue duotone */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <ManagedImg
             src="/media/services-hero.webp"
             alt=""
             aria-hidden="true"

@@ -1,3 +1,4 @@
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import { ArrowUpRight } from "lucide-react";
 import type { BlogPost } from "@/services/publicContent";
 
@@ -56,7 +57,7 @@ export function ArticleBody({
       {!hideCover && coverUrl && (
         <figure className="overflow-hidden border border-[#E2E8F0] bg-[#F8FAFC]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <ManagedImg
             src={coverUrl}
             alt={post.coverCaption || post.title}
             className="aspect-[16/9] w-full object-cover"
@@ -132,7 +133,7 @@ export function ArticleBody({
               <figure key={b.id || i} className="my-6">
                 <div className="overflow-hidden border border-[#E2E8F0] bg-[#F1F5F9]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <ManagedImg
                     src={url}
                     alt={b.alt || post.title}
                     loading="lazy"
@@ -160,7 +161,7 @@ export function ArticleBody({
                 {images.map((im, n) => (
                   <figure key={n} className="overflow-hidden border border-[#E2E8F0]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <ManagedImg
                       src={im.url}
                       alt={im.alt || post.title}
                       loading="lazy"

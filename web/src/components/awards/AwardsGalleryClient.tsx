@@ -1,5 +1,6 @@
 "use client";
 
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Award, X } from "lucide-react";
@@ -338,7 +339,7 @@ export function AwardsGalleryClient({ awards = trophyAwards }: { awards?: Trophy
                 >
                   <div className="relative aspect-[4/5] w-full overflow-hidden bg-slate-100">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <ManagedImg
                       src={award.imageSrc}
                       alt={award.imageAlt||award.title}
                       loading="lazy"
@@ -390,7 +391,7 @@ export function AwardsGalleryClient({ awards = trophyAwards }: { awards?: Trophy
 
             <div className="max-h-[70vh] w-full overflow-hidden bg-slate-100">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <ManagedImg
                 src={activeItem.imageSrc}
                 alt={activeItem.imageAlt||activeItem.title}
                 className="mx-auto max-h-[70vh] w-full object-contain"

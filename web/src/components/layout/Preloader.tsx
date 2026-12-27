@@ -1,5 +1,6 @@
 "use client";
 
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const STORAGE_KEY = "artmedia_preloader_seen";
@@ -426,7 +427,7 @@ export function Preloader({ forceReplay = false }: { forceReplay?: boolean } = {
                       key={item.src}
                       className={`relative h-full w-full overflow-hidden border border-[#DCE6EF] bg-[#EEF5FC] shadow-[0_22px_50px_-20px_rgba(8,26,46,0.3)] ${QUADRANT_RADIUS[qIdx]}`}
                     >
-                      <img
+                      <ManagedImg
                         src={started ? item.src : undefined}
                         loading="eager"
                         decoding="async"
@@ -467,7 +468,7 @@ export function Preloader({ forceReplay = false }: { forceReplay?: boolean } = {
 
             {beat.kind === "logo" && (
               <>
-                <img
+                <ManagedImg
                   src="/brand/logo-color.webp"
                   alt="ART MEDIA ADS (P) LIMITED"
                   className="h-auto w-[min(78vw,340px)] object-contain"

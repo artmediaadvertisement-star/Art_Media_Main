@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { SiteMediaProvider } from "@/components/media/ManagedMedia";
+import { siteMediaOverrides } from "@/services/siteMedia";
+import { publicApiOrigin } from "@/services/publicContent";
 import { siteConfig } from "@/data/site";
 import "./globals.css";
 import "./editorial.css";
@@ -11,7 +14,7 @@ import { FloatingActions } from "@/components/layout/FloatingActions";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { Preloader } from "@/components/layout/Preloader";
 
-export const metadata: Metadata = {
+const defaultMetadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? siteConfig.websiteUrl
   ),
@@ -54,11 +57,21 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export async function generateMetadata():Promise<Metadata>{
+  const override=(await siteMediaOverrides())["/media/hero-poster.webp"];
+  const origin=publicApiOrigin();
+  if(!override||!origin)return defaultMetadata;
+  const url=origin+override.imagePath;
+  return {...defaultMetadata,openGraph:{...defaultMetadata.openGraph,images:[{url,alt:override.alt??"Art Media Ads"}]},
+    twitter:{...defaultMetadata.twitter,images:[url]}};
+}
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const initial=await siteMediaOverrides();
   return (
     <html
       lang="en"
@@ -71,7 +84,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen antialiased"><Preloader /><VisitCounter/><PostHogAnalytics /><SiteHeader /><PageTransition>{children}</PageTransition><SiteFooter /><FloatingActions /></body>
+      <body className="min-h-screen antialiased"><SiteMediaProvider initial={initial} apiOrigin={publicApiOrigin()}><Preloader /><VisitCounter/><PostHogAnalytics /><SiteHeader /><PageTransition>{children}</PageTransition><SiteFooter /><FloatingActions /></SiteMediaProvider></body>
     </html>
   );
 }

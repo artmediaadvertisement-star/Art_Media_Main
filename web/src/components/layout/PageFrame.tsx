@@ -1,3 +1,4 @@
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -7,7 +8,7 @@ export function PageFrame({ title, intro, children, parent, heroImageSrc, heroTh
   return <main className="editorial"><header className={heroImageSrc ? `page-intro relative flex min-h-[340px] items-center overflow-hidden sm:min-h-[400px] ${heroHeaderClassName ?? ""}` : "page-intro"}>
     {heroImageSrc && <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={heroImageSrc} alt="" className={heroImageClassName ?? (isLightHero ? "pointer-events-none absolute inset-0 h-full w-full object-cover object-right" : "pointer-events-none absolute inset-0 h-full w-full object-contain object-right")} />
+      <ManagedImg src={heroImageSrc} alt="" className={heroImageClassName ?? (isLightHero ? "pointer-events-none absolute inset-0 h-full w-full object-cover object-right" : "pointer-events-none absolute inset-0 h-full w-full object-contain object-right")} />
       <div aria-hidden="true" className={isLightHero ? "responsive-light-scrim pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/75 to-transparent sm:via-white/60" : "responsive-dark-scrim pointer-events-none absolute inset-0 bg-gradient-to-r from-[#080D18]/85 via-[#080D18]/55 to-transparent"} />
     </>}
     <div className={heroImageSrc ? "page-width relative z-10 w-full" : "page-width"}>

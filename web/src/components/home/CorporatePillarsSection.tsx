@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ManagedNextImage as Image } from "@/components/media/ManagedMedia";
 import { ArrowRight, Award, Briefcase, HeartHandshake } from "lucide-react";
 import {
   approvedClients,

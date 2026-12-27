@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useSiteMediaResolver } from "@/components/media/ManagedMedia";
 
 export interface CardItem {
   id: string | number;
@@ -28,6 +29,7 @@ export const HoverRevealCards: React.FC<HoverRevealCardsProps> = ({
   cardClassName,
   marqueeThreshold = 4,
 }) => {
+  const resolveImage=useSiteMediaResolver();
   const [revealed, setRevealed] = React.useState<CardItem["id"] | null>(null);
   const useMarquee = items.length > marqueeThreshold;
 
@@ -49,7 +51,7 @@ export const HoverRevealCards: React.FC<HoverRevealCardsProps> = ({
         useMarquee && "w-[280px] shrink-0 sm:w-[300px]",
         cardClassName,
       )}
-      style={{ backgroundImage: `url(${item.imageUrl})` }}
+      style={{ backgroundImage: `url("${resolveImage(item.imageUrl).src}"), url("${item.imageUrl}")` }}
     >
       {/* Gradient overlay for text contrast */}
       <div className="absolute inset-0 bg-gradient-to-t from-[#080D18]/95 via-[#080D18]/60 to-[#080D18]/20 transition-opacity duration-500 group-hover/card:from-[#080D18]/98 group-hover/card:via-[#080D18]/80" />

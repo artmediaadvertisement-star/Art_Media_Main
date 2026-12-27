@@ -1,5 +1,6 @@
 "use client";
 
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
@@ -197,7 +198,7 @@ export function ServicesMergedShowcase() {
                     }`}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <ManagedImg
                       src={slide.imageUrl}
                       alt={slide.imageAlt}
                       loading="lazy"
@@ -308,7 +309,7 @@ export function ServicesMergedShowcase() {
                 className="absolute inset-0"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <ManagedImg
                   src={activeSlide.imageUrl}
                   alt={activeSlide.imageAlt}
                   className="h-full w-full object-cover object-center"

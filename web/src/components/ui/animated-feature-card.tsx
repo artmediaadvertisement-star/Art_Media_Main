@@ -1,5 +1,6 @@
 "use client";
 
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import * as React from "react";
 import { motion, type HTMLMotionProps } from "framer-motion";
 
@@ -95,7 +96,7 @@ export const AnimatedFeatureCard = React.forwardRef<
         }}
         transition={{ type: "spring", stiffness: 220, damping: 16 }}
       >
-        <img
+        <ManagedImg
           src={imageSrc}
           alt={heading}
           className="h-24 w-24 object-contain mix-blend-multiply sm:h-44 sm:w-44"

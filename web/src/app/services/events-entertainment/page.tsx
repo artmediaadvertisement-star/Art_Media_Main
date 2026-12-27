@@ -1,3 +1,4 @@
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import { managedGalleries, managedEvent } from "@/services/galleryContent";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
@@ -171,7 +172,7 @@ export default async function EventsEntertainmentPage() {
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-3xl border border-white/20 bg-[#081A2E] shadow-[0_24px_56px_-18px_rgba(0,0,0,0.45)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <ManagedImg
                 src="/media/showcase/showcase-events.webp"
                 alt="Outdoor brand launch event stage and audience"
                 className="aspect-square max-h-[380px] w-full object-cover object-center lg:max-h-[420px]"
@@ -358,7 +359,7 @@ export default async function EventsEntertainmentPage() {
                   {post.coverImageUrl ? (
                     <div className="aspect-[16/9] w-full overflow-hidden bg-slate-100">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                      <ManagedImg
                         src={post.coverImageUrl}
                         alt={post.coverCaption || post.title}
                         loading="lazy"

@@ -1,3 +1,4 @@
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 interface ClientLogoItem {
@@ -69,7 +70,7 @@ function MarqueeRow({
             aria-hidden={index >= clients.length || undefined}
             className="flex h-12 w-[112px] shrink-0 items-center justify-center px-2 sm:h-14 sm:w-[150px] sm:px-3 lg:h-16 lg:w-[175px]"
           >
-            <img
+            <ManagedImg
               src={client.src}
               alt={client.name}
               loading="lazy"

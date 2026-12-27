@@ -1,3 +1,4 @@
+import { ManagedImg } from "@/components/media/ManagedMedia";
 import { publicData, type BlogPost } from "@/services/publicContent";
 import { BlogIndexClient } from "@/components/blog/BlogIndexClient";
 import { BlogSidebar } from "@/components/blog/BlogSidebar";
@@ -41,7 +42,7 @@ export default async function BlogPage({
       {/* Full-Bleed Editorial Hero Banner */}
       <header className="relative flex min-h-[340px] w-full items-end overflow-hidden bg-[#081A2E] pt-28 pb-12 sm:min-h-[420px] sm:pb-14 lg:min-h-[460px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <ManagedImg
           src="/media/blog-hero.webp"
           alt="Art Media editorial desk and media planning journal"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"

@@ -34,7 +34,7 @@ function clean(value: unknown): string {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-function readImage(dataUrl: unknown): Buffer | null {
+export function readImage(dataUrl: unknown): Buffer | null {
   const match = /^data:image\/webp;base64,([a-z0-9+/]+={0,2})$/i.exec(clean(dataUrl));
   if (!match) return null;
   const bytes = Buffer.from(match[1], 'base64');
@@ -106,11 +106,12 @@ gallery.get('/:id/:variant(image|thumbnail)', wrap(async (req, res) => {
     res.sendStatus(404);
     return;
   }
-  const { rows } = await pool.query('SELECT stored,source_path,has_thumbnail FROM gallery_images WHERE id=$1 AND removed_at IS NULL',[id]);
+  const { rows } = await pool.query(`SELECT stored,source_path,has_thumbnail,(SELECT content_hash FROM site_image_replacements WHERE source='/api/gallery/'||gallery_images.id||'/image' OR source=gallery_images.source_path ORDER BY (source='/api/gallery/'||gallery_images.id||'/image') DESC LIMIT 1) AS override_hash FROM gallery_images WHERE id=$1 AND removed_at IS NULL`,[id]);
   if (!rows.length) {
     res.sendStatus(404);
     return;
   }
+  if(req.query.original!=='1'&&rows[0].override_hash){res.set('Cache-Control','no-store').redirect(302,'/api/site-media/image/'+rows[0].override_hash);return;}
   if (!rows[0].stored && rows[0].source_path) {res.set('Cache-Control','no-store').redirect(302,legacyOrigin+rows[0].source_path);return;}
   const storage = getStorage('media');
   if (!storage) {

@@ -28,5 +28,11 @@ export const gallerySchema = `
   );
   CREATE UNIQUE INDEX IF NOT EXISTS gallery_single_cover ON gallery_placements(section_id) WHERE is_cover;
   CREATE INDEX IF NOT EXISTS gallery_section_order ON gallery_placements(section_id,position_at DESC,image_id);
+  CREATE TABLE IF NOT EXISTS site_image_replacements (
+    source TEXT PRIMARY KEY,
+    content_hash TEXT NOT NULL,
+    alt TEXT,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  );
   CREATE TABLE IF NOT EXISTS gallery_migrations(id TEXT PRIMARY KEY);
 `;

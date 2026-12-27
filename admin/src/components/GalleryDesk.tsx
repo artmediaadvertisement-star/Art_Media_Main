@@ -1,22 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { Alert, Button, Card, Form, Input, Modal, Popconfirm, Progress, Select, Space, Tag, Typography, Upload, Empty, Pagination, Spin, Tabs } from 'antd';
 import { CloudUploadOutlined, StarOutlined, StarFilled, EditOutlined, ArrowUpOutlined, DeleteOutlined } from '@ant-design/icons';
-import type { GalleryImage, GalleryMetadata } from '../../../shared/types';
-import { gallerySections, galleryGroups } from '../../../api/src/galleryConfig';
+import type { GalleryImage, GalleryMetadata, GallerySection } from '../../../shared/types';
+import { galleryGroups } from '../../../api/src/galleryConfig';
 import { API_BASE_URL, request } from '../lib/api';
 import { optimize } from '../lib/optimizeImage';
 import { SiteImagesDesk } from './SiteImagesDesk';
 
 const endpoint='/api/admin/gallery';
 const groups=Object.entries(galleryGroups);
-const options=gallerySections.map(s=>({value:s.id,label:galleryGroups[s.group]+' / '+s.label}));
+const groupLabel=(group:string)=>galleryGroups[group as keyof typeof galleryGroups]??group;
 type Details=GalleryMetadata & {sections:string[]};
 type Queued={file:File;preview:string;title:string;imageAlt:string;awardYear:string;awardLabel:string;status:'queued'|'uploading'|'done'|'error';error?:string};
 const defaults:Details={title:'',imageAlt:'',summary:'',category:'roadside',categoryLabel:'Roadside billboard',industry:'',services:[],awardYear:'',awardLabel:'',sections:[]};
 const titleFrom=(name:string)=>name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim().slice(0,150)||'Campaign image';
 const message=(e:unknown)=>e instanceof Error?e.message:'Request failed. Please retry.';
-function targetMetadata(sectionId:string, title:string,alt:string):Details{
- const section=gallerySections.find(s=>s.id===sectionId);
+function targetMetadata(section:GallerySection, title:string,alt:string):Details{
  return {...defaults,title,imageAlt:alt,category:section?.category||'roadside',categoryLabel:section?.label||'Campaign',industry:section?.group==='projects'||section?.group==='awards'?section.label:'',services:section?.service?[section.service]:[],sections:section?[section.id]:[]};
 }
 export function GalleryDesk(){
@@ -38,16 +37,22 @@ function GalleryManager({onReplace,refreshKey}:{onReplace:(source:string)=>void;
  const [editor,setEditor]=useState<GalleryImage|null>(null);const [saving,setSaving]=useState(false);
  const [form]=Form.useForm<Details>();const [select,setSelect]=useState<string[]>([]);
  const queueRef=useRef<Queued[]>([]);queueRef.current=queue;
- const current=gallerySections.find(s=>s.id===section);
+ const [sections,setSections]=useState<GallerySection[]>([]);
+ const [creating,setCreating]=useState(false);const [archivedOpen,setArchivedOpen]=useState(false);
+ const [galleryName,setGalleryName]=useState('');const [galleryGroup,setGalleryGroup]=useState('projects');const [managing,setManaging]=useState(false);
+ const activeSections=sections.filter(s=>!s.archived);
+ const options=activeSections.map(s=>({value:s.id,label:groupLabel(s.group)+' / '+s.label}));
+ const current=activeSections.find(s=>s.id===section);
+ const locked=busy||queue.some(q=>q.status!=='done')||managing;
  const activeSection=current?.id;
- async function load(signal?:AbortSignal){setLoading(true);try{const data=await request<{images:GalleryImage[]}>(endpoint,{signal});if(!signal?.aborted)setImages(data.images);}catch(e){if(!signal?.aborted)setError(message(e));}finally{if(!signal?.aborted)setLoading(false);}}
+ async function load(signal?:AbortSignal){setLoading(true);try{const data=await request<{images:GalleryImage[];sections:GallerySection[]}>(endpoint,{signal});if(!signal?.aborted){setImages(data.images);setSections(data.sections);setSection(prev=>prev==='all'||prev==='archive'||data.sections.some(s=>s.id===prev&&!s.archived)?prev:'all');}}catch(e){if(!signal?.aborted)setError(message(e));}finally{if(!signal?.aborted)setLoading(false);}}
  useEffect(()=>{const c=new AbortController();void load(c.signal);return()=>{c.abort();queueRef.current.forEach(q=>URL.revokeObjectURL(q.preview));};},[]);
  useEffect(()=>{if(refreshKey==='galleries'&&previousTab.current!==refreshKey){setPreviewVersion(Date.now());void load();}previousTab.current=refreshKey;},[refreshKey]);
  function chooseSection(s:string){if(busy)return;if(queue.some(q=>q.status!=='done')){setError('Finish or clear queued uploads before changing galleries.');return;}queue.forEach(q=>URL.revokeObjectURL(q.preview));setQueue([]);setSection(s);setPage(1);setSelect([]);setError('');setNotice('');}
  function enqueue(file:File){if(!activeSection||busy)return false;const title=titleFrom(file.name);const item:Queued={file,preview:URL.createObjectURL(file),title,imageAlt:title,awardYear:'',awardLabel:'',status:'queued'};setQueue(old=>[...old,item]);return false;}
  function update(index:number,patch:Partial<Queued>){setQueue(old=>old.map((q,i)=>i===index?{...q,...patch}:q));}
  async function uploadAll(){
-  if(!activeSection||busy)return;const target=activeSection;setBusy(true);setError('');setNotice('');
+  if(!current||busy)return;const target=current;setBusy(true);setError('');setNotice('');
   let success=0;
   for(let i=0;i<queue.length;i++){const q=queue[i];if(q.status==='done')continue;update(i,{status:'uploading',error:undefined});
    try{const details=targetMetadata(target,q.title,q.imageAlt);if(!q.title.trim()||!q.imageAlt.trim())throw Error('Title and alt text are required.');
@@ -58,13 +63,15 @@ function GalleryManager({onReplace,refreshKey}:{onReplace:(source:string)=>void;
   await load();setNotice(success?success+' image(s) added. Successful uploads are newest first.':'No new uploads completed.');setBusy(false);
  }
  async function patch(id:string,body:unknown){try{await request(endpoint+'/'+id,{method:'PATCH',body:JSON.stringify(body)});await load();}catch(e){setError(message(e));}}
- function edit(img:GalleryImage){setEditor(img);form.setFieldsValue({...defaults,...img,sections:img.placements?.map(p=>p.section)??[]});}
+ function edit(img:GalleryImage){setEditor(img);form.setFieldsValue({...defaults,...img,sections:img.placements?.filter(p=>activeSections.some(s=>s.id===p.section)).map(p=>p.section)??[]});}
  async function save(data:Details){if(!editor)return;setSaving(true);try{
-   const assigned=data.sections.map(id=>gallerySections.find(s=>s.id===id)).filter(Boolean);
+   const assigned=data.sections.map(id=>activeSections.find(s=>s.id===id)).filter(Boolean);
    const services=[...new Set([...(data.services??[]),...assigned.flatMap(s=>s?.service?[s.service]:[])])];
    await request(endpoint+'/'+editor.id,{method:'PATCH',body:JSON.stringify({...data,services})});setEditor(null);await load();
   }catch(e){setError(message(e));}finally{setSaving(false);}}
  async function archive(id:string){try{await request(endpoint+'/'+id,{method:'DELETE'});await load();}catch(e){setError(message(e));}}
+ async function createGallery(){if(!galleryName.trim()||managing)return;setManaging(true);setError('');try{const result=await request<{section:GallerySection}>(endpoint+'/sections',{method:'POST',body:JSON.stringify({group:galleryGroup,label:galleryName.trim()})});setCreating(false);await load();chooseSection(result.section.id);setNotice('Gallery created. Add photos to publish it on the website.');}catch(e){setError(message(e));}finally{setManaging(false);}}
+ async function changeGallery(id:string,action:'archive'|'restore'){setManaging(true);setError('');try{await request(endpoint+'/sections/'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify({action})});await load();if(action==='archive'){chooseSection('all');setNotice('Gallery removed from website. Photos and settings are retained.');}else{setArchivedOpen(false);chooseSection(id);setNotice('Gallery restored.');}}catch(e){setError(message(e));}finally{setManaging(false);}}
  const visible=images.filter(img=>(section==='archive'?img.removing:!img.removing&&(section==='all'||img.placements?.some(p=>p.section===section)))&&(!query||[img.title,img.imageAlt,img.industry].join(' ').toLowerCase().includes(query.toLowerCase()))).sort((a,b)=>{
    const date=(p:GalleryImage)=>p.placements?.find(x=>x.section===section)?.positionAt??p.createdAt;
    return Date.parse(date(b))-Date.parse(date(a))||a.id.localeCompare(b.id);
@@ -76,15 +83,17 @@ function GalleryManager({onReplace,refreshKey}:{onReplace:(source:string)=>void;
  return <div style={{width:'100%'}}>
   <style>{'.dam-shell{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px}.dam-nav{min-width:0}.dam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.dam-queue{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}@media(max-width:760px){.dam-shell{grid-template-columns:1fr}.dam-nav{max-height:220px;overflow:auto}}'}</style>
   <Typography.Title level={3} style={{marginTop:0}}>Media Manager</Typography.Title>
-  <Typography.Paragraph type="secondary">Manage all 39 website galleries. Changes publish through the API - no website rebuild required.</Typography.Paragraph>
+  <Typography.Paragraph type="secondary">Manage {activeSections.length} active website galleries. Changes publish through the API - no website rebuild required.</Typography.Paragraph>
+  <Space wrap style={{marginBottom:16}}><Button type="primary" disabled={locked||loading} onClick={()=>{setGalleryName('');setGalleryGroup(current?.group??'projects');setCreating(true);}}>+ Add gallery</Button><Button disabled={locked||loading} onClick={()=>setArchivedOpen(true)}>Archived galleries ({sections.filter(s=>s.archived).length})</Button></Space>
   <div className="dam-shell">
    <Card size="small" className="dam-nav" styles={{body:{padding:8}}}>
     <Button block type={section==='all'?'primary':'text'} onClick={()=>chooseSection('all')}>All uploads</Button>
     <Button block type={section==='archive'?'primary':'text'} onClick={()=>chooseSection('archive')}>Archived images</Button>
-    {groups.map(([key,label])=><details key={key} open={current?.group===key||undefined} style={{margin:'12px 0'}}><summary style={{fontWeight:600,cursor:'pointer',padding:6}}>{label}</summary>{gallerySections.filter(s=>s.group===key).map(s=><Button key={s.id} block type={section===s.id?'primary':'text'} onClick={()=>chooseSection(s.id)} style={{height:'auto',whiteSpace:'normal',textAlign:'left',padding:'7px 10px'}}>{s.label} <span style={{opacity:.7}}>({images.filter(i=>!i.removing&&i.placements?.some(p=>p.section===s.id)).length})</span></Button>)}</details>)}
+    {groups.map(([key,label])=><details key={key} open={current?.group===key||undefined} style={{margin:'12px 0'}}><summary style={{fontWeight:600,cursor:'pointer',padding:6}}>{label}</summary>{activeSections.filter(s=>s.group===key).map(s=><Button key={s.id} block type={section===s.id?'primary':'text'} onClick={()=>chooseSection(s.id)} style={{height:'auto',whiteSpace:'normal',textAlign:'left',padding:'7px 10px'}}>{s.label} <span style={{opacity:.7}}>({images.filter(i=>!i.removing&&i.placements?.some(p=>p.section===s.id)).length})</span></Button>)}</details>)}
    </Card>
    <Space orientation="vertical" size="middle" style={{width:'100%',minWidth:0}}>
-    <div><Typography.Title level={4} style={{margin:0}}>{current?galleryGroups[current.group]+' / '+current.label:section==='archive'?'Archived images':'All uploads'}</Typography.Title><Typography.Text type="secondary">Newest first � {visible.length} images</Typography.Text></div>
+    <div><Typography.Title level={4} style={{margin:0}}>{current?groupLabel(current.group)+' / '+current.label:section==='archive'?'Archived images':'All uploads'}</Typography.Title><Typography.Text type="secondary">Newest first � {visible.length} images</Typography.Text></div>
+    {current&&<Popconfirm title="Remove this gallery from the website?" description="All photos, cover and ordering will be retained. Restore it from Archived galleries." onConfirm={()=>changeGallery(current.id,'archive')}><Button danger disabled={locked} icon={<DeleteOutlined/>}>Remove gallery</Button></Popconfirm>}
     {activeSection&&<><Upload.Dragger multiple accept="image/jpeg,image/png,image/webp" beforeUpload={enqueue} showUploadList={false} disabled={busy}><p><CloudUploadOutlined style={{fontSize:36,color:'#1668B2'}}/></p><p style={{fontWeight:600}}>Drag and drop images here, or browse files</p><p>JPG, PNG and WebP � Automatically optimized before upload</p></Upload.Dragger>
     {queue.length>0&&<Card title={'Upload queue ('+queue.length+')'} size="small" extra={<Space wrap><Button disabled={busy} onClick={()=>{queue.forEach(q=>URL.revokeObjectURL(q.preview));setQueue([]);}}>Clear queue</Button><Button type="primary" loading={busy} onClick={uploadAll}>Upload / retry</Button></Space>}>
       <Progress percent={Math.round(done*100/queue.length)}/>
@@ -108,6 +117,12 @@ function GalleryManager({onReplace,refreshKey}:{onReplace:(source:string)=>void;
     <Pagination current={page} pageSize={24} total={visible.length} onChange={setPage} showSizeChanger={false}/>
    </Space>
   </div>
+  <Modal title="Add gallery" open={creating} onCancel={()=>setCreating(false)} onOk={createGallery} confirmLoading={managing} okButtonProps={{disabled:!galleryName.trim()}} okText="Create gallery">
+   <Space orientation="vertical" style={{width:'100%'}}><Typography.Text>Website section</Typography.Text><Select style={{width:'100%'}} value={galleryGroup} onChange={setGalleryGroup} options={groups.map(([value,label])=>({value,label}))}/><Typography.Text>Gallery name</Typography.Text><Input value={galleryName} maxLength={100} onChange={e=>setGalleryName(e.target.value)} placeholder="e.g. Airport Digital Displays"/>{error&&<Alert type="error" message={error}/>}</Space>
+  </Modal>
+  <Modal title="Archived galleries" open={archivedOpen} onCancel={()=>setArchivedOpen(false)} footer={<Button onClick={()=>setArchivedOpen(false)}>Close</Button>}>
+   <Space orientation="vertical" style={{width:'100%'}}>{sections.filter(s=>s.archived).map(s=><Card key={s.id} size="small" title={s.label} extra={<Button disabled={managing} onClick={()=>changeGallery(s.id,'restore')}>Restore</Button>}><Typography.Text type="secondary">{groupLabel(s.group)} / {images.filter(i=>i.placements?.some(p=>p.section===s.id)).length} retained photos</Typography.Text></Card>)}{!sections.some(s=>s.archived)&&<Empty description="No archived galleries"/>}{error&&<Alert type="error" message={error}/>}</Space>
+  </Modal>
   <Modal title="Edit image details and gallery assignments" open={!!editor} onCancel={()=>setEditor(null)} onOk={()=>form.submit()} confirmLoading={saving} forceRender>
    <Form form={form} layout="vertical" onFinish={save}>
     <Form.Item name="title" label="Title" rules={[{required:true}]}><Input maxLength={150}/></Form.Item>

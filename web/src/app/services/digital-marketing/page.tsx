@@ -1,4 +1,4 @@
-import { managedGalleries, managedCategory } from "@/services/galleryContent";
+import { managedGalleries, managedCategories } from "@/services/galleryContent";
 import {
   ArrowRight,
   MousePointerClick,
@@ -155,7 +155,7 @@ export const metadata = {
 
 export default async function DigitalMarketingPage() {
   const managed = await managedGalleries("digital-marketing");
-  const visibleCategories = digitalCategories.map(category => managedCategory(category, managed?.find(section => section.id === "digital-marketing:" + category.id))).filter(category => category.photos.length);
+  const visibleCategories = managedCategories(digitalCategories,managed,"digital-marketing");
   return (
     <PageFrame
       title={digitalItem.title}

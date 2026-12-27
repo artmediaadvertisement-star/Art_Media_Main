@@ -1,4 +1,4 @@
-import { managedGalleries, managedCategory } from "@/services/galleryContent";
+import { managedGalleries, managedCategories } from "@/services/galleryContent";
 import { PageFrame } from "@/components/layout/PageFrame";
 import { ArrowFillButton } from "@/components/ui/ArrowFillButton";
 import {
@@ -114,7 +114,7 @@ export const metadata = {
 
 export default async function IndoorMediaPage() {
   const managed = await managedGalleries("indoor-media");
-  const visibleCategories = indoorCategories.map(category => managedCategory(category, managed?.find(section => section.id === "indoor-media:" + category.id))).filter(category => category.photos.length);
+  const visibleCategories = managedCategories(indoorCategories,managed,"indoor-media");
   return (
     <PageFrame
       title={indoorItem.title}

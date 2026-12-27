@@ -19,6 +19,8 @@ export const gallerySchema = `
   ALTER TABLE gallery_images ADD COLUMN IF NOT EXISTS has_thumbnail BOOLEAN NOT NULL DEFAULT FALSE;
   ALTER TABLE gallery_images ADD COLUMN IF NOT EXISTS placements_initialized BOOLEAN NOT NULL DEFAULT FALSE;
   CREATE TABLE IF NOT EXISTS gallery_sections (id TEXT PRIMARY KEY, group_key TEXT NOT NULL, label TEXT NOT NULL);
+  ALTER TABLE gallery_sections ADD COLUMN IF NOT EXISTS archived_at TIMESTAMPTZ;
+  ALTER TABLE gallery_sections ADD COLUMN IF NOT EXISTS sort_order INTEGER NOT NULL DEFAULT 1000;
   CREATE TABLE IF NOT EXISTS gallery_placements (
     section_id TEXT NOT NULL REFERENCES gallery_sections(id),
     image_id TEXT NOT NULL REFERENCES gallery_images(id) ON DELETE CASCADE,

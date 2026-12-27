@@ -288,3 +288,44 @@ test('website photos can be replaced and restored without changing the gallery l
  const restored=await (await call('/site-media')).json();assert.equal(restored.overrides[source],undefined);
  const home=await (await fetch(web+'/')).text();assert.ok(home.includes('/media/hero-poster.webp'));
 });
+
+test('custom galleries create, publish, archive and restore without losing photos or covers',async()=>{
+ const session=await call('/auth/login','POST',{email:process.env.BOOTSTRAP_ADMIN_EMAIL,password:process.env.BOOTSTRAP_ADMIN_PASSWORD});
+ assert.equal(session.status,200);const {token}=await session.json();
+ const label='QA Custom Gallery';
+ const create=(group='projects')=>call('/admin/gallery/sections','POST',{group,label},token);
+ assert.equal((await call('/admin/gallery/sections','POST',{group:'projects',label})).status,401);
+ assert.equal((await create('invalid')).status,400);
+ const result=await create();assert.equal(result.status,201);const {section}=await result.json();assert.equal(section.label,label);
+ assert.equal((await create()).status,409);
+ const id=section.id;
+ const sections=async()=> (await (await call('/gallery/sections?group=projects')).json()).sections;
+ assert.equal((await sections()).find(s=>s.id===id).images.length,0);
+ const fixture=(await sections()).find(s=>s.images.length).images[0];
+ const placements=fixture.placements.map(p=>p.section);
+ const patch=(body)=>call('/admin/gallery/'+fixture.id,'PATCH',body,token);
+ const state=(action)=>call('/admin/gallery/sections/'+encodeURIComponent(id),'PATCH',{action},token);
+ try{
+  assert.equal((await patch({...fixture,sections:[...placements,id]})).status,200);
+  assert.equal((await patch({action:'cover',section:id})).status,200);
+  const before=(await sections()).find(s=>s.id===id);
+  assert.equal(before.coverId,fixture.id);
+  assert.ok((await (await fetch(web+'/projects')).text()).includes(label));
+  assert.equal((await state('archive')).status,204);
+  assert.ok(!(await sections()).some(s=>s.id===id));
+  assert.ok(!(await (await fetch(web+'/projects')).text()).includes(label));
+  const admin=await (await call('/admin/gallery','GET',undefined,token)).json();
+  assert.ok(admin.sections.find(s=>s.id===id).archived);
+  assert.ok(admin.images.find(i=>i.id===fixture.id).placements.some(p=>p.section===id));
+  assert.equal((await patch({...fixture,sections:placements})).status,200);
+  assert.equal((await state('restore')).status,204);
+  const after=(await sections()).find(s=>s.id===id);
+  assert.equal(after.coverId,before.coverId);
+  assert.equal(after.images[0].positionAt,before.images[0].positionAt);
+  assert.ok((await (await fetch(web+'/projects')).text()).includes(label));
+ }finally{
+  await state('restore');
+  await patch({...fixture,sections:placements});
+  await state('archive');
+ }
+});

@@ -5,11 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Award, X } from "lucide-react";
 
-export type IndustryGroup =
-  | "Outdoor & Industry Leadership"
-  | "Entertainment, Film & Media"
-  | "National & Civic Honours"
-  | "Community, Sports & CSR";
+export type IndustryGroup = string;
 
 export interface TrophyAwardItem {
   id: string;
@@ -259,17 +255,21 @@ export function AwardsGalleryClient({ awards = trophyAwards }: { awards?: Trophy
     if (activeItem) preview.current?.showModal();
   }, [activeItem]);
 
+  const industryOrder=useMemo(()=>{
+    const present=[...new Set(awards.map(a=>a.industry))];
+    return [...INDUSTRY_ORDER.filter(g=>present.includes(g)),...present.filter(g=>!INDUSTRY_ORDER.includes(g))];
+  },[awards]);
   const sections = useMemo(() => {
     const groups =
       selectedIndustry === "All"
-        ? INDUSTRY_ORDER
-        : INDUSTRY_ORDER.filter((g) => g === selectedIndustry);
+        ? industryOrder
+        : industryOrder.filter((g) => g === selectedIndustry);
     return groups.map((group) => ({
       group,
-      description: INDUSTRY_DESCRIPTIONS[group],
+      description: INDUSTRY_DESCRIPTIONS[group]??"",
       items: awards.filter((a) => a.industry === group),
     }));
-  }, [selectedIndustry, awards]);
+  }, [selectedIndustry, awards,industryOrder]);
 
   return (
     <div className="space-y-12">
@@ -279,7 +279,7 @@ export function AwardsGalleryClient({ awards = trophyAwards }: { awards?: Trophy
         role="group"
         aria-label="Filter awards by industry"
       >
-        {["All", ...INDUSTRY_ORDER].map((industry) => {
+        {["All", ...industryOrder].map((industry) => {
           const active = selectedIndustry === industry;
           return (
             <button

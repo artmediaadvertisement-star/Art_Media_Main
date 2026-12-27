@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import type { GalleryImage } from "../../../shared/types";
+import type { TransitCategory } from "@/components/home/TransitCategoryGallery";
 import { publicData, publicApiOrigin } from "./publicContent";
 
 export const galleryImages = cache(async (service?: string) => {
@@ -41,4 +42,15 @@ export function managedCategory<T extends {id:string;title:string;subtitle:strin
 }
 export function managedEvent(section: ManagedSection|undefined, fallback: Array<{id:string;src:string;alt:string;caption?:string}>) {
   return section?section.images.map(photo=>({id:photo.id,src:photo.imageSrc,alt:photo.imageAlt,caption:photo.summary||photo.title})):fallback;
+}
+
+// Successful empty responses are intentional; never resurrect archived galleries.
+export function managedCategories(fallback:TransitCategory[],sections:ManagedSection[]|null,group:string):TransitCategory[] {
+  if(sections===null)return fallback;
+  return sections.filter(s=>s.images.length>0).map(s=>{
+    const original=fallback.find(c=>s.id===group+":"+c.id);
+    const photos=managedPhotos(s);
+    const cover=photos.find(p=>p.id===s.coverId)??photos[0];
+    return {id:s.id,title:original?.title??s.label,subtitle:original?.subtitle??"",coverSrc:cover.imageSrc,coverAlt:cover.imageAlt,photos};
+  });
 }

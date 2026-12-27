@@ -104,3 +104,8 @@ The email worker queues customer receipts, staff notifications and sales-confirm
 - `PUT /api/admin/site-media` (Content Editor or higher): `{source, dataUrl, alt: string|null}`. Only registered sources and valid WebP (up to 3 MiB) are accepted. Saves the content-addressed object before atomically upserting the override. Null alt preserves existing text; empty alt is permitted for decorative images.
 - `DELETE /api/admin/site-media` (Content Editor or higher): `{source}`. Clears the override, preserving the original object, gallery ordering, cover selection and other metadata. Shared originals update their legacy gallery aliases unless overridden directly. Gallery image/thumbnail routes redirect to a replacement when present, and `?original=1` bypasses the redirect for fallback.
 - Generate packaged image inventory with `python scripts/generate-site-media.py` when adding images. Shared contract lives in `api/src/siteMediaConfig.ts`; the generator mirrors the browser-safe module into the standalone Next app.
+
+### Dynamic gallery sections
+- Admin gallery response also contains `sections` (active and archived). POST `/api/admin/gallery/sections` with `{group,label}` creates a named section in an existing website group.
+- PATCH `/api/admin/gallery/sections/:id` with `{action:"archive"}` or `{action:"restore"}` hides or restores the entire gallery, retaining all object bytes, covers, ordering and memberships. Archived galleries cannot receive new uploads; public section lists exclude them.
+- Empty active galleries appear in the admin only until photos are added. All section changes are API-driven and need no website rebuild.

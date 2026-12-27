@@ -155,3 +155,12 @@ export interface GalleryImage extends GalleryMetadata {
   placements?: GalleryPlacement[];
   stored?: boolean;
 }
+
+export interface GallerySection {
+  id: string;
+  group: string;
+  label: string;
+  category: string;
+  service: string;
+  archived: boolean;
+}

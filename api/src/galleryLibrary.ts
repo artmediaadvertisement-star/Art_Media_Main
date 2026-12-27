@@ -36,7 +36,7 @@ export async function initGalleryLibrary() {
   try {
     await db.query('BEGIN');
     await db.query('SELECT pg_advisory_xact_lock(72509817)');
-    for(const s of gallerySections) await db.query('INSERT INTO gallery_sections(id,group_key,label) VALUES($1,$2,$3) ON CONFLICT(id) DO UPDATE SET label=EXCLUDED.label',[s.id,s.group,s.label]);
+    for(const [order,s] of gallerySections.entries()) await db.query('INSERT INTO gallery_sections(id,group_key,label,sort_order) VALUES($1,$2,$3,$4) ON CONFLICT(id) DO UPDATE SET sort_order=EXCLUDED.sort_order',[s.id,s.group,s.label,order]);
     const old=await db.query<LegacyImage & {createdAt:Date}>('SELECT id,title,summary,industry,category,category_label AS "categoryLabel",services,created_at AS "createdAt" FROM gallery_images WHERE NOT placements_initialized AND removed_at IS NULL');
     for(const p of old.rows){
       for(const s of legacySections(p)) await db.query('INSERT INTO gallery_placements(section_id,image_id,position_at) VALUES($1,$2,$3) ON CONFLICT DO NOTHING',[s,p.id,p.createdAt]);

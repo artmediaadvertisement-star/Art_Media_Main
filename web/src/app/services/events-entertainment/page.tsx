@@ -112,7 +112,7 @@ export default async function EventsEntertainmentPage() {
     revalidate: 60,
   }).catch(() => null);
 
-  const managed = (await managedGalleries("events-entertainment"))?.[0];
+  const sections = await managedGalleries("events-entertainment");
   const allEventPhotos: EventPhotoItem[] = Array.from(
     { length: 19 },
     (_, i) => {
@@ -229,15 +229,15 @@ export default async function EventsEntertainmentPage() {
         </div>
 
         {/* Full-Width Event Photo Gallery */}
-        <div className="mt-12">
+        {(sections===null?[{id:"fallback",label:"Events & Entertainment Gallery",photos:allEventPhotos,coverId:null}]:sections.filter(s=>s.images.length).map(s=>({id:s.id,label:s.id==="events-entertainment:showcases"?"Events & Entertainment Gallery":s.label,photos:managedEvent(s,[]),coverId:s.coverId}))).map(gallery=><div key={gallery.id} className="mt-12">
           <h3 className="font-display text-2xl font-extrabold tracking-tight text-[#081A2E] sm:text-3xl">
-            Events &amp; Entertainment Gallery
+            {gallery.label}
           </h3>
           <p className="mt-2 text-sm text-[#36556d] sm:text-base">
             Click any photograph to view it full screen
           </p>
-          <EventsPhotoGrid photos={managedEvent(managed,allEventPhotos)} coverId={managed?.coverId} />
-        </div>
+          <EventsPhotoGrid photos={gallery.photos} coverId={gallery.coverId} />
+        </div>)}
       </section>
 
       {/* Art Media Entertainment - YouTube Channel & Popular Videos */}

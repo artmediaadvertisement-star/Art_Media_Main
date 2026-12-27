@@ -1,4 +1,4 @@
-import { managedGalleries, managedCategory } from "@/services/galleryContent";
+import { managedGalleries, managedCategories } from "@/services/galleryContent";
 import { PageFrame } from "@/components/layout/PageFrame";
 import { ArrowFillButton } from "@/components/ui/ArrowFillButton";
 import {
@@ -446,7 +446,7 @@ export const metadata = {
 
 export default async function TransitMediaPage() {
   const managed = await managedGalleries("transit-media");
-  const visibleCategories = transitCategories.map(category => managedCategory(category, managed?.find(section => section.id === "transit-media:" + category.id))).filter(category => category.photos.length);
+  const visibleCategories = managedCategories(transitCategories,managed,"transit-media");
   return (
     <PageFrame
       title={transitItem.title}

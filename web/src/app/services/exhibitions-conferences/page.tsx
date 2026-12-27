@@ -53,8 +53,8 @@ export const metadata = {
 
 export default async function ExhibitionsConferencesPage() {
   const sections=await managedGalleries("exhibitions-conferences");
-  const exhibition=sections?.find(s=>s.id.endsWith(":exhibitions"));
-  const conference=sections?.find(s=>s.id.endsWith(":conferences"));
+  const exhibition=sections?.find(s=>s.id==="exhibitions-conferences:exhibitions");
+  const conference=sections?.find(s=>s.id==="exhibitions-conferences:conferences");
   return (
     <PageFrame
       title={exhItem.title}
@@ -106,7 +106,7 @@ export default async function ExhibitionsConferencesPage() {
       </section>
 
       {/* Section 1: Exhibitions (Single Interactive Lightbox Gallery) */}
-      <section id="exhibitions" className="!mt-12 sm:!mt-14 lg:!mt-16">
+      {(sections===null||Boolean(exhibition?.images.length))&&<section id="exhibitions" className="!mt-12 sm:!mt-14 lg:!mt-16">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#1469b3]">
@@ -128,10 +128,10 @@ export default async function ExhibitionsConferencesPage() {
         </div>
 
         <EventsPhotoGrid photos={managedEvent(exhibition,exhibitionPhotos)} coverId={exhibition?.coverId} />
-      </section>
+      </section>}
 
       {/* Section 2: Conferences (matching Transit Media category cards) */}
-      <section
+      {(sections===null||Boolean(conference?.images.length))&&<section
         id="conferences"
         className="!mt-14 border-t border-slate-200/80 pt-12 sm:!mt-16 sm:pt-14 lg:!mt-20 lg:pt-16"
       >
@@ -156,7 +156,11 @@ export default async function ExhibitionsConferencesPage() {
         </div>
 
         <EventsPhotoGrid photos={managedEvent(conference,conferencePhotos)} coverId={conference?.coverId} />
-      </section>
+      </section>}
+      {sections?.filter(s=>s.images.length&&s.id!=="exhibitions-conferences:exhibitions"&&s.id!=="exhibitions-conferences:conferences").map(s=><section key={s.id} className="!mt-14 border-t border-slate-200/80 pt-12 sm:!mt-16">
+        <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#081A2E] sm:text-3xl">{s.label}</h2>
+        <EventsPhotoGrid photos={managedEvent(s,[])} coverId={s.coverId}/>
+      </section>)}
     </PageFrame>
   );
 }

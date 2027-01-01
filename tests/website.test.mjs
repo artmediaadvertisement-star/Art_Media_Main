@@ -370,3 +370,12 @@ test('split services, gantry and CSR galleries remain connected to admin',async(
  assert.ok(sitemap.includes('/services/events</loc>'));
  assert.ok(sitemap.includes('/services/entertainment</loc>'));
 });
+
+test('article media upload and stable public URL work on both storage providers', async()=>{
+ const auth=await call('/auth/login','POST',{email:process.env.BOOTSTRAP_ADMIN_EMAIL,password:process.env.BOOTSTRAP_ADMIN_PASSWORD});
+ const {token}=await auth.json();
+ const image=Buffer.from('UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA','base64');
+ const r=await call('/admin/uploads','POST',{dataUrl:'data:image/webp;base64,'+image.toString('base64')},token);
+ assert.equal(r.status,201);const {url}=await r.json();assert.match(url,/^http:\/\/127\.0\.0\.1:4000\/api\/media\//);
+ const read=await fetch(url);assert.equal(read.status,200);assert.equal(read.headers.get('content-type'),'image/webp');assert.deepEqual(Buffer.from(await read.arrayBuffer()),image);
+});

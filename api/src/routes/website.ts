@@ -19,7 +19,7 @@ website.get('/careers',wrap(async (_req,res)=>{
   res.json({jobs:rows});
 }));
 website.get('/careers/settings', (_req, res) => {
-  res.json({ pdfUpload: getStorage('cv')?.provider === 'railway' });
+  res.json({ pdfUpload: Boolean(getStorage('cv')) });
 });
 website.get('/careers/:id',wrap(async(req,res)=>{
   if(!uuid.test(String(req.params.id))){res.sendStatus(404);return;}
@@ -41,7 +41,7 @@ website.post(['/contact','/careers/applications'],intakeLimit,wrap(async(req,res
       res.status(400).json({ message: 'Provide a profile, qualification, phone number and upload your PDF resume.' });
       return;
     }
-    if (cvBucket?.provider !== 'railway') {
+    if (!cvBucket) {
       res.status(503).json({ message: 'Resume uploads are temporarily unavailable. Please try again later.' });
       return;
     }
@@ -198,7 +198,7 @@ for(const [section,role,kinds,statuses] of [
       if(!record){await client.query('ROLLBACK');res.sendStatus(404);return;}
       if(record.key){
         const bucket=getStorage('cv');
-        if(bucket?.provider!=='railway'){await client.query('ROLLBACK');res.status(503).json({message:'Resume storage is unavailable. Nothing was deleted.'});return;}
+        if(!bucket){await client.query('ROLLBACK');res.status(503).json({message:'Resume storage is unavailable. Nothing was deleted.'});return;}
         if(!/^applications\/[0-9a-f-]{36}-[0-9a-f]{64}\.pdf$/.test(record.key)){await client.query('ROLLBACK');res.status(409).json({message:'The resume key is invalid. Nothing was deleted.'});return;}
         await storageRequest(bucket,record.key,'DELETE');
       }
@@ -212,7 +212,7 @@ for(const [section,role,kinds,statuses] of [
 website.get('/admin/website/applications/:id/cv', allowRoles('HR Manager'), wrap(async (req, res) => {
   const id = String(req.params.id);
   const bucket = getStorage('cv');
-  if (!uuid.test(id) || bucket?.provider !== 'railway') { res.sendStatus(404); return; }
+  if (!uuid.test(id) || !bucket) { res.sendStatus(404); return; }
   const { rows } = await pool.query("SELECT details->>'cvKey' AS key FROM website_requests WHERE id=$1 AND kind='application'", [id]);
   if (!rows[0]?.key) { res.sendStatus(404); return; }
   const response = await storageRequest(bucket, rows[0].key);

@@ -12,7 +12,7 @@ publicMedia.get('/:fileName', async (req, res, next) => {
   const match = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}\.(webp|jpeg|png)$/.exec(name);
   const storage = getStorage('media');
   res.set('Cache-Control', 'no-store');
-  if (!match || storage?.provider !== 'railway') {
+  if (!match || !storage) {
     res.sendStatus(404);
     return;
   }
@@ -52,7 +52,8 @@ router.post('/', async (req, res, next) => {
   }
   const storage = getStorage('media');
   const apiOrigin = process.env.MEDIA_PUBLIC_API_URL || (process.env.RAILWAY_PUBLIC_DOMAIN && 'https://' + process.env.RAILWAY_PUBLIC_DOMAIN);
-  const publicUrl = (storage?.provider === 'railway' ? apiOrigin && apiOrigin.replace(/\/$/, '') + '/api/media' : process.env.R2_PUBLIC_URL?.replace(/\/$/, ''));
+  // Keep the public media URL stable across storage providers; neither bucket needs public access.
+  const publicUrl = apiOrigin && apiOrigin.replace(/\/$/, '') + '/api/media';
   if (!storage || !publicUrl) {
     res.status(503).json({ error: 'Image uploads are unavailable. Add an HTTPS image link or try again later.' });
     return;
@@ -60,7 +61,7 @@ router.post('/', async (req, res, next) => {
   const key = 'articles/' + randomUUID() + '.' + file[2].toLowerCase();
   try {
     await storageRequest(storage, key, { bytes, mime });
-    res.status(201).json({ url: publicUrl + '/' + (storage.provider === 'railway' ? key.slice('articles/'.length) : key), fileName: key.split('/').at(-1), storage: storage.provider });
+    res.status(201).json({ url: publicUrl + '/' + key.slice('articles/'.length), fileName: key.split('/').at(-1), storage: storage.provider });
   } catch (error) {
     next(error);
   }
